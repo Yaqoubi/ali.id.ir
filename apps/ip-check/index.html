@@ -8,603 +8,1754 @@
 -->
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="Ali Yaqoubi">
-<title>بررسی IP و نشت WebRTC / DNS</title>
-<!-- Favicon (inline SVG) — Designer: Ali Yaqoubi | www.ali.id.ir -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ccircle cx='32' cy='33' r='19' fill='none' stroke='%234c9aff' stroke-width='3.5'/%3E%3Cellipse cx='32' cy='33' rx='8' ry='19' fill='none' stroke='%234c9aff' stroke-width='3'/%3E%3Cpath d='M13 33h38' stroke='%234c9aff' stroke-width='3'/%3E%3Ccircle cx='47' cy='17' r='8' fill='%232ea043' stroke='%230d1117' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-/* Designer: Ali Yaqoubi — www.ali.id.ir */
-:root{
-  --bg:#0d1117; --card:#161b22; --card2:#1c232d; --text:#e6edf3; --muted:#8b98a8;
-  --border:#2a3340; --accent:#4c9aff; --ok:#2ea043; --warn:#d29922; --bad:#f85149;
-  --radius:16px;
-}
-@media (prefers-color-scheme: light){
-  :root{ --bg:#f3f5f9; --card:#ffffff; --card2:#f0f3f8; --text:#16202c; --muted:#5d6b7c; --border:#dde3ec; --accent:#1f6feb; }
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{
-  background:var(--bg); color:var(--text);
-  font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif; line-height:1.7;
-}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-header h1{font-size:1.4rem;margin:0;font-weight:800}
-header p{margin:0;color:var(--muted);font-size:.9rem}
-button{
-  font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);
-  padding:7px 14px;border-radius:10px;transition:.15s;
-}
-button:hover{border-color:var(--accent);color:var(--accent)}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-button.primary:hover{filter:brightness(1.1);color:#fff}
-button.small{padding:3px 10px;font-size:.8rem}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بررسی IP، نشت DNS و تست سرعت</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ccircle cx='32' cy='33' r='19' fill='none' stroke='%234c9aff' stroke-width='3.5'/%3E%3Cellipse cx='32' cy='33' rx='8' ry='19' fill='none' stroke='%234c9aff' stroke-width='3'/%3E%3Cpath d='M13 33h38' stroke='%234c9aff' stroke-width='3'/%3E%3Ccircle cx='47' cy='17' r='8' fill='%232ea043' stroke='%230d1117' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ipcheck-theme') || 'system';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = saved === 'system' ? (prefersDark ? 'dark' : 'light') : saved;
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-pref', saved);
+      } catch (e) {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      }
+    })();
+  </script>
+  <style>
+    /* FarsiUI (shadcn/ui RTL-first) Design Tokens */
+    :root,
+    [data-theme="light"] {
+      --background: #fafafa;
+      --foreground: #09090b;
+      --card: #ffffff;
+      --card-foreground: #09090b;
+      --muted: #f4f4f5;
+      --muted-foreground: #71717a;
+      --accent: #f4f4f5;
+      --accent-foreground: #18181b;
+      --primary: #18181b;
+      --primary-foreground: #fafafa;
+      --primary-hover: #27272a;
+      --border: #e4e4e7;
+      --border-subtle: #f1f1f3;
+      --ring: #18181b;
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
 
-.summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.chip{
-  display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);
-  padding:8px 14px;border-radius:999px;font-size:.88rem;
-}
-.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
-.chip.ok .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
-.chip.warn .dot{background:var(--warn);box-shadow:0 0 8px var(--warn)}
-.chip.bad .dot{background:var(--bad);box-shadow:0 0 8px var(--bad)}
-.chip.load .dot{background:var(--accent);animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.25}}
+      --ok-bg: #ecfdf5;
+      --ok-fg: #047857;
+      --ok-border: #a7f3d0;
 
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;min-width:0}
-.card.full{grid-column:1/-1}
-.card h2{font-size:1.02rem;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-@media (max-width:760px){ .grid{grid-template-columns:1fr} }
+      --warn-bg: #fffbeb;
+      --warn-fg: #b45309;
+      --warn-border: #fde68a;
 
-.hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.hero .flagbox{
-  width:104px;height:78px;border-radius:12px;overflow:hidden;border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;background:var(--card2);font-size:3.2rem;flex:none;
-}
-.hero .flagbox img{width:100%;height:100%;object-fit:cover}
-.hero .meta{flex:1;min-width:220px}
-.label{color:var(--muted);font-size:.82rem}
-.ip{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:1.9rem;font-weight:700;word-break:break-all;direction:ltr;text-align:right}
-.loc{font-size:1.05rem;margin-top:2px}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.badge{background:var(--card2);border:1px solid var(--border);padding:1px 10px;border-radius:999px;font-size:.78rem;color:var(--muted)}
+      --bad-bg: #fef2f2;
+      --bad-fg: #b91c1c;
+      --bad-border: #fecaca;
 
-.kvs{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
-@media (max-width:520px){ .kvs{grid-template-columns:1fr} }
-.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);min-width:0}
-.kv .k{color:var(--muted);font-size:.86rem;flex:none}
-.kv .v{font-weight:600;text-align:left;word-break:break-word;min-width:0;font-size:.9rem}
-.ltr{direction:ltr;unicode-bidi:plaintext;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.85rem}
+      --info-bg: #f0f9ff;
+      --info-fg: #0369a1;
+      --info-border: #bae6fd;
 
-.verdict{padding:10px 14px;border-radius:12px;margin-bottom:12px;font-size:.92rem;border:1px solid var(--border);background:var(--card2)}
-.verdict.ok{border-color:var(--ok)} .verdict.warn{border-color:var(--warn)} .verdict.bad{border-color:var(--bad)}
-.verdict b{display:block;margin-bottom:2px}
-.verdict.ok b{color:var(--ok)} .verdict.warn b{color:var(--warn)} .verdict.bad b{color:var(--bad)}
+      --scroll-thumb: #d4d4d8;
+      --scroll-thumb-hover: #a1a1aa;
+      --map-bg: #f4f4f5;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--border)}
-th{color:var(--muted);font-weight:600;font-size:.8rem}
-td.ip-cell{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
-.tag{display:inline-block;padding:0 8px;border-radius:6px;font-size:.75rem;background:var(--card2);border:1px solid var(--border)}
-.tag.bad{border-color:var(--bad);color:var(--bad)} .tag.ok{border-color:var(--ok);color:var(--ok)} .tag.warn{border-color:var(--warn);color:var(--warn)}
-.flag-sm{width:22px;height:16px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-inline-end:6px;border:1px solid var(--border)}
-.note{color:var(--muted);font-size:.8rem;margin-top:10px}
-.loading{display:flex;align-items:center;gap:10px;color:var(--muted);padding:6px 0}
-.spin{width:18px;height:18px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:rot .8s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
-iframe{width:100%;height:260px;border:1px solid var(--border);border-radius:12px;background:var(--card2)}
-footer{margin-top:24px;color:var(--muted);font-size:.78rem;text-align:center}
-footer code{direction:ltr;unicode-bidi:plaintext}
-</style>
+    [data-theme="dark"] {
+      --background: #09090b;
+      --foreground: #fafafa;
+      --card: #111114;
+      --card-foreground: #fafafa;
+      --muted: #18181b;
+      --muted-foreground: #a1a1aa;
+      --accent: #27272a;
+      --accent-foreground: #fafafa;
+      --primary: #fafafa;
+      --primary-foreground: #09090b;
+      --primary-hover: #e4e4e7;
+      --border: #27272a;
+      --border-subtle: #1f1f23;
+      --ring: #d4d4d8;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-fg: #34d399;
+      --ok-border: rgba(16, 185, 129, 0.28);
+
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-fg: #fbbf24;
+      --warn-border: rgba(245, 158, 11, 0.28);
+
+      --bad-bg: rgba(239, 68, 68, 0.12);
+      --bad-fg: #f87171;
+      --bad-border: rgba(239, 68, 68, 0.28);
+
+      --info-bg: rgba(14, 165, 233, 0.12);
+      --info-fg: #38bdf8;
+      --info-border: rgba(14, 165, 233, 0.28);
+
+      --scroll-thumb: #3f3f46;
+      --scroll-thumb-hover: #52525b;
+      --map-bg: #111114;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 16px;
+      font-size: 13.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header / Toolbar */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* FarsiUI Button Primitives */
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+      border-color: var(--bad-border);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .btn-sm {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 11.5px;
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Theme Segmented Control */
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .theme-btn {
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .theme-btn:hover {
+      color: var(--foreground);
+    }
+
+    .theme-btn.active {
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* FarsiUI Card */
+    .card {
+      background: var(--card);
+      color: var(--card-foreground);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 12px 14px;
+    }
+
+    /* FarsiUI Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      color: var(--muted-foreground);
+      white-space: nowrap;
+    }
+
+    .badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-border); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-border); }
+    .badge.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-border); }
+    .badge.info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-border); }
+
+    /* Hero IP + Clean Info Table */
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ip-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ip-label {
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+      font-weight: 500;
+    }
+
+    .ip-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .ip-val.is-ip {
+      font-family: var(--mono);
+      font-size: 21px;
+      direction: ltr;
+      letter-spacing: 0.01em;
+    }
+
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Clean Structured IP Info Table */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-table th {
+      width: 135px;
+      text-align: right;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      background: var(--muted);
+      border-left: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .info-table td {
+      font-weight: 600;
+      color: var(--foreground);
+      word-break: break-word;
+    }
+
+    .info-table-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .info-table-grid .info-table:first-child {
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 680px) {
+      .info-table-grid { grid-template-columns: 1fr; }
+      .info-table-grid .info-table:first-child {
+        border-left: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .info-table th { width: 115px; }
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: embed;
+      font-family: var(--mono);
+    }
+
+    /* Main 2-Column Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 740px) {
+      .grid { grid-template-columns: 1fr; }
+      .ip-val.is-ip { font-size: 18px; }
+    }
+
+    /* Speed Test */
+    .speed-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    @media (max-width: 480px) {
+      .speed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .stat-box {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted-foreground);
+      font-weight: 500;
+    }
+
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 700;
+      direction: ltr;
+      color: var(--foreground);
+    }
+
+    .stat-unit {
+      font-size: 10.5px;
+      color: var(--muted-foreground);
+      direction: ltr;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--muted);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .speed-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted-foreground);
+    }
+
+    /* Alert / Verdict */
+    .alert {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--muted);
+      color: var(--foreground);
+      margin-bottom: 9px;
+      line-height: 1.5;
+    }
+
+    .alert.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-border); }
+    .alert.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-border); }
+    .alert.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-border); }
+
+    /* FarsiUI ScrollArea for DNS & WebRTC Lists */
+    .scroll-area {
+      max-height: 215px;
+      overflow-y: auto;
+      padding-inline-end: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) transparent;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .row-ip {
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .row-sub {
+      font-size: 11px;
+      color: var(--muted-foreground);
+      word-break: break-word;
+    }
+
+    /* Map & Browser Table */
+    #map {
+      width: 100%;
+      height: 155px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--map-bg);
+      margin-bottom: 10px;
+      z-index: 1;
+    }
+
+    .kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .kv-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .kv-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .kv-table td:first-child {
+      color: var(--muted-foreground);
+      background: var(--muted);
+      width: 40%;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .kv-table td:last-child {
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .spinner {
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--border);
+      border-top-color: var(--foreground);
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-inline-end: 6px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      padding: 6px 2px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--primary);
+      color: var(--primary-foreground);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>🛰️ بررسی IP، نشت WebRTC و نشت DNS</h1>
-      <p>همه‌چیز در مرورگر خودتان اجرا می‌شود؛ فقط از APIهای رایگان استفاده شده است.</p>
-    </div>
-    <button class="primary" id="btnAll">تست مجدد همه</button>
-  </header>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+        <h1 class="brand-title">بررسی IP، نشت شبکه و تست سرعت</h1>
+      </div>
 
-  <div class="summary">
-    <div class="chip load" id="chip-ip"><span class="dot"></span><span>IP:</span><span class="txt">…</span></div>
-    <div class="chip load" id="chip-rtc"><span class="dot"></span><span>WebRTC:</span><span class="txt">…</span></div>
-    <div class="chip load" id="chip-dns"><span class="dot"></span><span>DNS:</span><span class="txt">…</span></div>
-  </div>
-
-  <div class="grid">
-    <section class="card full">
-      <div class="hero">
-        <div class="flagbox" id="heroFlag">🌐</div>
-        <div class="meta">
-          <div class="label">آی‌پی عمومی شما</div>
-          <div class="ip" id="heroIP">…</div>
-          <div class="loc" id="heroLoc">در حال دریافت اطلاعات…</div>
-          <div class="badges" id="heroBadges"></div>
+      <div class="toolbar">
+        <div class="theme-switch" role="group" aria-label="انتخاب تم">
+          <button type="button" class="theme-btn" data-set-theme="system" title="مطابق سیستم">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+            <span>سیستم</span>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="light" title="تم روشن">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            <span>روشن</span>
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="dark" title="تم تیره">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            <span>تیره</span>
+          </button>
         </div>
-        <button id="btnCopy">کپی IP</button>
+
+        <button id="btnSpeedTop" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+          <span>تست سرعت</span>
+        </button>
+        <button id="btnAll" class="btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+          <span>بررسی مجدد</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero IP Card with Clean Structured Table -->
+    <section class="card" aria-label="اطلاعات IP">
+      <div class="hero-top">
+        <div class="ip-cluster">
+          <span class="ip-label">آدرس IP شما:</span>
+          <span id="heroIP" class="ip-val">در حال دریافت...</span>
+          <button id="btnCopy" class="btn btn-sm" type="button" title="کپی آدرس IP">کپی</button>
+        </div>
+        <div class="chips">
+          <span id="chipIP" class="badge info"><span class="dot"></span>IP: در حال بررسی</span>
+          <span id="chipDns" class="badge info"><span class="dot"></span>DNS: در انتظار</span>
+          <span id="chipRtc" class="badge info"><span class="dot"></span>WebRTC: در انتظار</span>
+        </div>
+      </div>
+
+      <div class="info-table-grid">
+        <table class="info-table" aria-label="موقعیت و ارائه‌دهنده">
+          <tbody>
+            <tr>
+              <th scope="row">موقعیت جغرافیایی</th>
+              <td id="metaLoc">—</td>
+            </tr>
+            <tr>
+              <th scope="row">ارائه‌دهنده (ISP)</th>
+              <td id="metaIsp">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="info-table" aria-label="شبکه و زمان">
+          <tbody>
+            <tr>
+              <th scope="row">شناسه شبکه (ASN)</th>
+              <td id="metaAsn" class="ltr" style="text-align:right;">—</td>
+            </tr>
+            <tr>
+              <th scope="row">منطقه زمانی</th>
+              <td id="metaTz" class="ltr" style="text-align:right;">—</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section class="card">
-      <h2>جزئیات اتصال</h2>
-      <div id="details"><div class="loading"><div class="spin"></div>در حال بارگذاری…</div></div>
-    </section>
+    <!-- Main 2-Column Dashboard -->
+    <main class="grid">
+      <!-- Speed Test Card -->
+      <section class="card" aria-label="تست سرعت اینترنت">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h2 class="card-title">تست سرعت اینترنت</h2>
+            <span id="spQuality" class="badge">آماده</span>
+          </div>
+          <button id="btnSpeed" class="btn btn-primary btn-sm" type="button">شروع تست</button>
+        </div>
+        <div class="card-body">
+          <div class="speed-grid">
+            <div class="stat-box">
+              <span class="stat-label">دانلود</span>
+              <span id="spDown" class="stat-num">—</span>
+              <span class="stat-unit">Mbps</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">آپلود</span>
+              <span id="spUp" class="stat-num">—</span>
+              <span class="stat-unit">Mbps</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">پینگ</span>
+              <span id="spPing" class="stat-num">—</span>
+              <span class="stat-unit">ms</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">جیتر</span>
+              <span id="spJitter" class="stat-num">—</span>
+              <span class="stat-unit">ms</span>
+            </div>
+          </div>
 
-    <section class="card">
-      <h2>موقعیت تقریبی</h2>
-      <div id="mapBox"><div class="loading"><div class="spin"></div>در حال بارگذاری…</div></div>
-      <div class="note">موقعیت بر پایهٔ IP و معمولاً در حد شهر/منطقه است، نه آدرس دقیق.</div>
-    </section>
+          <div class="progress-track">
+            <div id="spBar" class="progress-fill"></div>
+          </div>
+          <div class="speed-footer">
+            <span id="spStatus">آماده اجرا (سرور Cloudflare Edge)</span>
+          </div>
+        </div>
+      </section>
 
-    <section class="card full">
-      <h2>مرورگر و سیستم <span class="label">برای مقایسه با IP</span></h2>
-      <div id="browser"></div>
-    </section>
+      <!-- DNS Leak Card with ScrollArea -->
+      <section class="card" aria-label="تست نشت DNS">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h2 class="card-title">تست نشت DNS</h2>
+            <span id="dnsCountBadge" class="badge">—</span>
+          </div>
+          <button id="btnDns" class="btn btn-sm" type="button">تست مجدد</button>
+        </div>
+        <div class="card-body" id="dnsBox">
+          <div class="muted-note"><span class="spinner"></span>در حال بررسی سرورهای DNS...</div>
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>تست نشت WebRTC <button class="small" id="btnRtc">تست مجدد</button></h2>
-      <div id="rtc"><div class="loading"><div class="spin"></div>در حال بررسی…</div></div>
-    </section>
+      <!-- WebRTC Leak Card -->
+      <section class="card" aria-label="تست نشت WebRTC">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h2 class="card-title">تست نشت WebRTC</h2>
+          </div>
+          <button id="btnRtc" class="btn btn-sm" type="button">تست مجدد</button>
+        </div>
+        <div class="card-body" id="rtcBox">
+          <div class="muted-note"><span class="spinner"></span>در حال بررسی WebRTC...</div>
+        </div>
+      </section>
 
-    <section class="card">
-      <h2>تست نشت DNS <button class="small" id="btnDns">تست مجدد</button></h2>
-      <div id="dns"><div class="loading"><div class="spin"></div>در حال بررسی…</div></div>
-    </section>
+      <!-- Map & Browser Card -->
+      <section class="card" aria-label="موقعیت و مشخصات مرورگر">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <h2 class="card-title">موقعیت و مرورگر</h2>
+          </div>
+          <span id="metaCoords" class="badge ltr">—</span>
+        </div>
+        <div class="card-body">
+          <div id="map"></div>
+          <table class="kv-table" aria-label="مشخصات مرورگر">
+            <tbody id="browserBox"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <footer>
-    APIها: <code>ipwho.is</code> · <code>ipapi.co</code> · <code>ipinfo.io</code> · <code>freeipapi.com</code> · <code>ipify.org</code> ·
-    <code>bash.ws</code> (DNS leak) · <code>edns.ip-api.com</code> (پشتیبان DNS) · پرچم‌ها: <code>flagcdn.com</code> · نقشه: OpenStreetMap
-  </footer>
-</div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script>
-/*
- * Designer: Ali Yaqoubi
- * Website : www.ali.id.ir
- */
-'use strict';
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const S = { info: null, known: new Set() };
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function () {
+      'use strict';
 
-/* ---------- helpers ---------- */
-async function fetchWithTimeout(url, ms = 8000, opts = {}) {
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), ms);
-  try { return await fetch(url, { cache: 'no-store', ...opts, signal: ctl.signal }); }
-  finally { clearTimeout(t); }
-}
-async function fetchJSON(url, ms = 8000) {
-  const r = await fetchWithTimeout(url, ms);
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
-}
-async function fetchText(url, ms = 8000) {
-  const r = await fetchWithTimeout(url, ms);
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.text();
-}
-let regionFa = null;
-try { regionFa = new Intl.DisplayNames(['fa'], { type: 'region' }); } catch (e) {}
-function countryFa(cc, fallback) {
-  try { return (regionFa && cc && regionFa.of(cc.toUpperCase())) || fallback || cc || '—'; } catch (e) { return fallback || cc || '—'; }
-}
-function ccEmoji(cc) {
-  if (!cc || cc.length !== 2) return '🌐';
-  return String.fromCodePoint(...cc.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0)));
-}
-function flagHTML(cc, small) {
-  if (!cc || cc.length !== 2) return small ? '' : '🌐';
-  const c = cc.toLowerCase();
-  const w = small ? 40 : 160;
-  const cls = small ? ' class="flag-sm"' : '';
-  return `<img${cls} src="https://flagcdn.com/w${w}/${c}.png" srcset="https://flagcdn.com/w${w * 2}/${c}.png 2x" alt="${esc(cc)}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${ccEmoji(cc)}'))">`;
-}
-function setChip(id, state, text) {
-  const el = $('#chip-' + id);
-  el.className = 'chip ' + state;
-  el.querySelector('.txt').textContent = text;
-}
-function loading(text) { return `<div class="loading"><div class="spin"></div>${esc(text)}</div>`; }
-function kv(label, val, ltr) {
-  const v = (val === undefined || val === null || val === '') ? '—' : esc(val);
-  return `<div class="kv"><span class="k">${esc(label)}</span><span class="v${ltr ? ' ltr' : ''}">${v}</span></div>`;
-}
-function asnNum(s) { const m = String(s || '').match(/AS?\s?(\d{2,})/i); return m ? m[1] : null; }
-function tzOffset(tz) {
-  try {
-    const p = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' }).formatToParts(new Date());
-    const o = (p.find(x => x.type === 'timeZoneName') || {}).value || '';
-    return o === 'GMT' ? 'GMT+00:00' : o;
-  } catch (e) { return null; }
-}
+      const $ = (id) => document.getElementById(id);
 
-/* ---------- IP providers (fallback chain) ---------- */
-const providers = [
-  { name: 'ipwho.is', url: 'https://ipwho.is/', map: d => {
-      if (d.success === false) throw new Error('fail');
-      const c = d.connection || {}, tz = d.timezone || {};
-      return { ip: d.ip, type: d.type, cc: d.country_code, country: d.country, continent: d.continent,
-        region: d.region, city: d.city, postal: d.postal, lat: d.latitude, lon: d.longitude,
-        isp: c.isp, org: c.org, asn: c.asn ? 'AS' + c.asn : '', domain: c.domain,
-        tz: tz.id, currency: d.currency && (d.currency.name || d.currency.code), call: d.calling_code };
-  }},
-  { name: 'ipapi.co', url: 'https://ipapi.co/json/', map: d => {
-      if (d.error) throw new Error('fail');
-      return { ip: d.ip, type: d.version, cc: d.country_code, country: d.country_name, continent: d.continent_code,
-        region: d.region, city: d.city, postal: d.postal, lat: d.latitude, lon: d.longitude,
-        isp: d.org, org: d.org, asn: d.asn, domain: '', tz: d.timezone, currency: d.currency_name || d.currency,
-        call: d.country_calling_code };
-  }},
-  { name: 'ipinfo.io', url: 'https://ipinfo.io/json', map: d => {
-      if (!d.ip) throw new Error('fail');
-      const loc = (d.loc || ',').split(',');
-      const m = String(d.org || '').match(/^(AS\d+)\s*(.*)$/);
-      return { ip: d.ip, type: d.ip.includes(':') ? 'IPv6' : 'IPv4', cc: d.country, country: '', region: d.region, city: d.city,
-        postal: d.postal, lat: parseFloat(loc[0]), lon: parseFloat(loc[1]),
-        isp: m ? m[2] : d.org, org: m ? m[2] : d.org, asn: m ? m[1] : '', domain: d.hostname, tz: d.timezone };
-  }},
-  { name: 'freeipapi.com', url: 'https://freeipapi.com/api/json', map: d => {
-      if (!d.ipAddress) throw new Error('fail');
-      return { ip: d.ipAddress, type: 'IPv' + d.ipVersion, cc: d.countryCode, country: d.countryName, continent: d.continent,
-        region: d.regionName, city: d.cityName, postal: d.zipCode, lat: d.latitude, lon: d.longitude,
-        isp: '', org: '', asn: '', tz: d.timeZone, proxy: d.isProxy };
-  }}
-];
-async function getIPInfo() {
-  for (const p of providers) {
-    try {
-      const d = await fetchJSON(p.url, 8000);
-      const r = p.map(d);
-      r.source = p.name;
-      return r;
-    } catch (e) { /* try next */ }
-  }
-  throw new Error('all providers failed');
-}
+      const state = {
+        ipInfo: null,
+        map: null,
+        tileLayer: null,
+        marker: null,
+        speedRunning: false,
+        speedAbort: null,
+        dnsRunId: 0,
+        rtcRunId: 0,
+        themePref: 'system'
+      };
 
-/* ---------- IP section ---------- */
-async function runIP() {
-  setChip('ip', 'load', 'در حال دریافت…');
-  $('#heroIP').textContent = '…';
-  $('#heroLoc').textContent = 'در حال دریافت اطلاعات…';
-  $('#heroFlag').textContent = '🌐';
-  $('#heroBadges').innerHTML = '';
-  $('#details').innerHTML = loading('در حال بارگذاری…');
-  $('#mapBox').innerHTML = loading('در حال بارگذاری…');
+      const PUBLIC_DNS_HINTS = [
+        { re: /cloudflare/i, name: 'Cloudflare DNS' },
+        { re: /google/i, name: 'Google Public DNS' },
+        { re: /quad9|woodynet/i, name: 'Quad9' },
+        { re: /opendns|cisco/i, name: 'OpenDNS / Cisco' },
+        { re: /adguard/i, name: 'AdGuard DNS' },
+        { re: /nextdns/i, name: 'NextDNS' },
+        { re: /yandex/i, name: 'Yandex DNS' },
+        { re: /level3|lumen/i, name: 'Level3' },
+        { re: /comodo/i, name: 'Comodo DNS' },
+        { re: /mullvad/i, name: 'Mullvad DNS' },
+        { re: /surfshark/i, name: 'Surfshark DNS' },
+        { re: /proton/i, name: 'Proton DNS' }
+      ];
 
-  const [info, v4, v6] = await Promise.all([
-    getIPInfo().catch(() => null),
-    fetchJSON('https://api.ipify.org?format=json', 6000).catch(() => null),
-    fetchJSON('https://api6.ipify.org?format=json', 6000).catch(() => null)
-  ]);
-  S.info = info;
-  S.known = new Set([info && info.ip, v4 && v4.ip, v6 && v6.ip].filter(Boolean).map(x => x.toLowerCase()));
-
-  if (!info && !v4 && !v6) {
-    setChip('ip', 'bad', 'دریافت نشد');
-    $('#heroIP').textContent = 'نامشخص';
-    $('#heroLoc').textContent = 'هیچ‌کدام از APIها پاسخ ندادند (اینترنت قطع است یا مسدود شده‌اند).';
-    $('#details').innerHTML = '<div class="note">لطفاً اتصال را بررسی کنید و «تست مجدد همه» را بزنید.</div>';
-    $('#mapBox').innerHTML = '';
-    renderBrowser();
-    return;
-  }
-
-  const main = (info && info.ip) || (v4 && v4.ip) || (v6 && v6.ip);
-  $('#heroIP').textContent = main;
-  if (info) {
-    $('#heroFlag').innerHTML = flagHTML(info.cc);
-    const name = countryFa(info.cc, info.country);
-    $('#heroLoc').textContent = [info.city, info.region, name].filter(Boolean).join('، ');
-    const b = [];
-    if (info.type) b.push(String(info.type).toUpperCase().startsWith('IPV') ? String(info.type).replace(/^ipv/i, 'IPv') : info.type);
-    if (info.cc) b.push(info.cc.toUpperCase());
-    if (info.asn) b.push(info.asn);
-    if (info.isp) b.push(info.isp);
-    if (info.proxy) b.push('پروکسی/VPN');
-    $('#heroBadges').innerHTML = b.map(x => `<span class="badge ltr">${esc(x)}</span>`).join('');
-  } else {
-    $('#heroLoc').textContent = 'جزئیات موقعیت در دسترس نیست (فقط IP شناسایی شد).';
-  }
-
-  // details
-  let localTime = '';
-  if (info && info.tz) {
-    try { localTime = new Date().toLocaleTimeString('en-GB', { timeZone: info.tz, hour: '2-digit', minute: '2-digit' }); } catch (e) {}
-  }
-  const rows = [];
-  rows.push(kv('IPv4', v4 && v4.ip, true));
-  rows.push(kv('IPv6', v6 ? v6.ip : 'ندارد / شناسایی نشد', true));
-  if (info) {
-    rows.push(kv('کشور', countryFa(info.cc, info.country) + (info.country ? ` (${info.country})` : '') + (info.cc ? ` · ${info.cc.toUpperCase()}` : '')));
-    rows.push(kv('استان / منطقه', info.region));
-    rows.push(kv('شهر', info.city));
-    rows.push(kv('کد پستی', info.postal, true));
-    rows.push(kv('ISP', info.isp, true));
-    rows.push(kv('سازمان', info.org, true));
-    rows.push(kv('ASN', info.asn, true));
-    rows.push(kv('دامنه', info.domain, true));
-    rows.push(kv('منطقه زمانی', info.tz, true));
-    rows.push(kv('ساعت محلی', localTime, true));
-    if (info.lat != null && !isNaN(info.lat)) rows.push(kv('مختصات', `${info.lat}, ${info.lon}`, true));
-    if (info.continent) rows.push(kv('قاره', info.continent));
-    if (info.currency) rows.push(kv('ارز', info.currency));
-    if (info.call) rows.push(kv('کد تلفن', '+' + String(info.call).replace('+', ''), true));
-    rows.push(kv('منبع داده', info.source, true));
-  }
-  $('#details').innerHTML = `<div class="kvs">${rows.join('')}</div>`;
-
-  // map
-  if (info && info.lat != null && !isNaN(info.lat) && !isNaN(info.lon)) {
-    const la = +info.lat, lo = +info.lon;
-    const bbox = `${lo - 0.25},${la - 0.15},${lo + 0.25},${la + 0.15}`;
-    $('#mapBox').innerHTML =
-      `<iframe loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${la},${lo}"></iframe>` +
-      `<div class="note"><a style="color:var(--accent)" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${la}&mlon=${lo}#map=10/${la}/${lo}">باز کردن در نقشهٔ بزرگ</a></div>`;
-  } else {
-    $('#mapBox').innerHTML = '<div class="note">مختصات در دسترس نیست.</div>';
-  }
-
-  setChip('ip', 'ok', info ? `${countryFa(info.cc, info.country)} ${ccEmoji(info.cc)}` : 'شناسایی شد');
-  renderBrowser();
-}
-
-/* ---------- browser info ---------- */
-function renderBrowser() {
-  const bTz = (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '';
-  const ipTz = S.info && S.info.tz;
-  let tzNote = '';
-  if (ipTz && bTz) {
-    const a = tzOffset(bTz), b = tzOffset(ipTz);
-    if (a && b && a !== b) tzNote = `<span class="tag warn">ناهمخوان با IP (${esc(ipTz)})</span>`;
-    else if (a && b) tzNote = '<span class="tag ok">همخوان با IP</span>';
-  }
-  const c = navigator.connection || {};
-  const rows = [
-    kv('User-Agent', navigator.userAgent, true),
-    kv('زبان‌ها', (navigator.languages || [navigator.language]).join(', '), true),
-    `<div class="kv"><span class="k">منطقه زمانی مرورگر</span><span class="v"><span class="ltr">${esc(bTz)}</span> ${tzNote}</span></div>`,
-    kv('اندازه صفحه', `${screen.width}×${screen.height} @${window.devicePixelRatio || 1}x`, true),
-    kv('WebRTC', (window.RTCPeerConnection || window.webkitRTCPeerConnection) ? 'پشتیبانی می‌شود' : 'غیرفعال / پشتیبانی نمی‌شود'),
-    kv('کوکی', navigator.cookieEnabled ? 'فعال' : 'غیرفعال'),
-    kv('Do Not Track', navigator.doNotTrack === '1' ? 'روشن' : 'خاموش / نامشخص')
-  ];
-  if (c.effectiveType) rows.push(kv('نوع اتصال', `${c.effectiveType}${c.downlink ? ' · ' + c.downlink + ' Mbps' : ''}${c.rtt ? ' · ' + c.rtt + ' ms' : ''}`, true));
-  $('#browser').innerHTML = `<div class="kvs">${rows.join('')}</div>` +
-    '<div class="note">اگر VPN/پروکسی دارید و منطقه زمانی مرورگر با کشور IP نمی‌خواند، سایت‌ها می‌توانند این را ببینند.</div>';
-}
-
-/* ---------- WebRTC leak ---------- */
-function classify(addr) {
-  if (/\.local$/i.test(addr)) return 'mdns';
-  if (addr.includes(':')) {
-    const a = addr.toLowerCase();
-    if (a === '::1' || a.startsWith('fe80') || /^f[cd]/.test(a)) return 'local6';
-    return 'public6';
-  }
-  const p = addr.split('.').map(Number);
-  if (p[0] === 10 || p[0] === 127 || (p[0] === 172 && p[1] >= 16 && p[1] <= 31) ||
-      (p[0] === 192 && p[1] === 168) || (p[0] === 169 && p[1] === 254) || (p[0] === 100 && p[1] >= 64 && p[1] <= 127)) return 'local4';
-  return 'public4';
-}
-const KIND_LABEL = { mdns: ['mDNS (محافظت‌شده)', 'ok'], local4: ['محلی IPv4', 'warn'], local6: ['محلی IPv6', 'warn'], public4: ['عمومی IPv4', ''], public6: ['عمومی IPv6', ''] };
-
-function gatherWebRTC() {
-  return new Promise(resolve => {
-    const RTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
-    if (!RTC) return resolve({ unsupported: true, found: new Map() });
-    const found = new Map();
-    let pc, done = false;
-    const add = line => {
-      const m = String(line).match(/candidate:\S+\s+\d+\s+(\w+)\s+\d+\s+(\S+)\s+(\d+)\s+typ\s+(\w+)/i);
-      if (!m) return;
-      const addr = m[2];
-      if (!found.has(addr)) found.set(addr, { addr, types: new Set() });
-      found.get(addr).types.add(m[4]);
-    };
-    const finish = () => {
-      if (done) return;
-      done = true;
-      try {
-        const sdp = pc.localDescription && pc.localDescription.sdp;
-        if (sdp) sdp.split(/\r?\n/).filter(l => l.startsWith('a=candidate:')).forEach(add);
-      } catch (e) {}
-      try { pc.close(); } catch (e) {}
-      resolve({ found });
-    };
-    try {
-      pc = new RTC({ iceServers: [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun1.l.google.com:19302' },
-        { urls: 'stun:stun.cloudflare.com:3478' }
-      ]});
-    } catch (e) { return resolve({ unsupported: true, found }); }
-    pc.onicecandidate = e => { if (!e.candidate) finish(); else add(e.candidate.candidate); };
-    pc.onicegatheringstatechange = () => { if (pc.iceGatheringState === 'complete') finish(); };
-    try {
-      pc.createDataChannel('leaktest');
-      pc.createOffer().then(o => pc.setLocalDescription(o)).catch(finish);
-    } catch (e) { finish(); }
-    setTimeout(finish, 7000);
-  });
-}
-
-async function runWebRTC() {
-  setChip('rtc', 'load', 'در حال تست…');
-  $('#rtc').innerHTML = loading('در حال جمع‌آوری ICE candidateها…');
-  const { found, unsupported } = await gatherWebRTC();
-
-  if (unsupported) {
-    setChip('rtc', 'ok', 'غیرفعال');
-    $('#rtc').innerHTML = '<div class="verdict ok"><b>WebRTC در این مرورگر غیرفعال است</b>نشتی از این راه ممکن نیست.</div>';
-    return;
-  }
-  const list = [...found.values()].map(x => ({ ...x, kind: classify(x.addr) }));
-  const pub = list.filter(x => x.kind === 'public4' || x.kind === 'public6');
-  const leaked = S.known.size ? pub.filter(x => !S.known.has(x.addr.toLowerCase())) : [];
-  const localExposed = list.filter(x => x.kind === 'local4' || x.kind === 'local6');
-
-  let vClass, vTitle, vText;
-  if (!list.length) {
-    vClass = 'ok'; vTitle = 'هیچ candidate‌ای دیده نشد';
-    vText = 'احتمالاً WebRTC توسط افزونه یا تنظیمات مرورگر مسدود شده است.';
-  } else if (!S.known.size && pub.length) {
-    vClass = 'warn'; vTitle = 'مقایسه ممکن نیست';
-    vText = 'IP اصلی دریافت نشد؛ IPهای عمومی زیر را خودتان با IP اتصال مقایسه کنید.';
-  } else if (leaked.length) {
-    vClass = 'bad'; vTitle = 'نشت WebRTC شناسایی شد!';
-    vText = 'WebRTC یک IP عمومی نشان می‌دهد که با IP اصلی اتصال شما یکی نیست (معمولاً IP واقعی شما کنار VPN).';
-  } else if (pub.length) {
-    vClass = 'ok'; vTitle = 'نشتی دیده نشد';
-    vText = 'IPهای عمومیِ WebRTC با IP اتصال شما یکی هستند.';
-  } else {
-    vClass = 'ok'; vTitle = 'IP عمومی لو نمی‌رود';
-    vText = 'فقط آدرس‌های محلی/محافظت‌شده دیده شد.';
-  }
-  if (localExposed.length && vClass === 'ok') vText += ' (آدرس محلی شبکهٔ داخلی نمایان است که معمولاً خطری ندارد.)';
-
-  const rows = list.map((x, i) => {
-    const [lbl, cls] = KIND_LABEL[x.kind];
-    const isLeak = leaked.includes(x);
-    const tag = isLeak ? '<span class="tag bad">نشت</span>' : (x.kind.startsWith('public') ? '<span class="tag ok">همخوان</span>' : `<span class="tag ${cls}">${esc(lbl)}</span>`);
-    return `<tr><td class="ip-cell">${esc(x.addr)}</td><td>${esc([...x.types].join(', '))}<br><span class="label">${esc(lbl)}</span></td><td id="rtcinfo-${i}">${tag}</td></tr>`;
-  }).join('');
-  $('#rtc').innerHTML =
-    `<div class="verdict ${vClass}"><b>${vTitle}</b>${vText}</div>` +
-    (list.length ? `<table><thead><tr><th>آدرس</th><th>نوع candidate</th><th>وضعیت</th></tr></thead><tbody>${rows}</tbody></table>` : '') +
-    '<div class="note">آدرس‌های .local (mDNS) یعنی مرورگر IP محلی را پنهان کرده است.</div>';
-  setChip('rtc', vClass, vClass === 'bad' ? 'نشت دارد' : (vClass === 'warn' ? 'نامشخص' : 'ایمن'));
-
-  // lookup country for public IPs that differ
-  list.forEach((x, i) => {
-    if (!leaked.includes(x)) return;
-    fetchJSON('https://ipwho.is/' + encodeURIComponent(x.addr), 6000).then(d => {
-      if (d && d.success !== false) {
-        const el = $('#rtcinfo-' + i);
-        if (el) el.innerHTML = `<span class="tag bad">نشت</span><br>${flagHTML(d.country_code, true)}${esc(countryFa(d.country_code, d.country))}<br><span class="label ltr">${esc((d.connection && d.connection.isp) || '')}</span>`;
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
-    }).catch(() => {});
-  });
-}
 
-/* ---------- DNS leak ---------- */
-async function dnsBash() {
-  const id = (await fetchText('https://bash.ws/id', 8000)).trim();
-  if (!/^[\w-]{4,40}$/.test(id)) throw new Error('bad id');
-  const jobs = [];
-  for (let i = 1; i <= 10; i++) {
-    jobs.push(fetchWithTimeout(`https://${i}.${id}.bash.ws/`, 5000, { mode: 'no-cors' }).catch(() => {}));
-  }
-  await Promise.race([Promise.allSettled(jobs), sleep(9000)]);
-  await sleep(800);
-  const data = await fetchJSON(`https://bash.ws/dnsleak/test/${id}?json`, 10000);
-  const out = data.filter(x => x.type === 'dns').map(x => ({ ip: x.ip, cc: x.country, country: x.country_name, asn: x.asn || '' }));
-  if (!out.length) throw new Error('empty');
-  return out;
-}
-async function dnsEdns() {
-  const rand = () => Math.random().toString(36).slice(2, 12);
-  const res = await Promise.allSettled([1, 2, 3].map(() => fetchJSON(`https://${rand()}.edns.ip-api.com/json`, 8000)));
-  const map = new Map();
-  res.forEach(r => {
-    if (r.status !== 'fulfilled' || !r.value || !r.value.dns) return;
-    const d = r.value.dns, parts = String(d.geo || '').split(' - ');
-    if (d.ip && !map.has(d.ip)) map.set(d.ip, { ip: d.ip, cc: '', country: parts[0] || '', asn: parts.slice(1).join(' - ') });
-  });
-  if (!map.size) throw new Error('empty');
-  return [...map.values()];
-}
-const PUBLIC_DNS = /google|cloudflare|quad9|opendns|cisco|adguard|nextdns|yandex|level3|comodo/i;
+      function toFaDigits(val) {
+        return String(val).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+      }
 
-async function runDNS() {
-  setChip('dns', 'load', 'در حال تست…');
-  $('#dns').innerHTML = loading('در حال ارسال درخواست‌های DNS آزمایشی (تا ۲۰ ثانیه)…');
-  let list = null, via = '';
-  try { list = await dnsBash(); via = 'bash.ws'; } catch (e) {}
-  if (!list) { try { list = await dnsEdns(); via = 'edns.ip-api.com'; } catch (e) {} }
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2000);
+      }
 
-  if (!list) {
-    setChip('dns', 'warn', 'انجام نشد');
-    $('#dns').innerHTML = '<div class="verdict warn"><b>تست DNS انجام نشد</b>سرویس تست در دسترس نبود یا توسط شبکه/افزونهٔ مسدودکننده بسته شده است. ' +
-      'اگر صفحه را روی HTTPS میزبانی کرده‌اید، پشتیبان HTTP هم مرورگر مسدود می‌کند؛ فایل را به‌صورت لوکال باز کنید یا «تست مجدد» بزنید.</div>';
-    return;
-  }
+      function setChip(id, type, text) {
+        const el = $(id);
+        if (!el) return;
+        el.className = 'badge ' + type;
+        el.innerHTML = '<span class="dot"></span>' + esc(text);
+      }
 
-  const info = S.info || {};
-  const myAsn = asnNum(info.asn);
-  const myCc = (info.cc || '').toUpperCase();
-  const myCountryEn = (info.country || '').toLowerCase();
-  const diffCountry = x => {
-    if (x.cc && myCc) return x.cc.toUpperCase() !== myCc;
-    if (x.country && myCountryEn) return x.country.toLowerCase() !== myCountryEn;
-    return false;
-  };
-  const sameAsn = x => myAsn && asnNum(x.asn) === myAsn;
-  const isPublic = x => PUBLIC_DNS.test(x.asn || '');
+      function asnNum(val) {
+        const m = String(val || '').match(/\d+/);
+        return m ? m[0] : '';
+      }
 
-  let vClass, vTitle, vText;
-  if (!S.info) {
-    vClass = 'warn'; vTitle = 'مقایسه ممکن نیست';
-    vText = 'اطلاعات IP در دسترس نبود؛ سرورهای DNS زیر را خودتان بررسی کنید.';
-  } else if (list.some(diffCountry)) {
-    vClass = 'bad'; vTitle = 'احتمال نشت DNS';
-    vText = 'حداقل یک DNS resolver در کشوری غیر از کشور IP شما قرار دارد. اگر VPN روشن است، DNS درخواست‌هایتان از مسیر VPN نمی‌گذرد.';
-  } else if (list.every(sameAsn)) {
-    vClass = 'ok'; vTitle = 'DNS با IP شما همخوان است';
-    vText = 'سرورهای DNS متعلق به همان شبکه‌ای هستند که IP شما از آن می‌آید.';
-  } else if (list.every(x => isPublic(x) || sameAsn(x))) {
-    vClass = 'warn'; vTitle = 'DNS عمومی (نیاز به بررسی)';
-    vText = 'از DNS عمومی مثل Google/Cloudflare استفاده می‌شود. اگر عمداً تنظیم کرده‌اید مشکلی نیست؛ در غیر این‌صورت بررسی کنید.';
-  } else {
-    vClass = 'warn'; vTitle = 'ناهمخوانی ISP / DNS';
-    vText = 'DNS resolver به سازمانی غیر از ISP فعلی شما تعلق دارد. اگر VPN دارید، احتمالاً DNS از ISP اصلی شما می‌آید (نشت).';
-  }
+      function countryFlag(cc) {
+        if (!cc || cc.length !== 2) return '';
+        const up = cc.toUpperCase();
+        return String.fromCodePoint(...[...up].map((c) => 127397 + c.charCodeAt(0)));
+      }
 
-  const rows = list.map(x => {
-    const bad = S.info && diffCountry(x);
-    return `<tr><td class="ip-cell">${esc(x.ip)}</td>` +
-      `<td>${flagHTML(x.cc, true)}${esc(x.cc ? countryFa(x.cc, x.country) : x.country)}</td>` +
-      `<td class="ltr">${esc(x.asn)}</td>` +
-      `<td>${bad ? '<span class="tag bad">کشور متفاوت</span>' : (isPublic(x) ? '<span class="tag warn">DNS عمومی</span>' : '<span class="tag ok">هم‌کشور</span>')}</td></tr>`;
-  }).join('');
+      function countryFa(cc, fallback) {
+        if (!cc) return fallback || 'نامشخص';
+        try {
+          if (typeof Intl !== 'undefined' && Intl.DisplayNames) {
+            const dn = new Intl.DisplayNames(['fa'], { type: 'region' });
+            return dn.of(cc.toUpperCase()) || fallback || cc;
+          }
+        } catch (e) {}
+        return fallback || cc;
+      }
 
-  $('#dns').innerHTML =
-    `<div class="verdict ${vClass}"><b>${vTitle}</b>${vText}</div>` +
-    `<table><thead><tr><th>DNS Resolver</th><th>کشور</th><th>ASN / ارائه‌دهنده</th><th>وضعیت</th></tr></thead><tbody>${rows}</tbody></table>` +
-    `<div class="note">تعداد سرورهای دیده‌شده: ${list.length} · منبع: <span class="ltr">${via}</span>. این تشخیص تقریبی است؛ برای قطعیت با خاموش/روشن کردن VPN مقایسه کنید.</div>`;
-  setChip('dns', vClass, vClass === 'bad' ? 'احتمال نشت' : (vClass === 'ok' ? 'ایمن' : 'بررسی شود'));
-}
+      function detectPublicDns(asnStr) {
+        for (const item of PUBLIC_DNS_HINTS) {
+          if (item.re.test(asnStr || '')) return item.name;
+        }
+        return '';
+      }
 
-/* ---------- wiring ---------- */
-async function runAll() {
-  await runIP();
-  await Promise.all([runWebRTC(), runDNS()]);
-}
-$('#btnAll').onclick = runAll;
-$('#btnRtc').onclick = runWebRTC;
-$('#btnDns').onclick = runDNS;
-$('#btnCopy').onclick = async () => {
-  const t = $('#heroIP').textContent;
-  try { await navigator.clipboard.writeText(t); } catch (e) {
-    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e2) {} ta.remove();
-  }
-  const b = $('#btnCopy'); const o = b.textContent; b.textContent = 'کپی شد ✓'; setTimeout(() => b.textContent = o, 1500);
-};
-renderBrowser();
-runAll();
-</script>
+      function isAsciiText(s) {
+        return /^[\x20-\x7E×]+$/.test(String(s || ''));
+      }
+
+      /* ---------------- Theme Management (System Default + Light/Dark) ---------------- */
+      function getResolvedTheme(pref) {
+        if (pref === 'light' || pref === 'dark') return pref;
+        return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+
+      function getMapTileUrl(theme) {
+        return theme === 'dark'
+          ? 'https://server.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+          : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+      }
+
+      function applyTheme(pref, persist) {
+        state.themePref = pref;
+        const resolved = getResolvedTheme(pref);
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-pref', pref);
+
+        if (persist) {
+          try { localStorage.setItem('ipcheck-theme', pref); } catch (e) {}
+        }
+
+        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-set-theme') === pref);
+        });
+
+        if (state.map && typeof L !== 'undefined') {
+          if (state.tileLayer) state.map.removeLayer(state.tileLayer);
+          state.tileLayer = L.tileLayer(getMapTileUrl(resolved), { maxZoom: 16 }).addTo(state.map);
+          if (state.marker) {
+            const color = resolved === 'dark' ? '#38bdf8' : '#18181b';
+            state.marker.setStyle({ color, fillColor: color });
+          }
+        }
+      }
+
+      function initTheme() {
+        let saved = 'system';
+        try { saved = localStorage.getItem('ipcheck-theme') || 'system'; } catch (e) {}
+        applyTheme(saved, false);
+
+        document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyTheme(btn.getAttribute('data-set-theme'), true);
+          });
+        });
+
+        if (window.matchMedia) {
+          const mq = window.matchMedia('(prefers-color-scheme: dark)');
+          const onSystemChange = () => {
+            if (state.themePref === 'system') applyTheme('system', false);
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+          else if (mq.addListener) mq.addListener(onSystemChange);
+        }
+      }
+
+      async function fetchJSON(url, timeoutMs) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs || 7000);
+        try {
+          const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function randomDigits(len) {
+        if (window.crypto && crypto.getRandomValues) {
+          const buf = new Uint32Array(len);
+          crypto.getRandomValues(buf);
+          let out = '';
+          for (let i = 0; i < len; i++) out += String(buf[i] % 10);
+          return out.replace(/^0/, '1');
+        }
+        return String(Math.floor(1000000 + Math.random() * 9000000));
+      }
+
+      function randomAlphaNum(len) {
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        let out = '';
+        if (window.crypto && crypto.getRandomValues) {
+          const buf = new Uint8Array(len);
+          crypto.getRandomValues(buf);
+          for (let i = 0; i < len; i++) out += chars[buf[i] % chars.length];
+          return out;
+        }
+        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      /* ---------------- Map & Browser ---------------- */
+      function initOrUpdateMap(lat, lon, label) {
+        const mapEl = $('map');
+        if (typeof L === 'undefined') {
+          mapEl.innerHTML = '<div class="muted-note" style="padding:14px;text-align:center;">نقشه در دسترس نیست.</div>';
+          return;
+        }
+        if (typeof lat !== 'number' || typeof lon !== 'number' || Number.isNaN(lat) || Number.isNaN(lon)) {
+          return;
+        }
+        const resolved = getResolvedTheme(state.themePref);
+        const color = resolved === 'dark' ? '#38bdf8' : '#18181b';
+
+        if (!state.map) {
+          state.map = L.map('map', {
+            zoomControl: false,
+            attributionControl: false
+          }).setView([lat, lon], 9);
+
+          state.tileLayer = L.tileLayer(getMapTileUrl(resolved), { maxZoom: 16 }).addTo(state.map);
+
+          state.marker = L.circleMarker([lat, lon], {
+            radius: 7,
+            color,
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 0.45
+          }).addTo(state.map);
+        } else {
+          state.map.setView([lat, lon], 9);
+          state.marker.setLatLng([lat, lon]);
+        }
+        if (label) state.marker.bindTooltip(label, { direction: 'top' });
+      }
+
+      function renderBrowser() {
+        const ua = navigator.userAgent || '';
+        let browser = 'نامشخص';
+        if (/Edg\//i.test(ua)) browser = 'Edge';
+        else if (/OPR\//i.test(ua)) browser = 'Opera';
+        else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+        else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+        else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+        let os = 'نامشخص';
+        if (/Windows/i.test(ua)) os = 'Windows';
+        else if (/Android/i.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iOS/i.test(ua)) os = 'iOS';
+        else if (/Mac OS/i.test(ua)) os = 'macOS';
+        else if (/Linux/i.test(ua)) os = 'Linux';
+
+        let tz = '—';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '—'; } catch (e) {}
+
+        const rows = [
+          ['مرورگر', browser],
+          ['سیستم‌عامل', os],
+          ['زبان', (navigator.language || '—').toUpperCase()],
+          ['وضوح صفحه', window.screen ? (window.screen.width + '×' + window.screen.height) : '—'],
+          ['زمان سیستم', tz],
+          ['پروتکل', location.protocol.replace(':', '').toUpperCase()]
+        ];
+
+        $('browserBox').innerHTML = rows.map(([k, v]) =>
+          `<tr><td>${esc(k)}</td><td class="${isAsciiText(v) ? 'ltr' : ''}">${esc(v)}</td></tr>`
+        ).join('');
+      }
+
+      /* ---------------- IP Info ---------------- */
+      async function fetchIpDetails(targetIp) {
+        const suffix = targetIp ? encodeURIComponent(targetIp) : '';
+
+        try {
+          const d = await fetchJSON('https://ipwho.is/' + suffix, 6000);
+          if (d && d.success !== false && d.ip) {
+            return {
+              ip: d.ip,
+              countryCode: d.country_code || '',
+              country: countryFa(d.country_code, d.country),
+              city: d.city || d.region || '',
+              isp: (d.connection && (d.connection.isp || d.connection.org)) || '',
+              asn: d.connection && d.connection.asn ? 'AS' + d.connection.asn : '',
+              lat: Number(d.latitude),
+              lon: Number(d.longitude),
+              tz: (d.timezone && d.timezone.id) || ''
+            };
+          }
+        } catch (e) {}
+
+        try {
+          const url = targetIp ? ('https://api.ipapi.is/?q=' + suffix) : 'https://api.ipapi.is/';
+          const d = await fetchJSON(url, 6000);
+          if (d && d.ip) {
+            const loc = d.location || {};
+            const asnObj = d.asn || {};
+            return {
+              ip: d.ip,
+              countryCode: loc.country_code || '',
+              country: countryFa(loc.country_code, loc.country),
+              city: loc.city || loc.state || '',
+              isp: asnObj.org || (d.company && d.company.name) || '',
+              asn: asnObj.asn ? 'AS' + asnObj.asn : '',
+              lat: Number(loc.latitude),
+              lon: Number(loc.longitude),
+              tz: loc.timezone || ''
+            };
+          }
+        } catch (e) {}
+
+        if (!targetIp) {
+          const d = await fetchJSON('https://get.geojs.io/v1/ip/geo.json', 6000);
+          if (d && d.ip) {
+            return {
+              ip: d.ip,
+              countryCode: d.country_code || '',
+              country: countryFa(d.country_code, d.country),
+              city: d.city || d.region || '',
+              isp: d.organization_name || d.organization || '',
+              asn: d.asn ? 'AS' + d.asn : '',
+              lat: Number(d.latitude),
+              lon: Number(d.longitude),
+              tz: d.timezone || ''
+            };
+          }
+        }
+
+        throw new Error('عدم دسترسی به سرویس استعلام IP');
+      }
+
+      async function runIP() {
+        const hero = $('heroIP');
+        hero.classList.remove('is-ip');
+        hero.textContent = 'در حال دریافت...';
+        setChip('chipIP', 'info', 'IP: در حال بررسی');
+        try {
+          const info = await fetchIpDetails();
+          state.ipInfo = info;
+          hero.classList.add('is-ip');
+          hero.textContent = info.ip;
+          const flag = countryFlag(info.countryCode);
+          const locText = [flag, info.city, info.country].filter(Boolean).join(' ').trim();
+          $('metaLoc').textContent = locText || 'نامشخص';
+          $('metaIsp').textContent = info.isp || 'نامشخص';
+          $('metaAsn').textContent = info.asn || '—';
+          $('metaTz').textContent = info.tz || '—';
+
+          if (!Number.isNaN(info.lat) && !Number.isNaN(info.lon)) {
+            $('metaCoords').textContent = info.lat.toFixed(2) + ', ' + info.lon.toFixed(2);
+            initOrUpdateMap(info.lat, info.lon, locText || info.ip);
+          } else {
+            $('metaCoords').textContent = '—';
+          }
+          setChip('chipIP', 'ok', 'IP: ' + (info.countryCode || 'متصل'));
+        } catch (err) {
+          state.ipInfo = null;
+          hero.classList.remove('is-ip');
+          hero.textContent = 'خطا در دریافت IP';
+          setChip('chipIP', 'bad', 'IP: خطا');
+        }
+      }
+
+      /* ---------------- DNS Leak Test (GitHub Pages HTTPS + CORS Fixed) ---------------- */
+      async function dnsViaBashClientSide() {
+        const testId = randomDigits(7);
+        const triggers = [];
+        for (let i = 1; i <= 7; i++) {
+          const subUrl = `https://${i}.${testId}.bash.ws/`;
+          triggers.push(
+            fetch(subUrl, { mode: 'no-cors', cache: 'no-store' }).catch(() => null)
+          );
+        }
+        await Promise.race([
+          Promise.allSettled(triggers),
+          new Promise((r) => setTimeout(r, 2600))
+        ]);
+        await new Promise((r) => setTimeout(r, 450));
+
+        const data = await fetchJSON(`https://bash.ws/dnsleak/test/${testId}?json`, 7000);
+        if (!Array.isArray(data)) throw new Error('پاسخ نامعتبر از سرویس DNS');
+
+        const servers = data
+          .filter((item) => item && item.type === 'dns' && item.ip)
+          .map((item) => ({
+            ip: item.ip,
+            countryCode: (item.country || '').toUpperCase(),
+            country: countryFa(item.country, item.country_name),
+            asn: item.asn || 'نامشخص'
+          }));
+
+        if (!servers.length) throw new Error('سرور DNS شناسایی نشد');
+        return { source: 'bash.ws', servers };
+      }
+
+      async function dnsViaEdnsHttpOnly() {
+        if (location.protocol === 'https:') {
+          throw new Error('Mixed Content blocked on HTTPS');
+        }
+        const token = randomAlphaNum(32);
+        const data = await fetchJSON(`http://${token}.edns.ip-api.com/json`, 6000);
+        if (!data || !data.dns || !data.dns.ip) throw new Error('No EDNS result');
+        return {
+          source: 'edns.ip-api.com',
+          servers: [{
+            ip: data.dns.ip,
+            countryCode: '',
+            country: data.dns.geo || 'نامشخص',
+            asn: data.dns.geo || 'نامشخص'
+          }]
+        };
+      }
+
+      async function checkDohLatency() {
+        const targets = [
+          { name: 'Cloudflare DoH', url: 'https://cloudflare-dns.com/dns-query?name=example.com&type=A', headers: { Accept: 'application/dns-json' } },
+          { name: 'Google DoH', url: 'https://dns.google/resolve?name=example.com&type=A', headers: {} }
+        ];
+        const results = await Promise.all(targets.map(async (t) => {
+          const t0 = performance.now();
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 4500);
+            const res = await fetch(t.url, { headers: t.headers, cache: 'no-store', signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            await res.json();
+            return { name: t.name, ok: true, ms: Math.round(performance.now() - t0) };
+          } catch (e) {
+            return { name: t.name, ok: false, ms: null };
+          }
+        }));
+        return results;
+      }
+
+      async function runDNS() {
+        const myRun = ++state.dnsRunId;
+        $('btnDns').disabled = true;
+        $('dnsCountBadge').textContent = '…';
+        setChip('chipDns', 'info', 'DNS: در حال بررسی');
+        $('dnsBox').innerHTML = '<div class="muted-note"><span class="spinner"></span>در حال ارسال درخواست‌های DNS و دریافت نتیجه...</div>';
+
+        try {
+          let result;
+          try {
+            result = await dnsViaBashClientSide();
+          } catch (e1) {
+            result = await dnsViaEdnsHttpOnly();
+          }
+          if (myRun !== state.dnsRunId) return;
+
+          const seen = new Set();
+          const servers = result.servers.filter((s) => {
+            if (seen.has(s.ip)) return false;
+            seen.add(s.ip);
+            return true;
+          });
+
+          const ipCC = state.ipInfo && state.ipInfo.countryCode ? state.ipInfo.countryCode.toUpperCase() : '';
+          const ipAsn = asnNum(state.ipInfo && state.ipInfo.asn);
+
+          let hasForeignNonPublic = false;
+          let hasPublicDns = false;
+
+          const itemsHtml = servers.map((s) => {
+            const pubName = detectPublicDns(s.asn);
+            if (pubName) hasPublicDns = true;
+
+            const sAsn = asnNum(s.asn);
+            const sameCC = ipCC && s.countryCode && ipCC === s.countryCode;
+            const sameAsn = ipAsn && sAsn && ipAsn === sAsn;
+
+            let badgeClass = 'ok';
+            let badgeText = 'هم‌مسیر با IP';
+            if (pubName) {
+              badgeClass = 'info';
+              badgeText = pubName;
+            } else if (ipCC && s.countryCode && !sameCC) {
+              hasForeignNonPublic = true;
+              badgeClass = 'bad';
+              badgeText = 'کشور متفاوت';
+            } else if (ipAsn && sAsn && !sameAsn) {
+              badgeClass = 'warn';
+              badgeText = 'ASN متفاوت';
+            }
+
+            const flag = countryFlag(s.countryCode);
+            return `
+              <div class="row-item">
+                <div class="row-main">
+                  <span class="row-ip ltr">${esc(s.ip)}</span>
+                  <span class="row-sub">${esc([flag, s.country, s.asn].filter(Boolean).join(' • '))}</span>
+                </div>
+                <span class="badge ${badgeClass}">${esc(badgeText)}</span>
+              </div>`;
+          }).join('');
+
+          const faCount = toFaDigits(servers.length);
+          let verdictClass = 'ok';
+          let verdictText = `امن — ${faCount} سرور DNS شناسایی شد و با مسیر IP شما هم‌خوانی دارد.`;
+          let chipType = 'ok';
+          let chipText = `DNS: امن (${faCount})`;
+
+          if (hasForeignNonPublic) {
+            verdictClass = 'bad';
+            verdictText = 'هشدار نشت DNS — سرور DNS با کشور IP اصلی متفاوت است.';
+            chipType = 'bad';
+            chipText = 'DNS: احتمال نشت';
+          } else if (hasPublicDns && servers.length > 0) {
+            verdictClass = 'ok';
+            verdictText = `امن — از DNS عمومی شناخته‌شده (${faCount} سرور) استفاده می‌شود.`;
+            chipType = 'ok';
+            chipText = `DNS: عمومی (${faCount})`;
+          }
+
+          $('dnsCountBadge').textContent = `${faCount} سرور`;
+          setChip('chipDns', chipType, chipText);
+          $('dnsBox').innerHTML = `
+            <div class="alert ${verdictClass}">${esc(verdictText)}</div>
+            <div class="scroll-area"><div class="list">${itemsHtml}</div></div>
+          `;
+        } catch (err) {
+          if (myRun !== state.dnsRunId) return;
+          const doh = await checkDohLatency();
+          if (myRun !== state.dnsRunId) return;
+
+          $('dnsCountBadge').textContent = 'محدود';
+          setChip('chipDns', 'warn', 'DNS: محدودیت دسترسی');
+          const dohRows = doh.map((d) => `
+            <div class="row-item">
+              <span>${esc(d.name)}</span>
+              <span class="badge ${d.ok ? 'ok ltr' : 'bad'}">${d.ok ? d.ms + ' ms' : 'مسدود'}</span>
+            </div>
+          `).join('');
+
+          $('dnsBox').innerHTML = `
+            <div class="alert warn">دسترسی به سرویس تست نشت DNS (bash.ws) در شبکه یا مسدودکننده تبلیغات شما محدود شده است.</div>
+            <div class="scroll-area"><div class="list">${dohRows}</div></div>
+          `;
+        } finally {
+          if (myRun === state.dnsRunId) $('btnDns').disabled = false;
+        }
+      }
+
+      /* ---------------- WebRTC Leak Test ---------------- */
+      function isPrivateIP(ip) {
+        return /^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.|fe80:|fc00:|fd00:|::1)/i.test(ip);
+      }
+
+      async function runWebRTC() {
+        const myRun = ++state.rtcRunId;
+        $('btnRtc').disabled = true;
+        setChip('chipRtc', 'info', 'WebRTC: در حال بررسی');
+        $('rtcBox').innerHTML = '<div class="muted-note"><span class="spinner"></span>در حال بررسی کاندیداهای WebRTC...</div>';
+
+        const RTCPeer = window.RTCPeerConnection || window.webkitRTCPeerConnection || window.mozRTCPeerConnection;
+        if (!RTCPeer) {
+          setChip('chipRtc', 'ok', 'WebRTC: غیرفعال');
+          $('rtcBox').innerHTML = '<div class="alert ok">WebRTC در این مرورگر غیرفعال است (نشتی وجود ندارد).</div>';
+          $('btnRtc').disabled = false;
+          return;
+        }
+
+        const found = { public: new Set(), local: new Set(), mdns: new Set() };
+        let pc;
+        try {
+          pc = new RTCPeer({
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun.cloudflare.com:3478' }
+            ]
+          });
+          pc.createDataChannel('chk');
+
+          await new Promise((resolve) => {
+            const done = () => {
+              clearTimeout(timer);
+              resolve();
+            };
+            const timer = setTimeout(done, 3200);
+
+            pc.onicecandidate = (e) => {
+              if (!e || !e.candidate) {
+                done();
+                return;
+              }
+              const cand = e.candidate.candidate || '';
+              const parts = cand.split(' ');
+              const addr = parts[4];
+              if (!addr) return;
+              if (addr.endsWith('.local')) {
+                found.mdns.add(addr);
+              } else if (/^[\da-fA-F:.]+$/.test(addr)) {
+                if (isPrivateIP(addr)) found.local.add(addr);
+                else found.public.add(addr);
+              }
+            };
+
+            pc.createOffer()
+              .then((offer) => pc.setLocalDescription(offer))
+              .catch(done);
+          });
+        } catch (e) {
+        } finally {
+          if (pc) {
+            try { pc.close(); } catch (e) {}
+          }
+        }
+
+        if (myRun !== state.rtcRunId) return;
+
+        const mainIp = state.ipInfo ? state.ipInfo.ip : '';
+        const pubList = [...found.public];
+        const locList = [...found.local];
+        const mdnsList = [...found.mdns];
+        const leakedPub = mainIp ? pubList.filter((ip) => ip !== mainIp) : [];
+
+        const rows = [];
+        for (const ip of pubList) {
+          const isLeak = mainIp && ip !== mainIp;
+          rows.push(`
+            <div class="row-item">
+              <div class="row-main">
+                <span class="row-ip ltr">${esc(ip)}</span>
+                <span class="row-sub">آدرس عمومی (Public)</span>
+              </div>
+              <span class="badge ${isLeak ? 'bad' : 'ok'}">${isLeak ? 'متفاوت از IP اصلی' : 'مطابق IP اصلی'}</span>
+            </div>`);
+        }
+        for (const ip of locList) {
+          rows.push(`
+            <div class="row-item">
+              <div class="row-main">
+                <span class="row-ip ltr">${esc(ip)}</span>
+                <span class="row-sub">آدرس شبکه داخلی (LAN)</span>
+              </div>
+              <span class="badge warn">محلی</span>
+            </div>`);
+        }
+        if (mdnsList.length) {
+          rows.push(`
+            <div class="row-item">
+              <div class="row-main">
+                <span class="row-ip ltr">${esc(mdnsList[0])}</span>
+                <span class="row-sub">محافظت‌شده با mDNS (${toFaDigits(mdnsList.length)} مورد)</span>
+              </div>
+              <span class="badge ok">محافظت‌شده</span>
+            </div>`);
+        }
+
+        let verdictClass = 'ok';
+        let verdictText = 'امن — هیچ نشت IP عمومی از طریق WebRTC شناسایی نشد.';
+        let chipType = 'ok';
+        let chipText = 'WebRTC: امن';
+
+        if (leakedPub.length > 0) {
+          verdictClass = 'bad';
+          verdictText = 'هشدار نشت WebRTC — آدرس عمومی متفاوت از IP فعلی شما لو رفته است.';
+          chipType = 'bad';
+          chipText = 'WebRTC: نشت IP';
+        } else if (locList.length > 0) {
+          verdictClass = 'warn';
+          verdictText = 'IP عمومی نشت نکرده، اما IP شبکه داخلی (LAN) قابل مشاهده است.';
+          chipType = 'warn';
+          chipText = 'WebRTC: فقط LAN';
+        }
+
+        setChip('chipRtc', chipType, chipText);
+        $('rtcBox').innerHTML = `
+          <div class="alert ${verdictClass}">${esc(verdictText)}</div>
+          <div class="scroll-area"><div class="list">${rows.length ? rows.join('') : '<div class="muted-note">هیچ آدرس IP توسط WebRTC افشا نشد.</div>'}</div></div>
+        `;
+        $('btnRtc').disabled = false;
+      }
+
+      /* ---------------- Speed Test (Cloudflare Edge CORS) ---------------- */
+      function setSpeedUi(running) {
+        state.speedRunning = running;
+        const btn = $('btnSpeed');
+        const btnTop = $('btnSpeedTop');
+        if (running) {
+          btn.textContent = 'توقف';
+          btn.className = 'btn btn-danger btn-sm';
+          btnTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg><span>توقف تست</span>';
+          btnTop.className = 'btn btn-danger';
+        } else {
+          btn.textContent = 'شروع تست';
+          btn.className = 'btn btn-primary btn-sm';
+          btnTop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg><span>تست سرعت</span>';
+          btnTop.className = 'btn btn-primary';
+        }
+      }
+
+      function median(arr) {
+        if (!arr.length) return 0;
+        const s = [...arr].sort((a, b) => a - b);
+        const mid = Math.floor(s.length / 2);
+        return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+      }
+
+      async function measurePing(signal) {
+        const times = [];
+        for (let i = 0; i < 6; i++) {
+          const t0 = performance.now();
+          const res = await fetch(`https://speed.cloudflare.com/__down?bytes=0&r=${Math.random()}`, {
+            cache: 'no-store',
+            signal
+          });
+          await res.arrayBuffer();
+          const dt = performance.now() - t0;
+          if (i > 0) times.push(dt);
+          $('spBar').style.width = Math.round(((i + 1) / 6) * 20) + '%';
+        }
+        const ping = Math.round(median(times));
+        let jitterSum = 0;
+        for (let i = 1; i < times.length; i++) jitterSum += Math.abs(times[i] - times[i - 1]);
+        const jitter = times.length > 1 ? Math.round(jitterSum / (times.length - 1)) : 0;
+        return { ping, jitter };
+      }
+
+      async function measureDownload(signal) {
+        const stages = [1_000_000, 5_000_000, 12_000_000];
+        let totalBytes = 0;
+        const tStart = performance.now();
+        const maxDurationMs = 7000;
+
+        for (let idx = 0; idx < stages.length; idx++) {
+          if (performance.now() - tStart > maxDurationMs) break;
+          const bytes = stages[idx];
+          const res = await fetch(`https://speed.cloudflare.com/__down?bytes=${bytes}&r=${Math.random()}`, {
+            cache: 'no-store',
+            signal
+          });
+          if (!res.ok) throw new Error('Download HTTP ' + res.status);
+
+          if (res.body && res.body.getReader) {
+            const reader = res.body.getReader();
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              totalBytes += value.byteLength;
+              const sec = Math.max((performance.now() - tStart) / 1000, 0.05);
+              const mbps = (totalBytes * 8) / (sec * 1_000_000);
+              $('spDown').textContent = mbps.toFixed(1);
+              const pct = Math.min(60, 20 + Math.round(((performance.now() - tStart) / maxDurationMs) * 40));
+              $('spBar').style.width = pct + '%';
+              if (performance.now() - tStart > maxDurationMs) {
+                try { await reader.cancel(); } catch (e) {}
+                break;
+              }
+            }
+          } else {
+            const buf = await res.arrayBuffer();
+            totalBytes += buf.byteLength;
+            const sec = Math.max((performance.now() - tStart) / 1000, 0.05);
+            $('spDown').textContent = ((totalBytes * 8) / (sec * 1_000_000)).toFixed(1);
+          }
+        }
+
+        const elapsed = Math.max((performance.now() - tStart) / 1000, 0.05);
+        return (totalBytes * 8) / (elapsed * 1_000_000);
+      }
+
+      async function measureUpload(signal) {
+        const sizes = [512_000, 1_500_000, 3_000_000];
+        let totalBytes = 0;
+        const tStart = performance.now();
+        const maxDurationMs = 6500;
+
+        for (let i = 0; i < sizes.length; i++) {
+          if (performance.now() - tStart > maxDurationMs) break;
+          const payload = new Uint8Array(sizes[i]);
+          const res = await fetch(`https://speed.cloudflare.com/__up?r=${Math.random()}`, {
+            method: 'POST',
+            body: payload,
+            cache: 'no-store',
+            signal
+          });
+          if (!res.ok) throw new Error('Upload HTTP ' + res.status);
+          await res.text().catch(() => '');
+          totalBytes += sizes[i];
+          const sec = Math.max((performance.now() - tStart) / 1000, 0.05);
+          const mbps = (totalBytes * 8) / (sec * 1_000_000);
+          $('spUp').textContent = mbps.toFixed(1);
+          const pct = Math.min(100, 60 + Math.round(((i + 1) / sizes.length) * 40));
+          $('spBar').style.width = pct + '%';
+        }
+
+        const elapsed = Math.max((performance.now() - tStart) / 1000, 0.05);
+        return (totalBytes * 8) / (elapsed * 1_000_000);
+      }
+
+      async function toggleSpeedTest() {
+        if (state.speedRunning) {
+          if (state.speedAbort) state.speedAbort.abort();
+          setSpeedUi(false);
+          $('spStatus').textContent = 'تست سرعت متوقف شد.';
+          $('spQuality').className = 'badge';
+          $('spQuality').textContent = 'متوقف';
+          return;
+        }
+
+        state.speedAbort = new AbortController();
+        const signal = state.speedAbort.signal;
+        setSpeedUi(true);
+        $('spDown').textContent = '…';
+        $('spUp').textContent = '…';
+        $('spPing').textContent = '…';
+        $('spJitter').textContent = '…';
+        $('spBar').style.width = '4%';
+        $('spQuality').className = 'badge info';
+        $('spQuality').textContent = 'در حال اجرا';
+
+        try {
+          $('spStatus').textContent = 'مرحله ۱ از ۳: اندازه‌گیری پینگ و جیتر...';
+          const { ping, jitter } = await measurePing(signal);
+          $('spPing').textContent = String(ping);
+          $('spJitter').textContent = String(jitter);
+
+          $('spStatus').textContent = 'مرحله ۲ از ۳: اندازه‌گیری سرعت دانلود...';
+          const down = await measureDownload(signal);
+          $('spDown').textContent = down.toFixed(1);
+
+          $('spStatus').textContent = 'مرحله ۳ از ۳: اندازه‌گیری سرعت آپلود...';
+          const up = await measureUpload(signal);
+          $('spUp').textContent = up.toFixed(1);
+          $('spBar').style.width = '100%';
+
+          let qText = 'ضعیف';
+          let qClass = 'bad';
+          if (down >= 50 && ping <= 60) { qText = 'عالی'; qClass = 'ok'; }
+          else if (down >= 15 && ping <= 120) { qText = 'خوب'; qClass = 'ok'; }
+          else if (down >= 5) { qText = 'متوسط'; qClass = 'warn'; }
+
+          $('spQuality').className = 'badge ' + qClass;
+          $('spQuality').textContent = qText;
+          $('spStatus').textContent = 'تست سرعت با موفقیت انجام شد.';
+        } catch (err) {
+          if (signal.aborted) return;
+          $('spStatus').textContent = 'خطا در اتصال به سرور تست سرعت (Cloudflare).';
+          $('spQuality').className = 'badge bad';
+          $('spQuality').textContent = 'خطا';
+        } finally {
+          setSpeedUi(false);
+        }
+      }
+
+      /* ---------------- Copy & Orchestration ---------------- */
+      function copyIP() {
+        const ip = state.ipInfo && state.ipInfo.ip ? state.ipInfo.ip : $('heroIP').textContent.trim();
+        if (!ip || ip.includes('در حال') || ip.includes('خطا')) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ip)
+            .then(() => toast('آدرس IP کپی شد'))
+            .catch(() => fallbackCopy(ip));
+        } else {
+          fallbackCopy(ip);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast('آدرس IP کپی شد');
+        } catch (e) {
+          toast('کپی انجام نشد');
+        }
+        document.body.removeChild(ta);
+      }
+
+      async function runAll() {
+        $('btnAll').disabled = true;
+        await runIP();
+        await Promise.all([runDNS(), runWebRTC()]);
+        $('btnAll').disabled = false;
+      }
+
+      $('btnCopy').addEventListener('click', copyIP);
+      $('btnAll').addEventListener('click', runAll);
+      $('btnDns').addEventListener('click', runDNS);
+      $('btnRtc').addEventListener('click', runWebRTC);
+      $('btnSpeed').addEventListener('click', toggleSpeedTest);
+      $('btnSpeedTop').addEventListener('click', toggleSpeedTest);
+
+      initTheme();
+      renderBrowser();
+      runAll();
+    })();
+  </script>
 </body>
 </html>
