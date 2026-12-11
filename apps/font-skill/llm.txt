@@ -1,0 +1,98 @@
+# اسکیل فونت فارسی (Persian Fonts Skill)
+هدف: جایگزینی فونت پیش‌فرض کاربرگ‌ها، اسلایدها و صفحات آموزشی فارسی با ترکیب «لاله‌زار» (تیترها) و «میخک» (متن بدنه) از طریق لینک مستقیم CSS.
+
+## قوانین اجباری (MUST)
+1. برای همه‌ی تیترها (`h1`, `h2`, `h3`, `.fa-heading`) **فقط** از فونت `"Lalezar"` با `font-weight: 400` استفاده کن.
+2. برای همه‌ی متن‌های بدنه، گزینه‌ها، دکمه‌ها، جدول‌ها و زیرنویس‌ها (`body`, `.fa-body`) **فقط** از فونت `"Mikhak"` (وزن‌های `400`, `500`, `700`) استفاده کن.
+3. **هرگز** از `Vazirmatn`، `Vazir`، `Arial`، `Tahoma` یا `Times New Roman` به‌عنوان فونت اصلی استفاده نکن و Google Fonts را برای Vazirmatn اضافه نکن.
+4. **هرگز** فایل فونت (Base64 یا `@font-face` محلی) را داخل HTML جاسازی نکن؛ فقط CSS را از لینک رسمی زیر بارگذاری کن:
+   `https://ali.id.ir/apps/font-skill/css/v1/fonts.css`
+5. تگ ریشه باید همیشه `lang="fa" dir="rtl"` داشته باشد.
+
+## قطعه‌ی آماده‌ی کپی (HTML)
+این کد را دقیقاً داخل `<head>` قرار بده:
+
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://ali.id.ir" crossorigin>
+  <link rel="stylesheet" href="https://ali.id.ir/apps/font-skill/css/v1/fonts.css">
+  <style>
+    :root {
+      --font-heading: "Lalezar", "B Titr", "Geeza Pro", system-ui, sans-serif;
+      --font-body: "Mikhak", "Segoe UI", "Geeza Pro", system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      font-size: 19px;
+      line-height: 1.9;
+    }
+    h1, h2, h3, .fa-heading {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+```
+
+لینک‌های تفکیکی در صورت نیاز:
+- باندل پایدار v1 (پیشنهادی): `https://ali.id.ir/apps/font-skill/css/v1/fonts.css`
+- آخرین نسخه: `https://ali.id.ir/apps/font-skill/css/fonts.css`
+- فقط میخک: `https://ali.id.ir/apps/font-skill/css/mikhak.css`
+- فقط لاله‌زار: `https://ali.id.ir/apps/font-skill/css/lalezar.css`
+
+## راهنمای محیط‌های محدود (Fallback)
+در برخی پیش‌نمایش‌های چت‌بات یا سندباکس‌ها، درخواست‌های خارجی مسدود می‌شوند. در این حالت:
+1. حتماً fallback stack تمیز (`"Geeza Pro", "Segoe UI", system-ui, sans-serif`) را در `:root` نگه دار تا چیدمان خراب نشود.
+2. از اسکریپت کوتاه زیر استفاده کن تا اگر فونت خارجی لود نشد، یک اعلان محترمانه و کوچک به معلم نشان داده شود (و فایل HTML هنگام بازشدن مستقیم در مرورگر کامل کار کند):
+
+```html
+<div id="font-notice" hidden style="background:#FFF8E1;color:#5D4037;padding:8px 14px;border-radius:8px;font-size:14px;margin-bottom:12px;">
+  فونت‌های «لاله‌زار» و «میخک» در این پیش‌نمایش محدود بارگذاری نشدند؛ برای دیدن ظاهر اصلی، فایل را ذخیره و در مرورگر باز کنید.
+</div>
+<script>
+  document.fonts?.ready.then(() => {
+    const has = (name) => Array.from(document.fonts).some(
+      (f) => f.family.replace(/['"]/g, '') === name && f.status === 'loaded'
+    );
+    if (!(has('Mikhak') && has('Lalezar'))) {
+      document.getElementById('font-notice')?.removeAttribute('hidden');
+    }
+  });
+</script>
+```
+
+## جدول نگاشت عناصر به فونت
+| عنصر | فونت | وزن | اندازه‌ی پیشنهادی |
+|---|---|---|---|
+| `h1` (عنوان اصلی کاربرگ) | `Lalezar` | `400` | `32px–40px` |
+| `h2`, `h3` (تیتر بخش‌ها) | `Lalezar` | `400` | `24px–28px` |
+| زیرعنوان، عنوان کارت، `h4` | `Mikhak` | `700` | `19px–21px` |
+| متن بدنه، گزینه‌ها، توضیح | `Mikhak` | `400` | `18px–20px` |
+| دکمه‌ها و برچسب‌های کاربرگ | `Mikhak` | `500` یا `700` | `16px–18px` |
+| شماره‌گذاری سؤال و جدول | `Mikhak` | `500` | `18px–19px` |
+| اعداد داخل متن فارسی | `Mikhak` (ارقام فارسی ۰-۹) | `400/500` | هم‌اندازه‌ی متن |
+
+## نکات کوتاه تایپوگرافی فارسی
+- **ارقام فارسی**: در متن فارسی از ارقام فارسی (`۰۱۲۳۴۵۶۷۸۹`) استفاده کن؛ فقط در کد، URL یا فرمول انگلیسی از ارقام لاتین (`0-9`) استفاده کن.
+- **نیم‌فاصله (ZWNJ)**: در واژه‌هایی مثل «می‌شود»، «کاربرگ‌ها»، «دانش‌آموز» و «چرخه‌ی آب» حتماً نیم‌فاصله (`‌`) بگذار.
+- **فاصله‌ی خطوط**: برای متن بدنه `line-height: 1.85` تا `2.0` و برای تیتر لاله‌زار `1.3` تا `1.4` بگذار.
+- **اندازه در کلاس مجازی**: بدنه را کمتر از `18px` نگیر تا در اشتراک‌گذاری صفحه و موبایل دانش‌آموزان خوانا بماند.
+- **تباین رنگ**: متن تیره روی پس‌زمینه‌ی روشن با نسبت کنتراست حداقل `4.5:1` (مثلاً `#1F2937` روی `#FAF8F5`).
+- **محدودیت لاله‌زار**: لاله‌زار فقط وزن `400` دارد و برای تیترهای کوتاه (۳ تا ۸ کلمه) ایده‌آل است؛ برای جملات طولانی از میخک `700` استفاده کن.
+
+## چک‌لیست نهایی قبل از تحویل
+- [ ] `lang="fa" dir="rtl"` روی `<html>` ثبت شده است.
+- [ ] لینک `https://ali.id.ir/apps/font-skill/css/v1/fonts.css` در `<head>` وجود دارد.
+- [ ] هیچ فونت Base64 یا لینک Vazirmatn در کد نیست.
+- [ ] تیترها با `Lalezar` و متن بدنه/دکمه‌ها با `Mikhak` هستند.
+- [ ] ارقام فارسی، نیم‌فاصله‌ها و اندازه‌ی بدنه (≥18px) رعایت شده‌اند.
+- [ ] پیام fallback برای محیط‌های محدود در کد وجود دارد.
+
+## نمونه‌ی مرجع
+کاربرگ کامل ساخته‌شده با همین اسکیل:
+https://ali.id.ir/apps/font-skill/examples/worksheet-example.html

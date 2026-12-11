@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Persian Fonts Skill v1.0 — Educational Typography Bundle
+   Headings: Lalezar | Body: Mikhak (400, 500, 700)
+   Base URL: https://ali.id.ir/apps/font-skill/
+   Licenses: SIL Open Font License 1.1 (see https://ali.id.ir/apps/font-skill/LICENSES/)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Lalezar";
+  src: url("https://ali.id.ir/apps/font-skill/fonts/Lalezar-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mikhak";
+  src: url("https://ali.id.ir/apps/font-skill/fonts/Mikhak-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mikhak";
+  src: url("https://ali.id.ir/apps/font-skill/fonts/Mikhak-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mikhak";
+  src: url("https://ali.id.ir/apps/font-skill/fonts/Mikhak-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-heading: "Lalezar", "B Titr", "Geeza Pro", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Mikhak", "IRANSans", "Segoe UI", "Geeza Pro", system-ui, -apple-system, sans-serif;
+  --fa-font-size-body: clamp(1.125rem, 1rem + 0.35vw, 1.25rem); /* 18px–20px */
+  --fa-line-height-body: 1.9;
+  --fa-line-height-heading: 1.35;
+}
+
+/* Recommended Persian educational defaults */
+html[lang^="fa"],
+[dir="rtl"] {
+  direction: rtl;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fa-font-size-body);
+  line-height: var(--fa-line-height-body);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: var(--fa-line-height-heading);
+  letter-spacing: 0;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-body);
+}
+
+/* Utility classes */
+.fa-heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: var(--fa-line-height-heading);
+  letter-spacing: 0;
+}
+
+.fa-body {
+  font-family: var(--font-body);
+  font-size: var(--fa-font-size-body);
+  line-height: var(--fa-line-height-body);
+  font-feature-settings: "kern" 1, "liga" 1;
+}

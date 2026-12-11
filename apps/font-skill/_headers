@@ -1,0 +1,28 @@
+# Cloudflare Pages / Netlify headers for https://ali.id.ir/apps/font-skill/
+
+/fonts/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=31536000, immutable
+  Timing-Allow-Origin: *
+
+/fonts/*.woff2
+  Content-Type: font/woff2
+
+/css/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Content-Type: text/css; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/css/v1/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Content-Type: text/css; charset=utf-8
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/llm.txt
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
