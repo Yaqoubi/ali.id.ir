@@ -1,0 +1,352 @@
+[
+  {
+    "id": "welcome_hello",
+    "title": "سلام دوست من! خوش اومدی، آماده‌ای با هم شروع کنیم؟",
+    "usage": "بلافاصله پس از کلیک روی دکمه شروع کاربرگ",
+    "file": "audio/voice/welcome_hello.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/welcome_hello.mp3"
+  },
+  {
+    "id": "welcome_ready",
+    "title": "سلام قهرمان! بیا با هم این کاربرگ جذاب رو حل کنیم.",
+    "usage": "شروع کاربرگ‌های چالشی/مسابقه‌ای",
+    "file": "audio/voice/welcome_ready.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/welcome_ready.mp3"
+  },
+  {
+    "id": "start_lets_go",
+    "title": "بزن بریم! با دقت به سوال‌ها نگاه کن.",
+    "usage": "شروع مرحله اول یا پس از دستورالعمل",
+    "file": "audio/voice/start_lets_go.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/start_lets_go.mp3"
+  },
+  {
+    "id": "praise_sad_afarin",
+    "title": "صد آفرین رفیق! خیلی عالی بود.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_sad_afarin.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_sad_afarin.mp3"
+  },
+  {
+    "id": "praise_aali",
+    "title": "عالی بود! جواب کاملاً درسته.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_aali.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_aali.mp3"
+  },
+  {
+    "id": "praise_barikalla",
+    "title": "باریکلا به تو! چه هوش بالایی داری.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_barikalla.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_barikalla.mp3"
+  },
+  {
+    "id": "praise_maareke",
+    "title": "معرکه‌ست! همین‌طور ادامه بده.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_maareke.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_maareke.mp3"
+  },
+  {
+    "id": "praise_hero",
+    "title": "آفرین قهرمان! خیلی خوب جواب دادی.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_hero.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_hero.mp3"
+  },
+  {
+    "id": "praise_clap",
+    "title": "دست مریزاد! دقیقاً همینه.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_clap.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_clap.mp3"
+  },
+  {
+    "id": "praise_no_words",
+    "title": "حرف نداری! دقیقاً درست گفتی.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_no_words.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_no_words.mp3"
+  },
+  {
+    "id": "praise_brilliant",
+    "title": "هورا! چه جواب هوشمندانه‌ای.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_brilliant.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_brilliant.mp3"
+  },
+  {
+    "id": "retry_no_problem",
+    "title": "اشکال نداره دوست من، دوباره امتحان کن!",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_no_problem.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_no_problem.mp3"
+  },
+  {
+    "id": "retry_close",
+    "title": "خیلی نزدیک بود! یه بار دیگه با دقت فکر کن.",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_close.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_close.mp3"
+  },
+  {
+    "id": "retry_try_again",
+    "title": "عجله نکن، دوباره تلاش کن حتماً می‌تونی!",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_try_again.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_try_again.mp3"
+  },
+  {
+    "id": "retry_careful",
+    "title": "یه کم بیشتر دقت کن، مطمئنم جواب درست رو پیدا می‌کنی.",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_careful.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_careful.mp3"
+  },
+  {
+    "id": "retry_learning",
+    "title": "نگران نباش، اشتباه کردن بخشی از یادگیریه!",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_learning.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_learning.mp3"
+  },
+  {
+    "id": "next_question",
+    "title": "عالیه! حالا بریم سراغ سوال بعدی.",
+    "usage": "انتقال به سوال یا مرحله بعدی",
+    "file": "audio/voice/next_question.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/next_question.mp3"
+  },
+  {
+    "id": "hint_think",
+    "title": "خوب به راهنمایی دقت کن و جواب درست رو انتخاب کن.",
+    "usage": "هنگام باز کردن دکمه راهنمایی (Hint)",
+    "file": "audio/voice/hint_think.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/hint_think.mp3"
+  },
+  {
+    "id": "halfway_there",
+    "title": "نصف کاربرگ رو حل کردی، عالیه!",
+    "usage": "رسیدن به نیمه کاربرگ",
+    "file": "audio/voice/halfway_there.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/halfway_there.mp3"
+  },
+  {
+    "id": "last_question",
+    "title": "سوال آخره! تمرکز کن که عالی تمومش کنی.",
+    "usage": "شروع آخرین سوال کاربرگ",
+    "file": "audio/voice/last_question.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/last_question.mp3"
+  },
+  {
+    "id": "time_up",
+    "title": "وقت تموم شد! بیا ببینیم چیکار کردی.",
+    "usage": "اتمام تایمر (در صورت وجود تایمر)",
+    "file": "audio/voice/time_up.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/time_up.mp3"
+  },
+  {
+    "id": "finish_congrats",
+    "title": "تبریک میگم! کاربرگ رو با موفقیت تموم کردی.",
+    "usage": "پایان کاربرگ (نمره خوب)",
+    "file": "audio/voice/finish_congrats.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/finish_congrats.mp3"
+  },
+  {
+    "id": "finish_tired",
+    "title": "خسته نباشی رفیق! امروز فوق‌العاده بودی.",
+    "usage": "پایان کاربرگ",
+    "file": "audio/voice/finish_tired.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/finish_tired.mp3"
+  },
+  {
+    "id": "finish_perfect",
+    "title": "فوق‌العاده بود! هیچ اشتباهی نداشتی، صد آفرین!",
+    "usage": "پایان کاربرگ با نمره کامل (۱۰۰٪)",
+    "file": "audio/voice/finish_perfect.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/finish_perfect.mp3"
+  },
+  {
+    "id": "finish_good_effort",
+    "title": "تلاش خیلی خوبی بود، دفعه بعد حتی بهتر هم می‌شی!",
+    "usage": "پایان کاربرگ برای تشویق به تمرین بیشتر",
+    "file": "audio/voice/finish_good_effort.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/finish_good_effort.mp3"
+  },
+  {
+    "id": "guide_read_carefully",
+    "title": "با دقت سوال رو بخون و بهترین گزینه رو انتخاب کن.",
+    "usage": "راهنمایی ابتدای سوالات تستی",
+    "file": "audio/voice/guide_read_carefully.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/guide_read_carefully.mp3"
+  },
+  {
+    "id": "guide_new_stage",
+    "title": "آماده باش! مرحله جدید شروع شد.",
+    "usage": "ورود به بخش یا مرحله جدید",
+    "file": "audio/voice/guide_new_stage.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/guide_new_stage.mp3"
+  },
+  {
+    "id": "guide_almost_done",
+    "title": "عالی پیش میری، فقط چند تا سوال دیگه مونده!",
+    "usage": "انگیزه‌بخشی در سوالات پایانی",
+    "file": "audio/voice/guide_almost_done.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/guide_almost_done.mp3"
+  },
+  {
+    "id": "guide_use_hint",
+    "title": "اگر مطمئن نیستی می‌تونی از دکمه راهنما کمک بگیری.",
+    "usage": "پیشنهاد استفاده از راهنما",
+    "file": "audio/voice/guide_use_hint.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/guide_use_hint.mp3"
+  },
+  {
+    "id": "guide_focused",
+    "title": "آفرین که تا اینجا با دقت اومدی!",
+    "usage": "تشویق میان‌راهی",
+    "file": "audio/voice/guide_focused.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/guide_focused.mp3"
+  },
+  {
+    "id": "praise_awesome_point",
+    "title": "محشره! یه امتیاز دیگه گرفتی.",
+    "usage": "پاسخ درست در کاربرگ امتیازی",
+    "file": "audio/voice/praise_awesome_point.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_awesome_point.mp3"
+  },
+  {
+    "id": "praise_super_hero",
+    "title": "فوق‌العاده بود قهرمان!",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_super_hero.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_super_hero.mp3"
+  },
+  {
+    "id": "praise_fast_smart",
+    "title": "چقدر سریع و درست جواب دادی!",
+    "usage": "پاسخ درست سریع",
+    "file": "audio/voice/praise_fast_smart.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_fast_smart.mp3"
+  },
+  {
+    "id": "praise_learned_well",
+    "title": "ایول! معلومه خیلی خوب درس رو یاد گرفتی.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_learned_well.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_learned_well.mp3"
+  },
+  {
+    "id": "praise_proud_of_you",
+    "title": "درسته! خیلی باهوشی رفیق.",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_proud_of_you.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_proud_of_you.mp3"
+  },
+  {
+    "id": "praise_nice_solve",
+    "title": "خیلی قشنگ حلش کردی، ادامه بده!",
+    "usage": "پاسخ درست (چرخش تصادفی)",
+    "file": "audio/voice/praise_nice_solve.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/praise_nice_solve.mp3"
+  },
+  {
+    "id": "retry_calm_look",
+    "title": "یک بار دیگه با آرامش به سوال نگاه کن.",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_calm_look.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_calm_look.mp3"
+  },
+  {
+    "id": "retry_so_close",
+    "title": "خیلی نزدیک شدی، یه خرده دیگه فکر کن!",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_so_close.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_so_close.mp3"
+  },
+  {
+    "id": "retry_not_this_one",
+    "title": "این گزینه نبود، ولی مطمئنم الان درستش رو پیدا می‌کنی.",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_not_this_one.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_not_this_one.mp3"
+  },
+  {
+    "id": "retry_watch_clues",
+    "title": "به نشانه‌ها دقت کن، حتماً یادت میاد!",
+    "usage": "پاسخ نادرست (چرخش تصادفی)",
+    "file": "audio/voice/retry_watch_clues.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/retry_watch_clues.mp3"
+  },
+  {
+    "id": "timer_started",
+    "title": "تایمر شروع شد! ببینیم چقدر سریع می‌تونی حلش کنی.",
+    "usage": "شروع سوالات زمان‌دار",
+    "file": "audio/voice/timer_started.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/timer_started.mp3"
+  },
+  {
+    "id": "timer_ten_seconds",
+    "title": "فقط ده ثانیه وقت باقی مونده!",
+    "usage": "هشدار ۱۰ ثانیه پایانی تایمر",
+    "file": "audio/voice/timer_ten_seconds.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/timer_ten_seconds.mp3"
+  },
+  {
+    "id": "action_drag_drop",
+    "title": "کارت‌ها رو با دقت به جای درستشون بکش.",
+    "usage": "دستورالعمل سوال کشیدن و رها کردن (Drag & Drop)",
+    "file": "audio/voice/action_drag_drop.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/action_drag_drop.mp3"
+  },
+  {
+    "id": "action_match_lines",
+    "title": "جمله‌ها رو به تصویر مربوط وصل کن.",
+    "usage": "دستورالعمل سوال وصل‌کردنی",
+    "file": "audio/voice/action_match_lines.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/action_match_lines.mp3"
+  },
+  {
+    "id": "action_fill_blank",
+    "title": "جای خالی رو با کلمه مناسب پر کن.",
+    "usage": "دستورالعمل سوال جای خالی",
+    "file": "audio/voice/action_fill_blank.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/action_fill_blank.mp3"
+  },
+  {
+    "id": "action_listen_again",
+    "title": "یه بار دیگه خوب گوش بده و بعد انتخاب کن.",
+    "usage": "دستورالعمل سوالات شنیداری",
+    "file": "audio/voice/action_listen_again.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/action_listen_again.mp3"
+  },
+  {
+    "id": "finish_most_correct",
+    "title": "آفرین! بیشتر سوال‌ها رو درست جواب دادی.",
+    "usage": "پایان کاربرگ (نمره بالا)",
+    "file": "audio/voice/finish_most_correct.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/finish_most_correct.mp3"
+  },
+  {
+    "id": "finish_many_correct",
+    "title": "یافتن این همه جواب درست کار هر کسی نیست، تبریک!",
+    "usage": "پایان کاربرگ (عملکرد درخشان)",
+    "file": "audio/voice/finish_many_correct.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/finish_many_correct.mp3"
+  },
+  {
+    "id": "finish_try_higher",
+    "title": "مرسی از تلاشت! می‌تونی دوباره کاربرگ رو برای امتیاز بالاتر تمرین کنی.",
+    "usage": "تشویق به تکرار کاربرگ",
+    "file": "audio/voice/finish_try_higher.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/finish_try_higher.mp3"
+  },
+  {
+    "id": "finish_great_class",
+    "title": "کلاس امروز فوق‌العاده بود، خسته نباشی!",
+    "usage": "پایان کاربرگ و خداحافظی",
+    "file": "audio/voice/finish_great_class.mp3",
+    "url": "https://www.ali.id.ir/apps/sound-skill/audio/voice/finish_great_class.mp3"
+  }
+]

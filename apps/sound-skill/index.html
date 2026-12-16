@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهارت صداگذاری کاربرگ‌های تعاملی | Sounds for Worksheets</title>
+  <link rel="preconnect" href="https://ali.id.ir" crossorigin />
+  <link rel="stylesheet" href="https://ali.id.ir/apps/font-skill/css/v1/fonts.css" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --font-heading: "Lalezar", "B Titr", "Geeza Pro", system-ui, sans-serif;
+      --font-body: "Mikhak", "Segoe UI", "Geeza Pro", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 17px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      line-height: 1.35;
+    }
+    .search-box {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 18px 40px -15px rgba(79, 70, 229, 0.35);
+      margin-bottom: 28px;
+    }
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      font-weight: 800;
+    }
+    header.hero p {
+      margin: 0 0 22px;
+      opacity: 0.94;
+      max-width: 720px;
+      font-size: 1rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+    .btn-white:hover { background: #f8fafc; }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.28); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #eef2ff;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .audio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .audio-card.playing {
+      border-color: var(--primary);
+      box-shadow: 0 6px 20px -6px rgba(79, 70, 229, 0.25);
+    }
+    .audio-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .audio-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 2px;
+    }
+    .audio-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .play-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: #eef2ff;
+      color: var(--primary);
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .play-btn:hover, .audio-card.playing .play-btn {
+      background: var(--primary);
+      color: #fff;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>🎙️ مهارت صداگذاری کاربرگ‌های تعاملی HTML</h1>
+      <p>
+        لینک این مهارت (Skill) را به هوش مصنوعی (ChatGPT، Claude، Gemini و...) بدهید تا قبل از ساخت کاربرگ، با شما مشورت کند و یک کاربرگ شاد با ۵۰ صدای کودکانه و دوستانه فارسی، موسیقی پس‌زمینه، افکت‌های صوتی و صفحه Loading حرفه‌ای بسازد.
+      </p>
+      <div class="actions">
+        <button class="btn btn-white" id="copyUrlBtn">📋 کپی لینک SKILL.md</button>
+        <button class="btn btn-glass" id="copyPromptBtn">✨ کپی پرامپت آماده برای هوش مصنوعی</button>
+        <a class="btn btn-glass" href="SKILL.md" target="_blank">📄 مشاهده فایل SKILL.md</a>
+      </div>
+    </header>
+
+    <section class="steps">
+      <div class="step-card">
+        <div class="step-num">۱</div>
+        <h3>لینک یا پرامپت را کپی کنید</h3>
+        <p>روی دکمه «کپی پرامپت آماده» یا «کپی لینک SKILL.md» کلیک کنید و در چت هوش مصنوعی بفرستید.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">۲</div>
+        <h3>به سوالات هوش مصنوعی پاسخ دهید</h3>
+        <p>هوش مصنوعی درباره موضوع درس، موسیقی پس‌زمینه و نوع تشویق‌های صوتی از شما سوال می‌پرسد.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">۳</div>
+        <h3>کاربرگ زنده و سخنگو تحویل بگیرید</h3>
+        <p>فایل HTML خروجی دارای صفحه Loading، کنترل صدا و بازخورد صوتی فارسی بدون باگ خواهد بود.</p>
+      </div>
+    </section>
+
+    <input type="search" id="audioSearch" class="search-box" placeholder="🔍 جستجو بین ۹۶ فایل صوتی (مثلاً: رعد، گربه، قطار، صد آفرین، پیانو...)" />
+
+    <h2 class="section-title">🎵 پیش‌شنوایی موسیقی‌های پس‌زمینه — CC0 (۱۰ موسیقی)</h2>
+    <div class="grid" id="bgmGrid"></div>
+
+    <h2 class="section-title" id="voiceSectionTitle">🗣️ پیش‌شنوایی صداهای کودکانه فارسی (۵۰ صدا)</h2>
+    <div class="grid" id="voiceGrid"></div>
+
+    <h2 class="section-title">🔔 پیش‌شنوایی افکت‌های صوتی — CC0 (۳۶ افکت: کلاس، آب‌وهوا، حیوانات، خودرو، رویدادها)</h2>
+    <div class="grid" id="sfxGrid"></div>
+
+    <footer>
+      طراحی شده توسط <a href="https://www.ali.id.ir" target="_blank" rel="noopener"><strong>www.ali.id.ir</strong></a> |
+      تمامی موسیقی‌های پس‌زمینه و افکت‌های صوتی دارای مجوز <strong>CC0 (Public Domain)</strong> هستند. (<a href="CREDITS.md" target="_blank">مشاهده منابع</a>)
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">کپی شد!</div>
+
+  <script>
+    const SKILL_URL = 'https://www.ali.id.ir/apps/sound-skill/SKILL.md';
+    const READY_PROMPT = `این مهارت (Skill) را بخوان و طبق دستورالعمل آن پیش برو:\n${SKILL_URL}\n\nمی‌خواهم یک کاربرگ تعاملی HTML بسازیم. لطفاً ابتدا گزینه‌ها و سوالات مرحله اول را از من بپرس.`;
+
+    const BGM_LIST = [
+      { id: 'happy_ukulele', title: 'شاد و کودکانه و گرم (دبستان و بازی)', file: 'audio/bgm/happy_ukulele.mp3' },
+      { id: 'cheerful_adventure', title: 'شاد و ماجراجویانه (داستان و علوم)', file: 'audio/bgm/cheerful_adventure.mp3' },
+      { id: 'playful_quiz', title: 'پرانرژی و مسابقه‌ای (کوییز و چالش)', file: 'audio/bgm/playful_quiz.mp3' },
+      { id: 'calm_focus', title: 'آرام و تمرکزی با پیانو (ریاضی و مطالعه)', file: 'audio/bgm/calm_focus.mp3' },
+      { id: 'sunny_morning', title: 'ملایم و صبحگاهی (تمرین‌های روزانه)', file: 'audio/bgm/sunny_morning.mp3' },
+      { id: 'fairy_story', title: 'رویایی و قصه‌گو (ادبیات و پیش‌دبستانی)', file: 'audio/bgm/fairy_story.mp3' },
+      { id: 'puzzle_mystery', title: 'معمایی و فکری (معما و پازل)', file: 'audio/bgm/puzzle_mystery.mp3' },
+      { id: 'space_exploration', title: 'فضایی و علمی (علوم و نجوم)', file: 'audio/bgm/space_exploration.mp3' },
+      { id: 'winter_calm', title: 'آرام و برفی/طبیعت (تمرکز عمیق)', file: 'audio/bgm/winter_calm.mp3' },
+      { id: 'hero_mission', title: 'هیجانی و ماموریتی (مسابقات)', file: 'audio/bgm/hero_mission.mp3' },
+    ];
+
+    const FALLBACK_VOICE_LIST = [
+      { id: "welcome_hello", title: "سلام دوست من! خوش اومدی، آماده‌ای با هم شروع کنیم؟", file: "audio/voice/welcome_hello.mp3" },
+      { id: "welcome_ready", title: "سلام قهرمان! بیا با هم این کاربرگ جذاب رو حل کنیم.", file: "audio/voice/welcome_ready.mp3" },
+      { id: "start_lets_go", title: "بزن بریم! با دقت به سوال‌ها نگاه کن.", file: "audio/voice/start_lets_go.mp3" },
+      { id: "praise_sad_afarin", title: "صد آفرین رفیق! خیلی عالی بود.", file: "audio/voice/praise_sad_afarin.mp3" },
+      { id: "praise_aali", title: "عالی بود! جواب کاملاً درسته.", file: "audio/voice/praise_aali.mp3" },
+      { id: "praise_barikalla", title: "باریکلا به تو! چه هوش بالایی داری.", file: "audio/voice/praise_barikalla.mp3" },
+      { id: "praise_maareke", title: "معرکه‌ست! همین‌طور ادامه بده.", file: "audio/voice/praise_maareke.mp3" },
+      { id: "praise_hero", title: "آفرین قهرمان! خیلی خوب جواب دادی.", file: "audio/voice/praise_hero.mp3" },
+      { id: "praise_clap", title: "دست مریزاد! دقیقاً همینه.", file: "audio/voice/praise_clap.mp3" },
+      { id: "praise_no_words", title: "حرف نداری! دقیقاً درست گفتی.", file: "audio/voice/praise_no_words.mp3" },
+      { id: "praise_brilliant", title: "هورا! چه جواب هوشمندانه‌ای.", file: "audio/voice/praise_brilliant.mp3" },
+      { id: "retry_no_problem", title: "اشکال نداره دوست من، دوباره امتحان کن!", file: "audio/voice/retry_no_problem.mp3" },
+      { id: "retry_close", title: "خیلی نزدیک بود! یه بار دیگه با دقت فکر کن.", file: "audio/voice/retry_close.mp3" },
+      { id: "retry_try_again", title: "عجله نکن، دوباره تلاش کن حتماً می‌تونی!", file: "audio/voice/retry_try_again.mp3" },
+      { id: "retry_careful", title: "یه کم بیشتر دقت کن، مطمئنم جواب درست رو پیدا می‌کنی.", file: "audio/voice/retry_careful.mp3" },
+      { id: "retry_learning", title: "نگران نباش، اشتباه کردن بخشی از یادگیریه!", file: "audio/voice/retry_learning.mp3" },
+      { id: "next_question", title: "عالیه! حالا بریم سراغ سوال بعدی.", file: "audio/voice/next_question.mp3" },
+      { id: "hint_think", title: "خوب به راهنمایی دقت کن و جواب درست رو انتخاب کن.", file: "audio/voice/hint_think.mp3" },
+      { id: "halfway_there", title: "نصف کاربرگ رو حل کردی، عالیه!", file: "audio/voice/halfway_there.mp3" },
+      { id: "last_question", title: "سوال آخره! تمرکز کن که عالی تمومش کنی.", file: "audio/voice/last_question.mp3" },
+      { id: "time_up", title: "وقت تموم شد! بیا ببینیم چیکار کردی.", file: "audio/voice/time_up.mp3" },
+      { id: "finish_congrats", title: "تبریک میگم! کاربرگ رو با موفقیت تموم کردی.", file: "audio/voice/finish_congrats.mp3" },
+      { id: "finish_tired", title: "خسته نباشی رفیق! امروز فوق‌العاده بودی.", file: "audio/voice/finish_tired.mp3" },
+      { id: "finish_perfect", title: "فوق‌العاده بود! هیچ اشتباهی نداشتی، صد آفرین!", file: "audio/voice/finish_perfect.mp3" },
+      { id: "finish_good_effort", title: "تلاش خیلی خوبی بود، دفعه بعد حتی بهتر هم می‌شی!", file: "audio/voice/finish_good_effort.mp3" },
+      { id: "guide_read_carefully", title: "با دقت سوال رو بخون و بهترین گزینه رو انتخاب کن.", file: "audio/voice/guide_read_carefully.mp3" },
+      { id: "guide_new_stage", title: "آماده باش! مرحله جدید شروع شد.", file: "audio/voice/guide_new_stage.mp3" },
+      { id: "guide_almost_done", title: "عالی پیش میری، فقط چند تا سوال دیگه مونده!", file: "audio/voice/guide_almost_done.mp3" },
+      { id: "guide_use_hint", title: "اگر مطمئن نیستی می‌تونی از دکمه راهنما کمک بگیری.", file: "audio/voice/guide_use_hint.mp3" },
+      { id: "guide_focused", title: "آفرین که تا اینجا با دقت اومدی!", file: "audio/voice/guide_focused.mp3" },
+      { id: "praise_awesome_point", title: "محشره! یه امتیاز دیگه گرفتی.", file: "audio/voice/praise_awesome_point.mp3" },
+      { id: "praise_super_hero", title: "فوق‌العاده بود قهرمان!", file: "audio/voice/praise_super_hero.mp3" },
+      { id: "praise_fast_smart", title: "چقدر سریع و درست جواب دادی!", file: "audio/voice/praise_fast_smart.mp3" },
+      { id: "praise_learned_well", title: "ایول! معلومه خیلی خوب درس رو یاد گرفتی.", file: "audio/voice/praise_learned_well.mp3" },
+      { id: "praise_proud_of_you", title: "درسته! خیلی باهوشی رفیق.", file: "audio/voice/praise_proud_of_you.mp3" },
+      { id: "praise_nice_solve", title: "خیلی قشنگ حلش کردی، ادامه بده!", file: "audio/voice/praise_nice_solve.mp3" },
+      { id: "retry_calm_look", title: "یک بار دیگه با آرامش به سوال نگاه کن.", file: "audio/voice/retry_calm_look.mp3" },
+      { id: "retry_so_close", title: "خیلی نزدیک شدی، یه خرده دیگه فکر کن!", file: "audio/voice/retry_so_close.mp3" },
+      { id: "retry_not_this_one", title: "این گزینه نبود، ولی مطمئنم الان درستش رو پیدا می‌کنی.", file: "audio/voice/retry_not_this_one.mp3" },
+      { id: "retry_watch_clues", title: "به نشانه‌ها دقت کن، حتماً یادت میاد!", file: "audio/voice/retry_watch_clues.mp3" },
+      { id: "timer_started", title: "تایمر شروع شد! ببینیم چقدر سریع می‌تونی حلش کنی.", file: "audio/voice/timer_started.mp3" },
+      { id: "timer_ten_seconds", title: "فقط ده ثانیه وقت باقی مونده!", file: "audio/voice/timer_ten_seconds.mp3" },
+      { id: "action_drag_drop", title: "کارت‌ها رو با دقت به جای درستشون بکش.", file: "audio/voice/action_drag_drop.mp3" },
+      { id: "action_match_lines", title: "جمله‌ها رو به تصویر مربوط وصل کن.", file: "audio/voice/action_match_lines.mp3" },
+      { id: "action_fill_blank", title: "جای خالی رو با کلمه مناسب پر کن.", file: "audio/voice/action_fill_blank.mp3" },
+      { id: "action_listen_again", title: "یه بار دیگه خوب گوش بده و بعد انتخاب کن.", file: "audio/voice/action_listen_again.mp3" },
+      { id: "finish_most_correct", title: "آفرین! بیشتر سوال‌ها رو درست جواب دادی.", file: "audio/voice/finish_most_correct.mp3" },
+      { id: "finish_many_correct", title: "یافتن این همه جواب درست کار هر کسی نیست، تبریک!", file: "audio/voice/finish_many_correct.mp3" },
+      { id: "finish_try_higher", title: "مرسی از تلاشت! می‌تونی دوباره کاربرگ رو برای امتیاز بالاتر تمرین کنی.", file: "audio/voice/finish_try_higher.mp3" },
+      { id: "finish_great_class", title: "کلاس امروز فوق‌العاده بود، خسته نباشی!", file: "audio/voice/finish_great_class.mp3" },
+    ];
+
+    const SFX_LIST = [
+      // رابط کاربری، جشن و کلاس
+      { id: 'click', title: 'کلیک دکمه (رابط کاربری)', file: 'audio/sfx/click.mp3' },
+      { id: 'correct', title: 'زنگ پاسخ درست (رابط کاربری)', file: 'audio/sfx/correct.mp3' },
+      { id: 'wrong', title: 'صدای ملایم خطا (رابط کاربری)', file: 'audio/sfx/wrong.mp3' },
+      { id: 'next', title: 'رفتن به سوال بعد (رابط کاربری)', file: 'audio/sfx/next.mp3' },
+      { id: 'finish', title: 'فانفار پایان کاربرگ (جشن)', file: 'audio/sfx/finish.mp3' },
+      { id: 'applause', title: 'تشویق و دست زدن (جشن)', file: 'audio/sfx/applause.mp3' },
+      { id: 'fireworks', title: 'آتش‌بازی موفقیت (جشن)', file: 'audio/sfx/fireworks.mp3' },
+      { id: 'confetti', title: 'ترکیدن کاغذ رنگی (جشن)', file: 'audio/sfx/confetti.mp3' },
+      { id: 'clock_tick', title: 'تیک‌تاک ساعت و تایمر (کلاس)', file: 'audio/sfx/clock_tick.mp3' },
+      { id: 'alarm', title: 'زنگ اتمام زمان (کلاس)', file: 'audio/sfx/alarm.mp3' },
+      { id: 'chalk_write', title: 'نوشتن روی تخته با گچ (کلاس)', file: 'audio/sfx/chalk_write.mp3' },
+      { id: 'page_turn', title: 'ورق زدن کتاب/دفتر (کلاس)', file: 'audio/sfx/page_turn.mp3' },
+      { id: 'doorbell', title: 'زنگ در / اعلان (کلاس)', file: 'audio/sfx/doorbell.mp3' },
+      { id: 'magic_sparkle', title: 'درخشش جادویی (بازی/کشف)', file: 'audio/sfx/magic_sparkle.mp3' },
+      { id: 'bounce', title: 'پرش کارتونی (بازی)', file: 'audio/sfx/bounce.mp3' },
+      // آب‌وهوا و طبیعت
+      { id: 'rain', title: 'صدای باران (آب‌وهوا)', file: 'audio/sfx/rain.mp3' },
+      { id: 'thunder', title: 'رعد و برق (آب‌وهوا)', file: 'audio/sfx/thunder.mp3' },
+      { id: 'water_stream', title: 'جریان آب و رودخانه (طبیعت)', file: 'audio/sfx/water_stream.mp3' },
+      { id: 'water_splash', title: 'پاشیدن آب (طبیعت)', file: 'audio/sfx/water_splash.mp3' },
+      { id: 'bubbles', title: 'حباب آب / آزمایش (طبیعت)', file: 'audio/sfx/bubbles.mp3' },
+      // حیوانات
+      { id: 'birds', title: 'آواز پرندگان (حیوانات)', file: 'audio/sfx/birds.mp3' },
+      { id: 'crow', title: 'صدای کلاغ (حیوانات)', file: 'audio/sfx/crow.mp3' },
+      { id: 'dog_bark', title: 'پارس سگ (حیوانات)', file: 'audio/sfx/dog_bark.mp3' },
+      { id: 'cat_meow', title: 'صدای میو گربه (حیوانات)', file: 'audio/sfx/cat_meow.mp3' },
+      { id: 'monster_roar', title: 'غرش حیوان / هیولا (حیوانات)', file: 'audio/sfx/monster_roar.mp3' },
+      // وسایل نقلیه
+      { id: 'car_rev', title: 'گاز دادن خودرو (وسایل نقلیه)', file: 'audio/sfx/car_rev.mp3' },
+      { id: 'car_skid', title: 'ترمز و کشیده شدن لاستیک (وسایل نقلیه)', file: 'audio/sfx/car_skid.mp3' },
+      { id: 'train', title: 'حرکت قطار (وسایل نقلیه)', file: 'audio/sfx/train.mp3' },
+      { id: 'train_whistle', title: 'سوت قطار (وسایل نقلیه)', file: 'audio/sfx/train_whistle.mp3' },
+      { id: 'helicopter', title: 'ملخ هلیکوپتر (وسایل نقلیه)', file: 'audio/sfx/helicopter.mp3' },
+      { id: 'siren', title: 'آژیر خودروی امدادی (وسایل نقلیه)', file: 'audio/sfx/siren.mp3' },
+      { id: 'highway', title: 'صدای جاده و ترافیک (وسایل نقلیه)', file: 'audio/sfx/highway.mp3' },
+      // رویدادها و اتفاقات
+      { id: 'explosion', title: 'انفجار واقعی (رویدادها)', file: 'audio/sfx/explosion.mp3' },
+      { id: 'explosion_retro', title: 'انفجار کارتونی/رترو (رویدادها)', file: 'audio/sfx/explosion_retro.mp3' },
+      { id: 'door_open', title: 'باز شدن در (رویدادها)', file: 'audio/sfx/door_open.mp3' },
+      { id: 'glass_break', title: 'شکستن شیشه (رویدادها)', file: 'audio/sfx/glass_break.mp3' },
+    ];
+
+    let activeAudio = null;
+    let activeCard = null;
+
+    function stopActive() {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      }
+      if (activeCard) {
+        activeCard.classList.remove('playing');
+        activeCard.querySelector('.play-btn').textContent = '▶';
+      }
+      activeAudio = null;
+      activeCard = null;
+    }
+
+    function renderList(containerId, items) {
+      const container = document.getElementById(containerId);
+      items.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'audio-card';
+        card.innerHTML = `
+          <div class="audio-info">
+            <div class="audio-title">${item.title}</div>
+            <div class="audio-meta">${item.id}.mp3</div>
+          </div>
+          <button class="play-btn" aria-label="پخش ${item.title}">▶</button>
+        `;
+        const btn = card.querySelector('.play-btn');
+        btn.addEventListener('click', () => {
+          const isSame = activeCard === card;
+          stopActive();
+          if (isSame) return;
+
+          const audio = new Audio(item.file);
+          activeAudio = audio;
+          activeCard = card;
+          card.classList.add('playing');
+          btn.textContent = '⏸';
+          audio.addEventListener('ended', stopActive, { once: true });
+          audio.play().catch(() => stopActive());
+        });
+        container.appendChild(card);
+      });
+    }
+
+    let loadedVoices = FALLBACK_VOICE_LIST;
+
+    function renderAll(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const match = (item) => !q || item.title.toLowerCase().includes(q) || item.id.toLowerCase().includes(q);
+      ['bgmGrid', 'voiceGrid', 'sfxGrid'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+      renderList('bgmGrid', BGM_LIST.filter(match));
+      renderList('voiceGrid', loadedVoices.filter(match));
+      renderList('sfxGrid', SFX_LIST.filter(match));
+    }
+
+    renderAll();
+
+    document.getElementById('audioSearch').addEventListener('input', (e) => {
+      stopActive();
+      renderAll(e.target.value);
+    });
+
+    (async () => {
+      try {
+        const res = await fetch('audio/voices.json');
+        if (res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed) && parsed.length > 0) loadedVoices = parsed;
+        }
+      } catch {}
+      document.getElementById('voiceSectionTitle').textContent = `🗣️ پیش‌شنوایی صداهای کودکانه فارسی (${loadedVoices.length.toLocaleString('fa-IR')} صدا)`;
+      renderAll(document.getElementById('audioSearch').value);
+    })();
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('copyUrlBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(SKILL_URL);
+      showToast('لینک SKILL.md کپی شد!');
+    });
+
+    document.getElementById('copyPromptBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(READY_PROMPT);
+      showToast('پرامپت آماده کپی شد! در چت هوش مصنوعی Paste کنید.');
+    });
+  </script>
+</body>
+</html>
