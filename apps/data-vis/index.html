@@ -231,8 +231,9 @@
         <p data-i18n="c1Desc">پرامپت آماده + لینک دستورالعمل را در چت بفرستید و سند خود را آپلود کنید؛ آدرس کتابخانه‌ها و فونت سرور درون آن معرفی شده است.</p>
         <div class="codebox" id="web-url-box">https://ali.id.ir/apps/data-vis/skill.txt</div>
         <div class="btn-row">
-          <button type="button" class="viz-btn primary" id="copy-url-btn" data-i18n="c1Btn1">کپی پرامپت آماده + لینک Skill</button>
-          <button type="button" class="viz-btn" id="copy-full-btn" data-i18n="c1Btn2">کپی متن کامل</button>
+          <button type="button" class="viz-btn primary" id="copy-full-btn" data-i18n="c1Btn2">کپی پرامپت + متن کامل (ChatGPT / Gemini / DeepSeek)</button>
+          <a class="viz-btn" href="./skill.txt" download="data-vis-skill.txt">دانلود skill.txt</a>
+          <button type="button" class="viz-btn" id="copy-url-btn" data-i18n="c1Btn1">کپی لینک Skill</button>
         </div>
       </article>
 
@@ -419,7 +420,8 @@
         copyText(promptTxt, isFa ? "پرامپت آماده + لینک Skill کپی شد!" : "Ready prompt + Skill URL copied!");
       });
       document.getElementById("copy-full-btn").addEventListener("click", () => {
-        copyText(WEB_SKILL_TEXT, isFa ? "متن کامل دستورالعمل کپی شد!" : "Full Skill Markdown copied!");
+        const hdr = isFa ? "این دستورالعمل مهارت (Skill) را بخوان و دقیقاً طبق آن عمل کن:\n\n" : "Read and follow this Skill instruction carefully:\n\n";
+        copyText(hdr + WEB_SKILL_TEXT, isFa ? "پرامپت و متن کامل دستورالعمل کپی شد!" : "Prompt + Full Skill Markdown copied!");
       });
       document.getElementById("copy-cli-btn").addEventListener("click", () => {
         copyText(document.getElementById("cli-box").textContent.trim(), isFa ? "دستور نصب کپی شد!" : "CLI command copied!");
