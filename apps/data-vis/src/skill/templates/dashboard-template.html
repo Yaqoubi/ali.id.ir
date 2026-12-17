@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد پایش خدمات استانی (نمونه قالب Dashboard)</title>
+  <link rel="stylesheet" href="../assets/fonts/vazirmatn.css?v=2.2.0">
+  <link rel="stylesheet" href="../assets/vizmotion-core.css?v=2.2.0">
+  <style>
+
+
+  </style>
+</head>
+<body>
+  <header class="viz-header">
+    <div class="viz-header-inner">
+      <div class="viz-brand">
+        <div class="viz-logo-slot" id="viz-logo-slot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="M18 9l-5 5-4-4-3 3"></path>
+          </svg>
+        </div>
+        <div class="viz-title-wrap">
+          <div class="viz-org-name" id="viz-org-name"></div>
+          <h1 class="viz-report-title" id="viz-report-title">داشبورد پایش خدمات استانی (نمونه قالب Dashboard)</h1>
+        </div>
+      </div>
+
+      <nav class="viz-controls" aria-label="Report Controls">
+        <button type="button" class="viz-btn" id="btn-fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span>Fullscreen</span>
+        </button>
+        <button type="button" class="viz-btn" id="btn-print">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / PDF</span>
+        </button>
+        <button type="button" class="viz-btn primary" id="btn-audit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Data Provenance</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="viz-main" id="viz-main"></main>
+
+  <script id="viz-story-data" type="application/json">
+{
+  "meta": {
+    "title": "داشبورد پایش خدمات استانی (نمونه قالب Dashboard)",
+    "subtitle": "الگوی شروع مختصر با اتصال پویای KPI به فیلتر و نمودار میانگین",
+    "language": "fa",
+    "direction": "rtl",
+    "mode": "dashboard",
+    "periodLabel": "۱۴۰۴",
+    "branding": {
+      "orgName": "نام سازمان دولتی"
+    }
+  },
+  "kpis": [
+    {
+      "label": "مجموع اعتبارات هزینه‌شده",
+      "value": 2335,
+      "unit": "میلیارد تومان",
+      "sourceCol": "اعتبار هزینه‌شده (میلیارد تومان)",
+      "agg": "sum",
+      "deltaLabel": "در ۶ سطر نمونه"
+    },
+    {
+      "label": "میانگین پوشش استاندارد",
+      "value": 83.5,
+      "unit": "%",
+      "sourceCol": "پوشش استاندارد (%)",
+      "agg": "avg",
+      "deltaLabel": "میانگین کل"
+    }
+  ],
+  "scenes": [],
+  "dashboard": {
+    "tableTitle": "جدول داده‌های نمونه (مرتب‌شونده و قابل جستجو)",
+    "headers": [
+      "استان",
+      "حوزه خدماتی",
+      "ماه",
+      "اعتبار هزینه‌شده (میلیارد تومان)",
+      "پوشش استاندارد (%)"
+    ],
+    "records": [
+      {
+        "استان": "تهران",
+        "حوزه خدماتی": "بهداشت و درمان",
+        "ماه": "فروردین",
+        "اعتبار هزینه‌شده (میلیارد تومان)": 410,
+        "پوشش استاندارد (%)": 85.0
+      },
+      {
+        "استان": "تهران",
+        "حوزه خدماتی": "آموزش و سوادآموزی",
+        "ماه": "اردیبهشت",
+        "اعتبار هزینه‌شده (میلیارد تومان)": 380,
+        "پوشش استاندارد (%)": 85.0
+      },
+      {
+        "استان": "تهران",
+        "حوزه خدماتی": "آب و محیط زیست",
+        "ماه": "تیر",
+        "اعتبار هزینه‌شده (میلیارد تومان)": 385,
+        "پوشش استاندارد (%)": 85.0
+      },
+      {
+        "استان": "خراسان رضوی",
+        "حوزه خدماتی": "بهداشت و درمان",
+        "ماه": "فروردین",
+        "اعتبار هزینه‌شده (میلیارد تومان)": 340,
+        "پوشش استاندارد (%)": 77.5
+      },
+      {
+        "استان": "خراسان رضوی",
+        "حوزه خدماتی": "آموزش و سوادآموزی",
+        "ماه": "اردیبهشت",
+        "اعتبار هزینه‌شده (میلیارد تومان)": 345,
+        "پوشش استاندارد (%)": 81.5
+      },
+      {
+        "استان": "خراسان رضوی",
+        "حوزه خدماتی": "آب و محیط زیست",
+        "ماه": "تیر",
+        "اعتبار هزینه‌شده (میلیارد تومان)": 475,
+        "پوشش استاندارد (%)": 87.0
+      }
+    ],
+    "filters": [
+      {
+        "column": "استان",
+        "label": "استان",
+        "options": [
+          "تهران",
+          "خراسان رضوی"
+        ]
+      },
+      {
+        "column": "حوزه خدماتی",
+        "label": "حوزه خدماتی",
+        "options": [
+          "بهداشت و درمان",
+          "آموزش و سوادآموزی",
+          "آب و محیط زیست"
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "title": "مجموع اعتبار برحسب استان",
+        "type": "hbar",
+        "groupBy": "استان",
+        "valueCol": "اعتبار هزینه‌شده (میلیارد تومان)",
+        "agg": "sum",
+        "unit": "میلیارد تومان"
+      },
+      {
+        "title": "میانگین پوشش برحسب حوزه",
+        "type": "bar",
+        "groupBy": "حوزه خدماتی",
+        "valueCol": "پوشش استاندارد (%)",
+        "agg": "avg",
+        "unit": "%"
+      }
+    ]
+  },
+  "audit": {
+    "sources": [
+      {
+        "title": "فایل نمونه استانی",
+        "detail": "۶ سطر"
+      }
+    ],
+    "warnings": [],
+    "notes": []
+  }
+}
+  </script>
+  <script id="report-audit-data" type="application/json">
+{
+  "sources": [
+    {
+      "title": "فایل نمونه استانی",
+      "detail": "۶ سطر"
+    }
+  ],
+  "warnings": [],
+  "notes": []
+}
+  </script>
+  <script src="../assets/vendor/gsap.min.js?v=2.2.0"></script>
+  <script src="../assets/vendor/echarts.min.js?v=2.2.0"></script>
+  <script src="../assets/jalali-utils.js?v=2.2.0"></script>
+  <script src="../assets/vizmotion-core.js?v=2.2.0"></script>
+</body>
+</html>

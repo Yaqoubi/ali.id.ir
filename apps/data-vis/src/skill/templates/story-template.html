@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گزارش تحلیلی خدمات عمومی (نمونه قالب Story)</title>
+  <link rel="stylesheet" href="../assets/fonts/vazirmatn.css?v=2.2.0">
+  <link rel="stylesheet" href="../assets/vizmotion-core.css?v=2.2.0">
+  <style>
+
+
+  </style>
+</head>
+<body>
+  <header class="viz-header">
+    <div class="viz-header-inner">
+      <div class="viz-brand">
+        <div class="viz-logo-slot" id="viz-logo-slot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="M18 9l-5 5-4-4-3 3"></path>
+          </svg>
+        </div>
+        <div class="viz-title-wrap">
+          <div class="viz-org-name" id="viz-org-name"></div>
+          <h1 class="viz-report-title" id="viz-report-title">گزارش تحلیلی خدمات عمومی (نمونه قالب Story)</h1>
+        </div>
+      </div>
+
+      <nav class="viz-controls" aria-label="Report Controls">
+        <button type="button" class="viz-btn" id="btn-fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span>Fullscreen</span>
+        </button>
+        <button type="button" class="viz-btn" id="btn-print">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / PDF</span>
+        </button>
+        <button type="button" class="viz-btn primary" id="btn-audit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Data Provenance</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="viz-main" id="viz-main"></main>
+
+  <script id="viz-story-data" type="application/json">
+{
+  "meta": {
+    "title": "گزارش تحلیلی خدمات عمومی (نمونه قالب Story)",
+    "subtitle": "الگوی شروع مختصر برای روایت فصلی با تراز بودجه و شاخص رضایت شهروندان",
+    "language": "fa",
+    "direction": "rtl",
+    "mode": "story",
+    "periodLabel": "سال ۱۴۰۴",
+    "branding": {
+      "orgName": "نام دستگاه یا سازمان"
+    }
+  },
+  "kpis": [
+    {
+      "label": "پرونده‌های برخط",
+      "value": 34800,
+      "unit": "پرونده",
+      "deltaPct": 83.9,
+      "deltaLabel": "بهار ← زمستان",
+      "sparkline": [
+        6200,
+        7800,
+        9400,
+        11400
+      ]
+    },
+    {
+      "label": "رضایت شهروندان",
+      "value": 91.5,
+      "unit": "%",
+      "deltaPct": 23.6,
+      "deltaLabel": "پایان ۱۴۰۴"
+    }
+  ],
+  "scenes": [
+    {
+      "badge": "فصل ۱ • تایم‌لاین دو شاخص",
+      "title": "رشد خدمات الکترونیک و رضایت شهروندان",
+      "plainExplanation": "جایگزینی متن توضیحی شفاف برای هر فصل از گزارش.",
+      "takeaway": "بیشترین رشد در فصل زمستان ثبت شده است.",
+      "chart": {
+        "type": "timeline-dual",
+        "periods": [
+          "بهار ۱۴۰۴",
+          "تابستان ۱۴۰۴",
+          "پاییز ۱۴۰۴",
+          "زمستان ۱۴۰۴"
+        ],
+        "barMetric": {
+          "name": "پرونده الکترونیک",
+          "unit": "پرونده",
+          "values": [
+            6200,
+            7800,
+            9400,
+            11400
+          ]
+        },
+        "lineMetric": {
+          "name": "رضایت شهروندان",
+          "unit": "%",
+          "values": [
+            74.0,
+            80.0,
+            86.0,
+            91.5
+          ]
+        }
+      }
+    },
+    {
+      "badge": "فصل ۲ • آبشاری بودجه",
+      "title": "تغییرات تراز اعتبارات عمرانی",
+      "plainExplanation": "نمایش افزايش و کسر اعتبارات از پایه تا تراز نهایی.",
+      "takeaway": "تراز نهایی به ۶٬۳۵۰ میلیارد تومان رسیده است.",
+      "chart": {
+        "type": "waterfall",
+        "unit": "میلیارد تومان",
+        "items": [
+          {
+            "label": "اعتبار پایه",
+            "value": 4400,
+            "isTotal": true
+          },
+          {
+            "label": "زیرساخت دیجیتال",
+            "value": 1950
+          },
+          {
+            "label": "آبرسانی روستایی",
+            "value": 1200
+          },
+          {
+            "label": "نگهداری شبکه",
+            "value": -1200
+          },
+          {
+            "label": "تراز نهایی",
+            "value": 6350,
+            "isTotal": true
+          }
+        ]
+      }
+    }
+  ],
+  "dashboard": null,
+  "audit": {
+    "sources": [
+      {
+        "title": "گزارش فصلی دستگاه",
+        "detail": "۱۴۰۴"
+      }
+    ],
+    "warnings": [],
+    "notes": [
+      {
+        "label": "یادداشت نمایش",
+        "detail": "مقادیر پس از استخراج توسط ایجنت در این قالب قرار گرفته‌اند."
+      }
+    ]
+  }
+}
+  </script>
+  <script id="report-audit-data" type="application/json">
+{
+  "sources": [
+    {
+      "title": "گزارش فصلی دستگاه",
+      "detail": "۱۴۰۴"
+    }
+  ],
+  "warnings": [],
+  "notes": [
+    {
+      "label": "یادداشت نمایش",
+      "detail": "مقادیر پس از استخراج توسط ایجنت در این قالب قرار گرفته‌اند."
+    }
+  ]
+}
+  </script>
+  <script src="../assets/vendor/gsap.min.js?v=2.2.0"></script>
+  <script src="../assets/vendor/echarts.min.js?v=2.2.0"></script>
+  <script src="../assets/jalali-utils.js?v=2.2.0"></script>
+  <script src="../assets/vizmotion-core.js?v=2.2.0"></script>
+</body>
+</html>

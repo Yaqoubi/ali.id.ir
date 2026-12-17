@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نمونه ۲: پلیر موشن‌گرافیک پایش توسعه استان‌ها (Player Mode)</title>
+  <link rel="stylesheet" href="../assets/fonts/vazirmatn.css?v=2.2.0">
+  <link rel="stylesheet" href="../assets/vizmotion-core.css?v=2.2.0">
+  <style>
+
+
+  </style>
+</head>
+<body>
+  <header class="viz-header">
+    <div class="viz-header-inner">
+      <div class="viz-brand">
+        <div class="viz-logo-slot" id="viz-logo-slot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="M18 9l-5 5-4-4-3 3"></path>
+          </svg>
+        </div>
+        <div class="viz-title-wrap">
+          <div class="viz-org-name" id="viz-org-name"></div>
+          <h1 class="viz-report-title" id="viz-report-title">نمونه ۲: پلیر موشن‌گرافیک پایش توسعه استان‌ها (Player Mode)</h1>
+        </div>
+      </div>
+
+      <nav class="viz-controls" aria-label="Report Controls">
+        <button type="button" class="viz-btn" id="btn-fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span>Fullscreen</span>
+        </button>
+        <button type="button" class="viz-btn" id="btn-print">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / PDF</span>
+        </button>
+        <button type="button" class="viz-btn primary" id="btn-audit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Data Provenance</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="viz-main" id="viz-main"></main>
+
+  <script id="viz-story-data" type="application/json">
+{
+  "meta": {
+    "title": "نمونه ۲: پلیر موشن‌گرافیک پایش توسعه استان‌ها (Player Mode)",
+    "subtitle": "تایم‌لاین هم‌زمان ۲ شاخص (اعتبار × پوشش استاندارد)، روند ۶ماهه بهداشت، مسابقه استان‌ها و نمای سه‌بعدی WebGL",
+    "language": "fa",
+    "direction": "rtl",
+    "mode": "player",
+    "periodLabel": "نیم‌سال اول ۱۴۰۴",
+    "branding": {
+      "orgName": "مرکز آمار و پایش برنامه‌های توسعه"
+    }
+  },
+  "kpis": [
+    {
+      "label": "اعتبارات آموزش و سلامت (۶ ماهه)",
+      "value": 10420,
+      "unit": "میلیارد تومان",
+      "deltaPct": 79.26,
+      "deltaLabel": "فروردین ← شهریور",
+      "sparkline": [
+        1350,
+        1510,
+        1480,
+        1790,
+        1870,
+        2420
+      ]
+    },
+    {
+      "label": "جمعیت زیرپوشش طرح‌های بهداشت",
+      "value": 3180,
+      "unit": "هزار نفر",
+      "deltaPct": 105.71,
+      "deltaLabel": "رشد ماهانه پوشش",
+      "sparkline": [
+        350,
+        420,
+        480,
+        560,
+        650,
+        720
+      ]
+    },
+    {
+      "label": "میانگین زمان انتظار خدمت عمومی",
+      "value": 1.8,
+      "unit": "روز کاری",
+      "deltaPct": -43.75,
+      "deltaLabel": "۳٫۲ ← ۱٫۸ روز",
+      "sparkline": [
+        3.2,
+        2.9,
+        2.7,
+        2.3,
+        2.0,
+        1.8
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "badge": "صحنه ۱ • تایم‌لاین دو پارامتر (Gapminder)",
+      "title": "تحول هم‌زمان «اعتبار تخصیصی» و «پوشش استاندارد خدمات» در ۴ استان",
+      "plainExplanation": "محور افقی میزان اعتبار هزینه‌شده (میلیارد تومان) و محور عمودی میانگین پوشش استاندارد (٪) را نشان می‌دهد و اندازه حباب متناسب با جمعیت بهره‌مند (هزار نفر) است.",
+      "takeaway": "خراسان رضوی و تهران در تیرماه هم‌زمان بالاترین جذب اعتبار و پوشش خدمات را ثبت کرده‌اند.",
+      "chart": {
+        "type": "timeline-scatter",
+        "xLabel": "اعتبار هزینه‌شده",
+        "xUnit": "میلیارد تومان",
+        "yLabel": "شاخص پوشش",
+        "yUnit": "%",
+        "sizeLabel": "جمعیت بهره‌مند",
+        "sizeUnit": "هزار نفر",
+        "seriesData": [
+          {
+            "period": "فروردین ۱۴۰۴",
+            "points": [
+              {
+                "name": "تهران",
+                "x": 1020,
+                "y": 82.2,
+                "size": 1640,
+                "category": "تهران"
+              },
+              {
+                "name": "اصفهان",
+                "x": 830,
+                "y": 78.5,
+                "size": 1055,
+                "category": "اصفهان"
+              },
+              {
+                "name": "فارس",
+                "x": 670,
+                "y": 74.2,
+                "size": 845,
+                "category": "فارس"
+              },
+              {
+                "name": "خراسان رضوی",
+                "x": 875,
+                "y": 76.2,
+                "size": 1150,
+                "category": "خراسان رضوی"
+              }
+            ]
+          },
+          {
+            "period": "اردیبهشت ۱۴۰۴",
+            "points": [
+              {
+                "name": "تهران",
+                "x": 1115,
+                "y": 84.0,
+                "size": 1725,
+                "category": "تهران"
+              },
+              {
+                "name": "اصفهان",
+                "x": 935,
+                "y": 81.2,
+                "size": 1150,
+                "category": "اصفهان"
+              },
+              {
+                "name": "فارس",
+                "x": 770,
+                "y": 76.7,
+                "size": 930,
+                "category": "فارس"
+              },
+              {
+                "name": "خراسان رضوی",
+                "x": 1050,
+                "y": 80.0,
+                "size": 1335,
+                "category": "خراسان رضوی"
+              }
+            ]
+          },
+          {
+            "period": "خرداد ۱۴۰۴",
+            "points": [
+              {
+                "name": "تهران",
+                "x": 1205,
+                "y": 85.8,
+                "size": 1825,
+                "category": "تهران"
+              },
+              {
+                "name": "اصفهان",
+                "x": 1055,
+                "y": 84.0,
+                "size": 1255,
+                "category": "اصفهان"
+              },
+              {
+                "name": "فارس",
+                "x": 875,
+                "y": 79.7,
+                "size": 1025,
+                "category": "فارس"
+              },
+              {
+                "name": "خراسان رضوی",
+                "x": 1270,
+                "y": 84.2,
+                "size": 1550,
+                "category": "خراسان رضوی"
+              }
+            ]
+          },
+          {
+            "period": "تیر ۱۴۰۴",
+            "points": [
+              {
+                "name": "تهران",
+                "x": 1340,
+                "y": 88.2,
+                "size": 1960,
+                "category": "تهران"
+              },
+              {
+                "name": "اصفهان",
+                "x": 1195,
+                "y": 87.0,
+                "size": 1375,
+                "category": "اصفهان"
+              },
+              {
+                "name": "فارس",
+                "x": 1005,
+                "y": 83.0,
+                "size": 1130,
+                "category": "فارس"
+              },
+              {
+                "name": "خراسان رضوی",
+                "x": 1520,
+                "y": 88.3,
+                "size": 1770,
+                "category": "خراسان رضوی"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "badge": "صحنه ۲ • تایم‌لاین هم‌زمان ۶ماهه",
+      "title": "روند تخصیص اعتبارات در برابر جمعیت زیرپوشش طرح‌های بهداشت",
+      "plainExplanation": "مقایسه گام‌به‌گام اعتبار ماهانه تخصیص‌یافته با تعداد شهروندان اضافه‌شده به پوشش خدمات بهداشتی و سلامت عمومی.",
+      "takeaway": "در شهریورماه هم‌زمان با پیک تخصیص اعتبار (۲٬۴۲۰ میلیارد تومان)، پوشش بهداشت به ۷۲۰ هزار نفر جدید رسیده است.",
+      "chart": {
+        "type": "timeline-dual",
+        "periods": [
+          "فروردین",
+          "اردیبهشت",
+          "خرداد",
+          "تیر",
+          "مرداد",
+          "شهریور"
+        ],
+        "barMetric": {
+          "name": "اعتبار تخصیصی",
+          "unit": "میلیارد تومان",
+          "values": [
+            1350,
+            1510,
+            1480,
+            1790,
+            1870,
+            2420
+          ]
+        },
+        "lineMetric": {
+          "name": "جمعیت تحت پوشش جدید",
+          "unit": "هزار نفر",
+          "values": [
+            350,
+            420,
+            480,
+            560,
+            650,
+            720
+          ]
+        }
+      }
+    },
+    {
+      "badge": "صحنه ۳ • مسابقه میله‌ها (Bar Race)",
+      "title": "رقابت جذب و اجرای اعتبارات خدمات عمومی استان‌ها از فروردین تا تیر",
+      "plainExplanation": "رتبه‌بندی متحرک استان‌ها بر اساس مجموع اعتبار عمرانی و خدماتی اجراشده در حوزه‌های سلامت، آموزش و آب.",
+      "takeaway": "استان خراسان رضوی پس از پیشتازی تهران در بهار، در خرداد و تیر جایگاه نخست جذب اعتبار را کسب کرده است.",
+      "chart": {
+        "type": "bar-race",
+        "unit": "میلیارد تومان",
+        "frames": [
+          {
+            "period": "فروردین ۱۴۰۴",
+            "items": [
+              {
+                "label": "تهران",
+                "value": 1020
+              },
+              {
+                "label": "خراسان رضوی",
+                "value": 875
+              },
+              {
+                "label": "اصفهان",
+                "value": 830
+              },
+              {
+                "label": "فارس",
+                "value": 670
+              }
+            ]
+          },
+          {
+            "period": "اردیبهشت ۱۴۰۴",
+            "items": [
+              {
+                "label": "تهران",
+                "value": 1115
+              },
+              {
+                "label": "خراسان رضوی",
+                "value": 1050
+              },
+              {
+                "label": "اصفهان",
+                "value": 935
+              },
+              {
+                "label": "فارس",
+                "value": 770
+              }
+            ]
+          },
+          {
+            "period": "خرداد ۱۴۰۴",
+            "items": [
+              {
+                "label": "خراسان رضوی",
+                "value": 1270
+              },
+              {
+                "label": "تهران",
+                "value": 1205
+              },
+              {
+                "label": "اصفهان",
+                "value": 1055
+              },
+              {
+                "label": "فارس",
+                "value": 875
+              }
+            ]
+          },
+          {
+            "period": "تیر ۱۴۰۴",
+            "items": [
+              {
+                "label": "خراسان رضوی",
+                "value": 1520
+              },
+              {
+                "label": "تهران",
+                "value": 1340
+              },
+              {
+                "label": "اصفهان",
+                "value": 1195
+              },
+              {
+                "label": "فارس",
+                "value": 1005
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "badge": "صحنه ۴ • ماتریس سه‌بعدی WebGL",
+      "title": "نمای سه‌بعدی اعتبارات عمومی (ماه × استان × میلیارد تومان)",
+      "plainExplanation": "نمایش سه‌محوری با قابلیت چرخش ۳۶۰ درجه و زوم تعاملی برای مقایسه هم‌زمان استان‌ها در چهار ماه متوالی.",
+      "takeaway": "بلندترین ستون سه‌بعدی متعلق به استان خراسان رضوی در تیرماه (۱٬۵۲۰ میلیارد تومان) است.",
+      "chart": {
+        "type": "3d-bar",
+        "xLabel": "ماه",
+        "yLabel": "استان",
+        "zLabel": "اعتبار",
+        "unit": "میلیارد تومان",
+        "autoRotate": true,
+        "xLabels": [
+          "فروردین",
+          "اردیبهشت",
+          "خرداد",
+          "تیر"
+        ],
+        "yLabels": [
+          "تهران",
+          "اصفهان",
+          "فارس",
+          "خراسان رضوی"
+        ],
+        "values": [
+          [
+            0,
+            0,
+            1020
+          ],
+          [
+            0,
+            1,
+            830
+          ],
+          [
+            0,
+            2,
+            670
+          ],
+          [
+            0,
+            3,
+            875
+          ],
+          [
+            1,
+            0,
+            1115
+          ],
+          [
+            1,
+            1,
+            935
+          ],
+          [
+            1,
+            2,
+            770
+          ],
+          [
+            1,
+            3,
+            1050
+          ],
+          [
+            2,
+            0,
+            1205
+          ],
+          [
+            2,
+            1,
+            1055
+          ],
+          [
+            2,
+            2,
+            875
+          ],
+          [
+            2,
+            3,
+            1270
+          ],
+          [
+            3,
+            0,
+            1340
+          ],
+          [
+            3,
+            1,
+            1195
+          ],
+          [
+            3,
+            2,
+            1005
+          ],
+          [
+            3,
+            3,
+            1520
+          ]
+        ]
+      }
+    }
+  ],
+  "dashboard": null,
+  "audit": {
+    "sources": [
+      {
+        "title": "دفتر آمار برنامه‌های سلامت، آموزش و زیرساخت استانی (۱۴۰۴)",
+        "detail": "سری ۶ماهه ملی + ۴۸ رکورد استانی"
+      }
+    ],
+    "warnings": [],
+    "notes": [
+      {
+        "label": "روش نمایش",
+        "detail": "مختصات تایم‌لاین و ماتریس سه‌بعدی بر اساس مقادیر آماده استانی توسط قالب VizMotion رندر می‌شوند."
+      }
+    ]
+  }
+}
+  </script>
+  <script id="report-audit-data" type="application/json">
+{
+  "sources": [
+    {
+      "title": "دفتر آمار برنامه‌های سلامت، آموزش و زیرساخت استانی (۱۴۰۴)",
+      "detail": "سری ۶ماهه ملی + ۴۸ رکورد استانی"
+    }
+  ],
+  "warnings": [],
+  "notes": [
+    {
+      "label": "روش نمایش",
+      "detail": "مختصات تایم‌لاین و ماتریس سه‌بعدی بر اساس مقادیر آماده استانی توسط قالب VizMotion رندر می‌شوند."
+    }
+  ]
+}
+  </script>
+  <script src="../assets/vendor/gsap.min.js?v=2.2.0"></script>
+  <script src="../assets/vendor/echarts.min.js?v=2.2.0"></script>
+  <script src="../assets/vendor/echarts-gl.min.js?v=2.2.0"></script>
+  <script src="../assets/jalali-utils.js?v=2.2.0"></script>
+  <script src="../assets/vizmotion-core.js?v=2.2.0"></script>
+</body>
+</html>

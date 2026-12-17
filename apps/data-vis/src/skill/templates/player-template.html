@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پویش موشن‌گرافیک استان‌ها (نمونه قالب Player)</title>
+  <link rel="stylesheet" href="../assets/fonts/vazirmatn.css?v=2.2.0">
+  <link rel="stylesheet" href="../assets/vizmotion-core.css?v=2.2.0">
+  <style>
+
+
+  </style>
+</head>
+<body>
+  <header class="viz-header">
+    <div class="viz-header-inner">
+      <div class="viz-brand">
+        <div class="viz-logo-slot" id="viz-logo-slot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="M18 9l-5 5-4-4-3 3"></path>
+          </svg>
+        </div>
+        <div class="viz-title-wrap">
+          <div class="viz-org-name" id="viz-org-name"></div>
+          <h1 class="viz-report-title" id="viz-report-title">پویش موشن‌گرافیک استان‌ها (نمونه قالب Player)</h1>
+        </div>
+      </div>
+
+      <nav class="viz-controls" aria-label="Report Controls">
+        <button type="button" class="viz-btn" id="btn-fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span>Fullscreen</span>
+        </button>
+        <button type="button" class="viz-btn" id="btn-print">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / PDF</span>
+        </button>
+        <button type="button" class="viz-btn primary" id="btn-audit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Data Provenance</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="viz-main" id="viz-main"></main>
+
+  <script id="viz-story-data" type="application/json">
+{
+  "meta": {
+    "title": "پویش موشن‌گرافیک استان‌ها (نمونه قالب Player)",
+    "subtitle": "الگوی شروع پخش خط زمانی با تایم‌لاین ۲ پارامتر و ماتریس سه‌بعدی",
+    "language": "fa",
+    "direction": "rtl",
+    "mode": "player",
+    "periodLabel": "بهار و تیر ۱۴۰۴",
+    "branding": {
+      "orgName": "مرکز پایش عملکرد"
+    }
+  },
+  "kpis": [
+    {
+      "label": "اعتبار تخصیصی",
+      "value": 8445,
+      "unit": "میلیارد تومان",
+      "deltaPct": 49.0,
+      "deltaLabel": "فروردین ← تیر",
+      "sparkline": [
+        3395,
+        3870,
+        4405,
+        5060
+      ]
+    },
+    {
+      "label": "پوشش خدمات",
+      "value": 88.3,
+      "unit": "%",
+      "deltaPct": 11.4,
+      "deltaLabel": "رشد دوره"
+    }
+  ],
+  "scenes": [
+    {
+      "badge": "صحنه ۱ • تایم‌لاین ۲ پارامتر",
+      "title": "اعتبار × شاخص پوشش خدمات استان‌ها",
+      "plainExplanation": "تحول هم‌زمان اعتبار و پوشش استاندارد استان‌ها روی محور زمان.",
+      "takeaway": "هر چهار استان روند افزایشی هم‌زمان داشته‌اند.",
+      "chart": {
+        "type": "timeline-scatter",
+        "xLabel": "اعتبار هزینه‌شده",
+        "xUnit": "میلیارد تومان",
+        "yLabel": "شاخص پوشش",
+        "yUnit": "%",
+        "sizeLabel": "جمعیت بهره‌مند",
+        "sizeUnit": "هزار نفر",
+        "seriesData": [
+          {
+            "period": "فروردین ۱۴۰۴",
+            "points": [
+              {
+                "name": "تهران",
+                "x": 1020,
+                "y": 82.2,
+                "size": 1640
+              },
+              {
+                "name": "خراسان رضوی",
+                "x": 875,
+                "y": 76.2,
+                "size": 1150
+              }
+            ]
+          },
+          {
+            "period": "تیر ۱۴۰۴",
+            "points": [
+              {
+                "name": "تهران",
+                "x": 1340,
+                "y": 88.2,
+                "size": 1960
+              },
+              {
+                "name": "خراسان رضوی",
+                "x": 1520,
+                "y": 88.3,
+                "size": 1770
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "badge": "صحنه ۲ • ماتریس سه‌بعدی",
+      "title": "مقایسه سه‌بعدی اعتبارات (ماه × استان)",
+      "plainExplanation": "چیدمان سه‌محوری با قابلیت چرخش و زوم تعاملی.",
+      "takeaway": "بیشترین اعتبار در تیرماه ثبت شده است.",
+      "chart": {
+        "type": "3d-bar",
+        "xLabel": "ماه",
+        "yLabel": "استان",
+        "zLabel": "اعتبار",
+        "unit": "میلیارد تومان",
+        "autoRotate": true,
+        "xLabels": [
+          "فروردین",
+          "تیر"
+        ],
+        "yLabels": [
+          "تهران",
+          "خراسان رضوی"
+        ],
+        "values": [
+          [
+            0,
+            0,
+            1020
+          ],
+          [
+            1,
+            0,
+            1340
+          ],
+          [
+            0,
+            1,
+            875
+          ],
+          [
+            1,
+            1,
+            1520
+          ]
+        ]
+      }
+    }
+  ],
+  "dashboard": null,
+  "audit": {
+    "sources": [
+      {
+        "title": "گزارش آمار استانی",
+        "detail": "۱۴۰۴"
+      }
+    ],
+    "warnings": [],
+    "notes": []
+  }
+}
+  </script>
+  <script id="report-audit-data" type="application/json">
+{
+  "sources": [
+    {
+      "title": "گزارش آمار استانی",
+      "detail": "۱۴۰۴"
+    }
+  ],
+  "warnings": [],
+  "notes": []
+}
+  </script>
+  <script src="../assets/vendor/gsap.min.js?v=2.2.0"></script>
+  <script src="../assets/vendor/echarts.min.js?v=2.2.0"></script>
+  <script src="../assets/vendor/echarts-gl.min.js?v=2.2.0"></script>
+  <script src="../assets/jalali-utils.js?v=2.2.0"></script>
+  <script src="../assets/vizmotion-core.js?v=2.2.0"></script>
+</body>
+</html>

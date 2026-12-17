@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="__LANG__" dir="__DIR__">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>__TITLE__</title>
+  __OPTIONAL_FONT_TAG__
+  <style>
+__VAZIRMATN_FONT_FACE__
+__VIZMOTION_CSS__
+  </style>
+</head>
+<body>
+  <header class="viz-header">
+    <div class="viz-header-inner">
+      <div class="viz-brand">
+        <div class="viz-logo-slot" id="viz-logo-slot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"></path>
+            <path d="M18 9l-5 5-4-4-3 3"></path>
+          </svg>
+        </div>
+        <div class="viz-title-wrap">
+          <div class="viz-org-name" id="viz-org-name"></div>
+          <h1 class="viz-report-title" id="viz-report-title">__TITLE__</h1>
+        </div>
+      </div>
+
+      <nav class="viz-controls" aria-label="Report Controls">
+        <button type="button" class="viz-btn" id="btn-fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span>Fullscreen</span>
+        </button>
+        <button type="button" class="viz-btn" id="btn-print">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print / PDF</span>
+        </button>
+        <button type="button" class="viz-btn primary" id="btn-audit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Data Provenance</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="viz-main" id="viz-main"></main>
+
+  <script id="viz-story-data" type="application/json">
+__STORY_DATA_JSON__
+  </script>
+  <script id="report-audit-data" type="application/json">
+__AUDIT_DATA_JSON__
+  </script>
+  __VENDOR_SCRIPTS__
+  __APP_SCRIPTS__
+</body>
+</html>
