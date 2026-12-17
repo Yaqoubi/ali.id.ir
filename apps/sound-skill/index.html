@@ -219,8 +219,9 @@
         لینک این مهارت (<code dir="ltr">SKILL.md</code>) را به هوش مصنوعی (ChatGPT، Claude، Gemini و...) بدهید تا پیش از ساخت کاربرگ با شما مشورت کند و یک کاربرگ زنده با صدای گوینده فارسی، موسیقی پس‌زمینه، افکت‌های صوتی و صفحه Loading بسازد.
       </p>
       <div class="btn-row">
-        <button type="button" class="viz-btn viz-btn-primary" id="copyUrlBtn">کپی لینک SKILL.md</button>
-        <button type="button" class="viz-btn" id="copyPromptBtn">کپی پرامپت آماده برای هوش مصنوعی</button>
+        <button type="button" class="viz-btn viz-btn-primary" id="copyFullPromptBtn">کپی پرامپت + متن کامل (برای ChatGPT / Gemini / DeepSeek)</button>
+        <a class="viz-btn" href="SKILL.md" download="sound-skill-SKILL.md">دانلود SKILL.md</a>
+        <button type="button" class="viz-btn" id="copyUrlBtn">کپی لینک SKILL.md</button>
         <a class="viz-btn" href="SKILL.md" target="_blank" rel="noopener">مشاهده فایل SKILL.md</a>
       </div>
     </section>
@@ -263,8 +264,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite">کپی شد!</div>
 
   <script>
-    const SKILL_URL = 'https://www.ali.id.ir/apps/sound-skill/SKILL.md';
-    const READY_PROMPT = `این مهارت (Skill) را بخوان و طبق دستورالعمل آن پیش برو:\n${SKILL_URL}\n\nمی‌خواهم یک کاربرگ تعاملی HTML بسازیم. لطفاً ابتدا گزینه‌ها و سوالات مرحله اول را از من بپرس.`;
+    const SKILL_URL = 'https://ali.id.ir/apps/sound-skill/SKILL.md';
+    const READY_PROMPT_HEADER = 'این دستورالعمل مهارت (Skill) را بخوان و دقیقاً طبق آن عمل کن. لطفاً ابتدا گزینه‌ها و سوالات مرحله اول را از من بپرس:\n\n';
 
     const BGM_LIST = [
       { id: 'happy_ukulele', title: 'شاد و کودکانه و گرم (دبستان و بازی)', file: 'audio/bgm/happy_ukulele.mp3' },
@@ -461,9 +462,16 @@
       showToast('لینک SKILL.md کپی شد!');
     });
 
-    document.getElementById('copyPromptBtn').addEventListener('click', async () => {
-      await navigator.clipboard.writeText(READY_PROMPT);
-      showToast('پرامپت آماده کپی شد! در چت هوش مصنوعی Paste کنید.');
+    document.getElementById('copyFullPromptBtn').addEventListener('click', async () => {
+      try {
+        const res = await fetch('SKILL.md');
+        const text = await res.text();
+        await navigator.clipboard.writeText(READY_PROMPT_HEADER + text);
+        showToast('پرامپت و متن کامل SKILL.md کپی شد! در چت Paste کنید.');
+      } catch {
+        await navigator.clipboard.writeText(READY_PROMPT_HEADER + SKILL_URL);
+        showToast('خطا در دریافت متن؛ لینک SKILL.md کپی شد.');
+      }
     });
   </script>
 </body>

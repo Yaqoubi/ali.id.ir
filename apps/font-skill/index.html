@@ -183,8 +183,9 @@
         لینک <code dir="ltr">llm.txt</code> را ابتدای پرامپت خود به هوش مصنوعی بدهید تا تمام کاربرگ‌ها، اسلایدها و صفحات آموزشی را به‌صورت خودکار با تایپوگرافی استاندارد فارسی (لاله‌زار + میخک) و بدون نیاز به نصب فونت تولید کند.
       </p>
       <div class="btn-row">
-        <button type="button" class="viz-btn viz-btn-primary" id="copyUrlBtn">کپی لینک llm.txt</button>
-        <button type="button" class="viz-btn" id="copyPromptBtn">کپی پرامپت آماده</button>
+        <button type="button" class="viz-btn viz-btn-primary" id="copyFullPromptBtn">کپی پرامپت + متن کامل (برای ChatGPT / Gemini / DeepSeek)</button>
+        <a class="viz-btn" href="./llm.txt" download="font-skill-llm.txt">دانلود llm.txt</a>
+        <button type="button" class="viz-btn" id="copyUrlBtn">کپی لینک llm.txt</button>
         <a class="viz-btn" href="./llm.txt" target="_blank" rel="noopener">مشاهده llm.txt</a>
         <a class="viz-btn" href="./examples/worksheet-example.html" target="_blank" rel="noopener">نمونه کاربرگ تعاملی</a>
       </div>
@@ -253,7 +254,7 @@ css/fonts.css</div>
 
   <script>
     const LLM_URL = 'https://ali.id.ir/apps/font-skill/llm.txt';
-    const READY_PROMPT = `محتوای این مهارت فونت فارسی را مطالعه کن و در ساخت کاربرگ یا صفحه HTML دقیقاً طبق قوانین آن عمل کن:\n${LLM_URL}`;
+    const READY_PROMPT_HEADER = 'محتوای این مهارت فونت فارسی را مطالعه کن و در ساخت کاربرگ یا صفحه HTML دقیقاً طبق قوانین آن عمل کن:\n\n';
     const toastEl = document.getElementById('toast');
     let timer;
     function showToast(msg) {
@@ -267,7 +268,15 @@ css/fonts.css</div>
       showToast(msg);
     }
     document.getElementById('copyUrlBtn').addEventListener('click', () => copy(LLM_URL, 'لینک llm.txt کپی شد!'));
-    document.getElementById('copyPromptBtn').addEventListener('click', () => copy(READY_PROMPT, 'پرامپت آماده کپی شد!'));
+    document.getElementById('copyFullPromptBtn').addEventListener('click', async () => {
+      try {
+        const res = await fetch('./llm.txt');
+        const text = await res.text();
+        await copy(READY_PROMPT_HEADER + text, 'پرامپت و متن کامل llm.txt کپی شد! در چت Paste کنید.');
+      } catch {
+        await copy(READY_PROMPT_HEADER + LLM_URL, 'خطا در دریافت متن؛ لینک llm.txt کپی شد.');
+      }
+    });
     document.getElementById('copyHeadBtn').addEventListener('click', () => copy(document.getElementById('headSnippet').textContent, 'کد HTML کپی شد!'));
     document.querySelectorAll('[data-copy]').forEach((btn) => {
       btn.addEventListener('click', () => copy(btn.dataset.copy, 'آدرس CSS کپی شد!'));
