@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Story Viz — نسخه مینیمال و نمونه هر خروجی</title>
+  <link rel="stylesheet" href="./assets/fonts/vazirmatn.css?v=2.2.0">
+  <link rel="stylesheet" href="./assets/vizmotion-core.css?v=2.2.0">
+  <style>
+    .portal-wrap { max-width: 1200px; margin-inline: auto; padding: 24px 20px 72px; }
+    .portal-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 14px; }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-block-end: 26px;
+    }
+    .portal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .portal-card h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+    .portal-card p { margin: 0; color: var(--text-secondary); font-size: 13.5px; }
+    .codebox {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: auto; padding-block-start: 4px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 32px 0 12px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .tab-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 12px; }
+    .stage-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-block-end: 28px;
+    }
+    .stage-meta-bar {
+      background: var(--bg-subtle);
+      border-block-end: 1px solid var(--border-color);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stage-iframe {
+      width: 100%;
+      height: 660px;
+      border: 0;
+      display: block;
+      background: var(--bg-page);
+    }
+    .playground-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .playground-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-end: 16px;
+      padding-block-end: 14px;
+      border-block-end: 1px solid var(--border-color);
+    }
+    .pg-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-inline-end: 6px;
+    }
+    .playground-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.65fr) minmax(240px, 0.8fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .playground-grid { grid-template-columns: 1fr; }
+      .stage-iframe { height: 520px; }
+    }
+    .playground-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .locale-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block-start: 10px; }
+    .locale-out { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 8px; padding: 9px 11px; font-size: 13px; font-weight: 700; }
+    .cap-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      width: fit-content;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      background: var(--brand-primary);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+    .skill-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .skill-topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .skill-topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .skill-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .skill-nav-pill:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .skill-nav-pill.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-wrap">
+    <nav class="skill-topbar" aria-label="ناوبری مهارت‌ها">
+      <a class="skill-topbar-brand" href="https://ali.id.ir/#skills">← بازگشت به ali.id.ir</a>
+      <div class="skill-topbar-nav">
+        <a class="skill-nav-pill active" href="./index.html" aria-current="page">data-vis</a>
+        <a class="skill-nav-pill" href="../sound-skill/index.html">sound-skill</a>
+        <a class="skill-nav-pill" href="../font-skill/index.html">font-skill</a>
+      </div>
+    </nav>
+    <!-- Hero -->
+    <section class="viz-hero">
+      <div class="viz-hero-meta" style="justify-content: space-between;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="viz-mode-pill">report-story-viz • v2.2.0</span>
+          <span class="viz-subtitle" id="hero-tag">طراحی مینیمال با یک پالت خنثی و مدرن • تمام پیش‌نیازها درون Skill</span>
+        </div>
+        <button type="button" class="viz-btn" id="lang-btn">English</button>
+      </div>
+      <h1 id="h-title" style="margin:6px 0 8px;font-size:clamp(1.3rem,2.1vw,1.8rem);">
+        تبدیل اسناد اکسل، ورد، PDF و متن به گزارش‌های انیمیشن‌دار مینیمال HTML
+      </h1>
+      <p class="viz-subtitle" id="h-sub">
+        یک قالب واحد و مینیمال برای هر مدل خروجی (Story، Player و Dashboard) با کتابخانه‌های داخلی ECharts، ECharts-GL سه‌بعدی، GSAP و فونت وزیرمتن.
+      </p>
+      <nav class="portal-nav" aria-label="Quick sections">
+        <a class="viz-btn primary" href="#install-sec" data-i18n="nav1">۱. نصب و اتصال</a>
+        <a class="viz-btn" href="#live-showcase" data-i18n="nav2">۲. نمونه هر نوع خروجی</a>
+        <a class="viz-btn" href="#playground" data-i18n="nav3">۳. تست نمودارهای ۲D، ۳D و تایم‌لاین</a>
+        <a class="viz-btn" href="#capabilities" data-i18n="nav4">۴. قابلیت‌های Skill</a>
+      </nav>
+    </section>
+
+    <!-- Section 1: Installation -->
+    <div class="section-head" id="install-sec">
+      <h2 id="s1-title">۱. اتصال Skill به چت‌بات وب و ایجنت</h2>
+    </div>
+    <div class="portal-grid">
+      <article class="portal-card">
+        <h3 data-i18n="c1Title">چت‌بات‌های وب (<bdi>ChatGPT, Gemini</bdi>)</h3>
+        <p data-i18n="c1Desc">پرامپت آماده + لینک دستورالعمل را در چت بفرستید و سند خود را آپلود کنید؛ آدرس کتابخانه‌ها و فونت سرور درون آن معرفی شده است.</p>
+        <div class="codebox" id="web-url-box">https://ali.id.ir/apps/data-vis/skill.txt</div>
+        <div class="btn-row">
+          <button type="button" class="viz-btn primary" id="copy-url-btn" data-i18n="c1Btn1">کپی پرامپت آماده + لینک Skill</button>
+          <button type="button" class="viz-btn" id="copy-full-btn" data-i18n="c1Btn2">کپی متن کامل</button>
+        </div>
+      </article>
+
+      <article class="portal-card">
+        <h3 data-i18n="c2Title">آپلود در <bdi>Claude.ai Skills</bdi></h3>
+        <p data-i18n="c2Desc">پکیج زیپ کامل شامل قالب‌های آماده نمایش، کتابخانه‌های JS و فونت وزیرمتن را دانلود و بارگذاری کنید.</p>
+        <div class="codebox">report-story-viz.zip</div>
+        <div class="btn-row">
+          <a class="viz-btn primary" href="./report-story-viz.zip" download data-i18n="c2Btn">دانلود پکیج <bdi>.zip</bdi></a>
+        </div>
+      </article>
+
+      <article class="portal-card">
+        <h3 data-i18n="c3Title">ایجنت‌های ترمینال (<bdi>Antigravity, Claude Code, Cursor</bdi>)</h3>
+        <p data-i18n="c3Desc">ایجنت خودش داده را تحلیل می‌کند و صرفاً از قالب‌های آماده HTML و فایل‌های داخلی Skill برای نمایش استفاده می‌کند.</p>
+        <div class="codebox" id="cli-box">npx skills add https://ali.id.ir/apps/data-vis</div>
+        <div class="btn-row">
+          <button type="button" class="viz-btn primary" id="copy-cli-btn" data-i18n="c3Btn">کپی دستور نصب</button>
+          <a class="viz-btn" href="./.well-known/agent-skills/index.json" target="_blank"><bdi>index.json</bdi></a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Section 2: 1 Sample Per Output Mode -->
+    <div class="section-head" id="live-showcase">
+      <h2 id="s2-title">۲. یک نمونه آماده نمایش برای هر نوع خروجی (Story / Player / Dashboard)</h2>
+    </div>
+    <div class="tab-strip" id="demo-tabs" role="tablist">
+      <button type="button" class="viz-btn active" data-demo="story" data-i18n="tabStory">۱. نمونه داستان تعاملی (<bdi>Story</bdi>)</button>
+      <button type="button" class="viz-btn" data-demo="player" data-i18n="tabPlayer">۲. نمونه پلیر موشن‌گرافیک (<bdi>Player</bdi>)</button>
+      <button type="button" class="viz-btn" data-demo="dashboard" data-i18n="tabDash">۳. نمونه داشبورد تحلیلی (<bdi>Dashboard</bdi>)</button>
+    </div>
+
+    <div class="stage-shell">
+      <div class="stage-meta-bar">
+        <div>
+          <span class="cap-badge" id="demo-source-pill">مدل ۱: Story • گزارش دولت الکترونیک و تراز عمرانی</span>
+          <span class="viz-subtitle" id="demo-cap-desc" style="margin-inline-start:8px;">
+            تایم‌لاین ۲ شاخص خدمات برخط، آبشاری بودجه عمرانی، قیف مجوزها، گیج هدف و شناسنامه منابع داده
+          </span>
+        </div>
+        <div class="viz-controls">
+          <button type="button" class="viz-btn" id="replay-demo-btn" data-i18n="btnReplay">بازپخش انیمیشن</button>
+          <a class="viz-btn" id="download-offline-link" href="./demos/offline/demo-story-offline.html" download data-i18n="btnDownloadOffline">دانلود آفلاین (.html)</a>
+          <a class="viz-btn primary" id="open-demo-link" href="./demos/demo-story.html" target="_blank" data-i18n="btnOpenTab">باز کردن در تب جدید</a>
+        </div>
+      </div>
+      <iframe class="stage-iframe" id="demo-iframe" src="./demos/demo-story.html" title="Sample Output Preview"></iframe>
+    </div>
+
+    <!-- Section 3: Minimal Chart & Animation Explorer (Single Neutral Palette) -->
+    <div class="section-head" id="playground">
+      <h2 id="s3-title">۳. آزمایشگاه نمودارها و انیمیشن‌ها (با پالت واحد خنثی و مدرن)</h2>
+    </div>
+    <div class="playground-box">
+      <div class="playground-controls">
+        <div class="tab-strip" id="chart-tabs" style="margin:0;align-items:center;">
+          <span class="pg-group-label" data-i18n="pgTl">تایم‌لاین و ۳D:</span>
+          <button type="button" class="viz-btn active" data-chart="timeline-scatter" data-en="2-Param Timeline (Gapminder)">تایم‌لاین ۲ پارامتر (Gapminder)</button>
+          <button type="button" class="viz-btn" data-chart="timeline-dual" data-en="Dual-Metric Timeline">تایم‌لاین هم‌زمان ۲ شاخص</button>
+          <button type="button" class="viz-btn" data-chart="bar-race" data-en="Bar Race">مسابقه میله‌ها</button>
+          <button type="button" class="viz-btn" data-chart="3d-bar" data-en="3D Column">ستونی ۳D</button>
+          <button type="button" class="viz-btn" data-chart="3d-scatter" data-en="3D Bubble">حباب ۳D</button>
+          <button type="button" class="viz-btn" data-chart="3d-surface" data-en="3D Surface">سطح ۳D</button>
+        </div>
+        <div class="tab-strip" id="chart-tabs-2d" style="margin:0;align-items:center;">
+          <span class="pg-group-label" data-i18n="pg2d">نمودارهای ۲D:</span>
+          <button type="button" class="viz-btn" data-chart="area" data-en="Area">مساحتی</button>
+          <button type="button" class="viz-btn" data-chart="line" data-en="Line">خطی</button>
+          <button type="button" class="viz-btn" data-chart="stacked-bar" data-en="Stacked Bar">میله‌ای پشته‌ای</button>
+          <button type="button" class="viz-btn" data-chart="hbar" data-en="Horizontal Bar">میله‌ای افقی</button>
+          <button type="button" class="viz-btn" data-chart="donut" data-en="Donut">دونات</button>
+          <button type="button" class="viz-btn" data-chart="rose" data-en="Nightingale Rose">گل‌برگی</button>
+          <button type="button" class="viz-btn" data-chart="waterfall" data-en="Waterfall Bridge">آبشاری تراز</button>
+          <button type="button" class="viz-btn" data-chart="funnel" data-en="Funnel">قیف تبدیل</button>
+          <button type="button" class="viz-btn" data-chart="radar" data-en="KPI Radar">رادار KPI</button>
+          <button type="button" class="viz-btn" data-chart="gauge" data-en="Gauge">گیج هدف</button>
+          <button type="button" class="viz-btn" data-chart="sankey" data-en="Sankey Flow">جریان سنکی</button>
+          <button type="button" class="viz-btn" data-chart="treemap" data-en="Treemap">درختی</button>
+          <button type="button" class="viz-btn" data-chart="heatmap" data-en="Heatmap">نقشه حرارتی</button>
+        </div>
+      </div>
+
+      <div id="pg-kpis"></div>
+
+      <div class="playground-grid">
+        <div class="playground-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:10px;gap:8px;flex-wrap:wrap;">
+            <strong id="pg-chart-title">تایم‌لاین ۲ پارامتر (اعتبار تخصیصی × پوشش استاندارد خدمات استان‌ها در ۴ ماه)</strong>
+            <span class="cap-badge" id="pg-chart-badge">type: timeline-scatter</span>
+          </div>
+          <div class="chart-box" id="pg-chart-host"></div>
+        </div>
+
+        <div class="playground-panel">
+          <strong style="display:block;margin-block-end:8px;" data-i18n="locTitle">تست تبدیل تاریخ شمسی و ارقام (<bdi>VizLocale</bdi>)</strong>
+          <div style="display:grid;gap:8px;">
+            <input type="text" class="dash-input ltr-num" id="pg-date-in" value="2026-03-21" aria-label="Gregorian Date">
+            <input type="number" class="dash-input ltr-num" id="pg-num-in" value="1450820000" aria-label="Raw Number">
+          </div>
+          <div class="locale-row">
+            <div class="locale-out">
+              <div style="font-size:11px;color:var(--text-muted);" data-i18n="locDateLbl">تاریخ شمسی</div>
+              <div id="pg-date-out">۱۴۰۵/۰۱/۰۱</div>
+            </div>
+            <div class="locale-out">
+              <div style="font-size:11px;color:var(--text-muted);" data-i18n="locNumLbl">عدد خوانا</div>
+              <div id="pg-num-out">۱٫۴۵ میلیارد</div>
+            </div>
+          </div>
+          <div class="scene-takeaway" style="margin-block-start:12px;font-size:13px;" data-i18n="locNote">
+            همه چارت‌ها با یک پالت واحد خنثی و بدون نیاز به اینترنت و فایل‌های خارجی رندر می‌شوند.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Capabilities Summary -->
+    <div class="section-head" id="capabilities">
+      <h2 id="s4-title">۴. خلاصه قابلیت‌های بسته‌بندی‌شده در Skill</h2>
+    </div>
+    <div class="portal-grid">
+      <article class="portal-card">
+        <span class="cap-badge" data-i18n="cap1Badge">۱. تمام پیش‌نیازها داخل Skill</span>
+        <h3>ECharts + ECharts-GL + GSAP + Vazirmatn</h3>
+        <p data-i18n="cap1Desc">تمام فایل‌های JS، CSS و فونت فارسی درون خود پکیج موجودند و به‌صورت آفلاین در خروجی HTML جاسازی می‌شوند.</p>
+      </article>
+
+      <article class="portal-card">
+        <span class="cap-badge" data-i18n="cap2Badge">۲. انیمیشن تایم‌لاین ۲ پارامتر و ۳D</span>
+        <h3>Gapminder، Dual Timeline و WebGL 3D</h3>
+        <p data-i18n="cap2Desc">پشتیبانی از نمایش هم‌زمان ۲ پارامتر در زمان‌های مختلف، مسابقه میله‌ها و چارت‌های سه‌بعدی تعاملی.</p>
+        <div class="btn-row"><button type="button" class="viz-btn" data-jump-demo="player" data-i18n="cap2Btn">مشاهده در نمونه Player</button></div>
+      </article>
+
+      <article class="portal-card">
+        <span class="cap-badge" data-i18n="cap3Badge">۳. صرفاً نمایش داده + شناسنامه منابع</span>
+        <h3 data-i18n="cap3Title">استخراج و محاسبه با ایجنت، نمایش با قالب Skill</h3>
+        <p data-i18n="cap3Desc">تحلیل و محاسبه ارقام بر عهده خود ایجنت یا چت‌بات است؛ این Skill صرفاً شیوه نمایش و کشوی شناسنامه منابع داده را می‌آموزد.</p>
+        <div class="btn-row"><button type="button" class="viz-btn" data-jump-demo="story" data-i18n="cap3Btn">مشاهده در نمونه Story</button></div>
+      </article>
+
+      <article class="portal-card">
+        <span class="cap-badge" data-i18n="cap4Badge">۴. تعامل، فیلتر و چاپ تمیز</span>
+        <h3 data-i18n="cap4Title">فیلتر چندبعدی، تمام‌صفحه و PDF</h3>
+        <p data-i18n="cap4Desc">فیلترهای زنده و جدول مرتب‌شونده در داشبورد به همراه دکمه تمام‌صفحه جلسه و صفحه‌بندی چاپی <bdi>@media print</bdi>.</p>
+        <div class="btn-row"><button type="button" class="viz-btn" data-jump-demo="dashboard" data-i18n="cap4Btn">مشاهده در نمونه Dashboard</button></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">کپی شد!</div>
+
+  <script src="./assets/vendor/gsap.min.js?v=2.2.0"></script>
+  <script src="./assets/vendor/echarts.min.js?v=2.2.0"></script>
+  <script src="./assets/vendor/echarts-gl.min.js?v=2.2.0"></script>
+  <script src="./assets/jalali-utils.js?v=2.2.0"></script>
+  <script src="./assets/vizmotion-core.js?v=2.2.0"></script>
+  <script>
+    (function () {
+      const WEB_SKILL_TEXT = "# report-story-viz (v2.2.0) — HTML Presentation Templates & Visualization Guide\n\n> You are using the **report-story-viz** visualization template guide.\n> **Note:** Extract numbers, compute totals/shares, and interpret the user's document yourself before rendering. This Skill strictly provides minimal HTML templates, bundled runtime libraries (`Apache ECharts 6`, `ECharts-GL 2`, `GSAP 3`, `Vazirmatn`), and presentation design rules.\n\n## Hosted Templates & Bundled Libraries (`https://ali.id.ir/apps/data-vis`)\n- **Complete Skill Package (ZIP for Claude.ai):** `https://ali.id.ir/apps/data-vis/report-story-viz.zip`\n- **Agent Discovery Manifest:** `https://ali.id.ir/apps/data-vis/.well-known/agent-skills/index.json`\n- **Starter Mode Templates:** `https://ali.id.ir/apps/data-vis/.well-known/agent-skills/report-story-viz/templates/story-template.html`, `player-template.html`, `dashboard-template.html`\n- **Vazirmatn Font CSS:** `https://ali.id.ir/apps/data-vis/assets/fonts/vazirmatn.css?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css`)\n- **VizMotion Minimal CSS + JS Runtime:** `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.css?v=2.2.0` + `https://ali.id.ir/apps/data-vis/assets/jalali-utils.js?v=2.2.0` + `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0`\n- **Apache ECharts 6:** `https://ali.id.ir/apps/data-vis/assets/vendor/echarts.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js`)\n- **ECharts-GL 2 (3D WebGL):** `https://ali.id.ir/apps/data-vis/assets/vendor/echarts-gl.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/echarts-gl@2.1.0/dist/echarts-gl.min.js`)\n- **GSAP 3 Motion:** `https://ali.id.ir/apps/data-vis/assets/vendor/gsap.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js`)\n\n---\n\n## Pattern A — Sandboxed Preview Shell (Claude Artifacts / ChatGPT Canvas + Offline Fallback)\nUse `cdn.jsdelivr.net` URLs inside interactive sandboxes (custom third-party domains are often blocked by CSP), paired with the inline zero-dependency fallback so blocked or offline views stay clean with zero console errors:\n\n```html\n<!DOCTYPE html>\n<html lang=\"fa\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>گزارش تحلیلی<\/title>\n  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css\">\n  <style>\n    :root{--bg:#fafafa;--sf:#fff;--sb:#f4f4f5;--ink:#09090b;--mt:#52525b;--bd:#e4e4e7;--pr:#18181b;font-family:Vazirmatn,Tahoma,sans-serif}\n    body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7}.viz-header{background:#fff;border-bottom:1px solid var(--bd);padding:12px 20px}.viz-header-inner,.viz-main{max-width:1160px;margin:auto;padding:16px 20px}.viz-header-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0}.viz-card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:14px}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}.bar-row{display:grid;grid-template-columns:130px 1fr 70px;align-items:center;gap:8px;font-size:13px;margin:6px 0}.bar-trk{height:12px;background:var(--sb);border-radius:99px;overflow:hidden}.bar-fl{height:100%;background:var(--pr);border-radius:99px}.viz-btn{border:1px solid var(--bd);background:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit}\n  <\/style>\n<\/head>\n<body>\n  <header class=\"viz-header\"><div class=\"viz-header-inner\">\n    <div><div id=\"viz-org-name\" style=\"font-size:12px;color:var(--mt)\"><\/div><h1 id=\"viz-report-title\" style=\"margin:0;font-size:1.1rem\"><\/h1><\/div>\n    <nav class=\"viz-controls\"><button type=\"button\" class=\"viz-btn\" id=\"btn-fullscreen\">تمام‌صفحه<\/button> <button type=\"button\" class=\"viz-btn\" id=\"btn-print\" onclick=\"window.print()\">چاپ<\/button> <button type=\"button\" class=\"viz-btn\" id=\"btn-audit\">شناسنامه داده<\/button><\/nav>\n  <\/div><\/header>\n  <main class=\"viz-main\" id=\"viz-main\"><\/main>\n  <script id=\"viz-story-data\" type=\"application/json\">{ ...JSON matching chart-catalog.md... }<\/script>\n  <script id=\"report-audit-data\" type=\"application/json\">{ \"sources\": [], \"warnings\": [], \"notes\": [] }<\/script>\n  <script src=\"https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js\" onerror=\"window.__vizOffline=1\"><\/script>\n  <script src=\"https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js\" onerror=\"window.__vizOffline=1\"><\/script>\n  <script src=\"https://ali.id.ir/apps/data-vis/assets/jalali-utils.js?v=2.2.0\" onerror=\"window.__vizOffline=1\"><\/script>\n  <script src=\"https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0\" onerror=\"window.__vizOffline=1\"><\/script>\n  <script>\n    document.addEventListener(\"DOMContentLoaded\",function(){\n      if(window.VizMotion)return;\n      var s=JSON.parse(document.getElementById(\"viz-story-data\").textContent||\"{}\"),m=s.meta||{},main=document.getElementById(\"viz-main\");\n      document.documentElement.lang=m.language||\"fa\";document.documentElement.dir=m.direction||(m.language===\"en\"?\"ltr\":\"rtl\");\n      document.getElementById(\"viz-report-title\").textContent=m.title||\"Report\";document.getElementById(\"viz-org-name\").textContent=(m.branding&&m.branding.orgName)||\"\";\n      var kg=document.createElement(\"div\");kg.className=\"kpi-grid\";(s.kpis||[]).forEach(function(k){var c=document.createElement(\"div\");c.className=\"viz-card\";c.innerHTML=\"<div style='font-size:12px;color:var(--mt)'><\/div><div style='font-size:1.4rem;font-weight:800'><\/div>\";c.children[0].textContent=k.label;c.children[1].textContent=k.value+\" \"+(k.unit||\"\");kg.appendChild(c);});main.appendChild(kg);\n      (s.scenes||[]).forEach(function(sc){var card=document.createElement(\"section\");card.className=\"viz-card\";var h=document.createElement(\"h3\");h.textContent=sc.title;var p=document.createElement(\"p\");p.textContent=sc.plainExplanation||sc.takeaway||\"\";card.appendChild(h);card.appendChild(p);main.appendChild(card);});\n    });\n  <\/script>\n<\/body>\n<\/html>\n```\n\n## Pattern B — Hosted Server Minimal Shell (Full VizMotion + 3D + Offline Fallback)\nWhen generating a downloadable `.html` file pointing to your hosted server, link `https://ali.id.ir/apps/data-vis/assets/fonts/vazirmatn.css?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.css?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/gsap.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/echarts.min.js?v=2.2.0`, optional `https://ali.id.ir/apps/data-vis/assets/vendor/echarts-gl.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/jalali-utils.js?v=2.2.0`, and `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0` inside `templates/*-template.html` or `assets/report-shell.html`, keeping the lightweight fallback block above.\n\n---\n\n# Minimal Neutral Design System (Single Unified Palette)\n\nAll outputs share **one minimal, distraction-free template per mode** (`story`, `player`, `dashboard`) built on a single neutral modern palette—never switch themes or invent decorative multi-color templates.\n\n## Color Tokens (Zinc / Slate Monochrome)\n- **Page Canvas (`--bg-page`):** `#FAFAFA`\n- **Card Surface (`--bg-surface`):** `#FFFFFF` with `1px solid #E4E4E7` hairline borders\n- **Subtle Panel (`--bg-subtle`):** `#F4F4F5`\n- **Primary Text (`--text-primary`):** `#09090B`\n- **Secondary Text (`--text-secondary`):** `#52525B`\n- **Muted Text (`--text-muted`):** `#71717A`\n- **Primary UI Accent (`--brand-primary`):** `#18181B`\n- **Neutral Chart Palette (`--chart-1..6`):** `#18181B`, `#475569`, `#64748B`, `#94A3B8`, `#334155`, `#CBD5E1`\n- **Restrained Semantic Signals (deltas & waterfall only):** Positive `#15803D`, Negative `#B91C1C`, Warning `#B45309`\n\n## Visual Restraint Rules\n- No decorative background gradients, glowing neon cards, theme pickers, or color swatches.\n- Rely on crisp whitespace, `Vazirmatn` typography, subtle `1px` borders, and clean motion.\n- Optional organization name / minimal monochrome SVG mark may appear in the header (`meta.branding.orgName` / `logoSvg`), without overriding the neutral palette.\n\n\n---\n\n# Web Chatbot Protocol (No Local Filesystem Access)\n\nWhen operating inside a web chat interface (ChatGPT, Gemini, Claude.ai) without direct access to local `assets/` files:\n\n## 1. Choose the Right Asset Pattern (Sandbox Preview vs. Self-Hosted Download)\n\n### Pattern A — Sandboxed Preview Safe (`Claude Artifacts` / `ChatGPT Canvas` / Offline-Resilient)\nSandboxed chat previews enforce strict CSP rules that often block custom third-party domains (`YOUR_SERVER`) and cannot access local files.\nWhen outputting directly into an interactive Artifact/Canvas preview:\n- Load `Vazirmatn`, `GSAP`, `ECharts`, and optional `ECharts-GL` from CSP-whitelisted **`cdn.jsdelivr.net`**:\n  - Font: `https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css`\n  - GSAP: `https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js`\n  - ECharts: `https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js`\n  - ECharts-GL (only when using `3d-*` charts): `https://cdn.jsdelivr.net/npm/echarts-gl@2.1.0/dist/echarts-gl.min.js`\n  - VizMotion Runtime (or host inline lightweight fallback): `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0`\n- **Always include an inline safety fallback `<script>`** that checks `if (!window.VizMotion)` on `DOMContentLoaded` (e.g., if offline or CSP-blocked) and renders the clean KPI strip + simple SVG horizontal bars + provenance drawer inside `#viz-main` using minimal inline CSS (`#FAFAFA`/`#FFFFFF`/`#18181B`) so the page never stays blank and produces zero uncaught errors.\n\n### Pattern B — Hosted Company Server / Downloadable HTML\nWhen delivering an `.html` file linked directly to your hosted static server (`https://ali.id.ir/apps/data-vis`):\n- Reference `https://ali.id.ir/apps/data-vis/assets/fonts/vazirmatn.css?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.css?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/gsap.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/echarts.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/echarts-gl.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/jalali-utils.js?v=2.2.0`, and `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0`.\n- Keep the inline safety fallback block so even if an employee downloads and opens the `.html` without internet access, a clean readable fallback report renders without console errors.\n\n## 2. Responsibility Boundary & Transparency Notes\n- **Data Extraction & Calculation:** You (the chatbot) extract tables/text, compute metrics, and interpret trends from the user's input using your own reasoning or built-in tools. This Skill strictly supplies the HTML layout, chart schemas, and visual motion design.\n- **Provenance & Caveats:** Record source names, reporting periods, and any missing values or caveats inside `#report-audit-data` (the Data Provenance drawer) so readers have full context.\n\n## 3. Required Template Contract\n1. Use the single minimal neutral modern palette (`#FAFAFA` / `#FFFFFF` / `#18181B` Zinc/Slate) and one clean template matching the chosen mode (`story`, `player`, or `dashboard`) per `design-system.md`.\n2. Match input language (`<html lang=\"fa\" dir=\"rtl\">` for Persian with `Vazirmatn`, `lang=\"en\" dir=\"ltr\"` for English).\n3. Include the 3 minimal header controls: Fullscreen (`#btn-fullscreen`), Print/PDF (`#btn-print`), and **Data Provenance** (`#btn-audit` + `#report-audit-data`).\n4. Choose rich, appropriate visualizations (`timeline-scatter`, `timeline-dual`, `bar-race`, `3d-bar`, `waterfall`, `funnel`, `radar`, `sankey`, `gauge`, etc.) matching `chart-catalog.md`.\n\n\n---\n\n# Adaptive Mode & Chart Selection Matrix\n\n## 1. Visual Mode Decision Matrix\n\nSelect the template mode (`meta.mode`) based on the structure of the data you analyzed and the user's goal:\n\n| Mode (`meta.mode`) | Starter Template | Best Input Profile | Core Employee Experience |\n| :--- | :--- | :--- | :--- |\n| **`story`** | `templates/story-template.html` | Narrative briefings, policy/audit summaries, or compact tables (`<= 12` rows) with 3–8 clear insights | Guided editorial scrollytelling cards + plain-language explanations + Auto-Play chapter toggle |\n| **`player`** | `templates/player-template.html` | Chronological / time-series tables (`>= 4` periods), regional progressions, category rankings over time | Video-like 16:9 briefing stage with Play/Pause, timeline scrubber, speed control (`0.75x–2x`), and synchronized animations |\n| **`dashboard`** | `templates/dashboard-template.html` | Multi-dimensional tabular datasets (`>= 14` rows with `>= 2` categorical or `>= 3` numeric columns) | Interactive filter dropdowns, search box, KPI strip with sparklines, responsive charts, and sortable table |\n\n## 2. Chart Type Selection Rules\n\n- **Time Series (Dates, Months, Quarters, Years):** Use `area` (for volumes/allocations) or `line` (for rates/multi-series targets vs actuals). Keep active lines `<= 4`.\n- **Category Ranking (`> 5` items or long labels):** Always use `hbar` (horizontal bar) so Persian/English agency or program names read cleanly without overlap.\n- **Category Comparison (`<= 6` short categories):** Use `bar` (vertical bar).\n- **Part-to-Whole Shares (`<= 5` positive slices):** Use `donut`. If `> 5` categories exist, group smaller tail items into \"سایر / Other\" or switch to `hbar`.\n- **Budget / Resource / Workforce Variance Bridge:** Use `waterfall` with `{ label, value, isTotal }` items (`+` allocations/additions, `-` deductions/costs, `isTotal: true` for start/end totals).\n- **Service / Permit / Application Pipeline Stages:** Use `funnel`.\n- **Rank Changes Across Multiple Periods (especially in `player` mode):** Use `bar-race` with `frames: [{ period, items: [{ label, value }] }]`.\n\n## 3. Employee Comprehension Principles\n\n1. **One Insight Per Scene:** Avoid cramming unrelated indicators onto one chart. Give each insight its own scene title and plain-language takeaway.\n2. **Plain-Language First (`plainExplanation` + `takeaway`):** Translate statistical findings into direct operational meaning (e.g., *\"در سه‌ماهه سوم، پیشرفت طرح‌های آبرسانی روستایی در استان خراسان رضوی و اصفهان بیشترین جهش را داشته است\"*).\n3. **Preserve Transparency Notes:** Record source documents, reporting boundaries, missing cells, or caveats in `#report-audit-data` so viewers can inspect them in the Data Provenance drawer.\n\n\n---\n\n# Motion Choreography & Animation Design Recipes\n\nTo prevent flat, static, or generic outputs, follow these design recipes when authoring the `#viz-story-data` JSON for any template:\n\n1. **Choose Dynamic Over Static Whenever Time Exists:**\n   - **1 metric over time:** Use `area` (subtle monochrome fill + peak/trough markers) or `timeline-dual` if paired with a second indicator.\n   - **2 numeric metrics over time across entities:** Prefer `timeline-scatter` (Gapminder bubble timeline) so employees watch regions or departments move across both axes over time.\n   - **2 metrics with different units over time (e.g., Capital Budget Allocation + Citizen Satisfaction `%`):** Use `timeline-dual` so bars and line animate synchronously step-by-step along a timeline scrubber.\n   - **Category × Time × Metric (3 dimensions):** Pair a `bar-race` scene OR an interactive `3d-bar` scene (`autoRotate: true`) so employees explore all regions × months × metrics at once.\n\n2. **Mix Chart Variety Across Scenes (Avoid 4 Identical Bar Charts):**\n   - Scene 1: Big picture evolution (`area` or `timeline-dual`)\n   - Scene 2: Part-to-whole composition (`donut`, `rose`, `treemap`, or `sankey`)\n   - Scene 3: Variance / Process / Multi-KPI (`waterfall`, `funnel`, `radar`, or `gauge`)\n   - Scene 4: Multi-dimensional comparison (`bar-race`, `timeline-scatter`, or `3d-bar` / `3d-scatter`)\n\n3. **Respect Employee Attention & GSAP Motion Rhythm:**\n   - Every scene MUST pair the visual with a clear 1-sentence `plainExplanation` and a crisp `takeaway` (\"به زبان ساده\").\n   - Populate `frames`, `seriesData`, and `values` strictly with the numbers you extracted and prepared from the user's input — never invent intermediate interpolated data frames.\n\n\n---\n\n# VizMotion Chart & 3D/Timeline Catalog (17+ Interactive Types)\n\nEvery chart below renders natively via the bundled **Apache ECharts 6** + **ECharts-GL 2 (WebGL 3D)** + **GSAP 3** + **Vazirmatn** runtime inside `assets/`.\n\n## A. Multi-Parameter Timeline Animations (Time Evolution)\n\n### 1. `timeline-scatter` (Gapminder 2–3 Parameter Bubble Timeline)\nUse when comparing **entities** (provinces, ministries, municipalities, departments) across **2–3 quantitative metrics** (`x`, `y`, optional bubble `size`) evolving over **time periods**.\n```json\n{\n  \"type\": \"timeline-scatter\",\n  \"xLabel\": \"اعتبار هزینه‌شده\",\n  \"xUnit\": \"میلیارد تومان\",\n  \"yLabel\": \"شاخص پوشش\",\n  \"yUnit\": \"%\",\n  \"sizeLabel\": \"جمعیت بهره‌مند\",\n  \"sizeUnit\": \"هزار نفر\",\n  \"seriesData\": [\n    {\n      \"period\": \"فروردین ۱۴۰۴\",\n      \"points\": [\n        { \"name\": \"تهران\", \"x\": 1020, \"y\": 82.2, \"size\": 1640, \"category\": \"تهران\" },\n        { \"name\": \"خراسان رضوی\", \"x\": 875, \"y\": 76.2, \"size\": 1150, \"category\": \"خراسان رضوی\" }\n      ]\n    }\n  ]\n}\n```\n\n### 2. `timeline-dual` (Synchronized 2-Parameter Dual-Axis Timeline)\nUse when animating **two distinct metrics with different units** (e.g., E-Government Cases + Citizen Satisfaction `%`, or Capital Budget + Beneficiaries) unfolding synchronously along a timeline scrubber.\n```json\n{\n  \"type\": \"timeline-dual\",\n  \"periods\": [\"بهار ۱۴۰۴\", \"تابستان ۱۴۰۴\", \"پاییز ۱۴۰۴\", \"زمستان ۱۴۰۴\"],\n  \"barMetric\": { \"name\": \"پرونده الکترونیک\", \"unit\": \"پرونده\", \"values\": [6200, 7800, 9400, 11400] },\n  \"lineMetric\": { \"name\": \"رضایت شهروندان\", \"unit\": \"%\", \"values\": [74, 80, 86, 91.5] }\n}\n```\n\n### 3. `bar-race` (Animated Ranking Timeline)\nUse when rankings among categories shift across periods.\n```json\n{\n  \"type\": \"bar-race\",\n  \"unit\": \"میلیارد تومان\",\n  \"frames\": [\n    { \"period\": \"فروردین ۱۴۰۴\", \"items\": [{ \"label\": \"تهران\", \"value\": 1020 }, { \"label\": \"خراسان رضوی\", \"value\": 875 }] }\n  ]\n}\n```\n\n---\n\n## B. WebGL 3D Interactive Charts (`ECharts-GL`)\n\n*(Load `assets/vendor/echarts-gl.min.js` after `echarts.min.js` whenever using any `3d-*` chart type.)*\n\n### 4. `3d-bar` (3D Matrix Columns — Time × Category × Value)\nUse when comparing a quantitative metric across **two categorical/time axes simultaneously** (e.g. Month × Province × Budget Allocation).\n```json\n{\n  \"type\": \"3d-bar\",\n  \"xLabel\": \"ماه\",\n  \"yLabel\": \"استان\",\n  \"zLabel\": \"اعتبار\",\n  \"unit\": \"میلیارد تومان\",\n  \"autoRotate\": true,\n  \"xLabels\": [\"فروردین\", \"اردیبهشت\", \"خرداد\", \"تیر\"],\n  \"yLabels\": [\"تهران\", \"اصفهان\", \"فارس\", \"خراسان رضوی\"],\n  \"values\": [[0, 0, 1020], [1, 0, 1115], [0, 3, 875]]\n}\n```\n\n### 5. `3d-scatter` (3D Spatial Bubble Plot — 3–4 Parameters)\nUse when exploring clusters or trade-offs across **3 numeric axes** (`x`, `y`, `z`, optional `size`).\n```json\n{\n  \"type\": \"3d-scatter\",\n  \"xLabel\": \"اعتبار تخصیصی\",\n  \"yLabel\": \"جمعیت بهره‌مند\",\n  \"zLabel\": \"رضایت شهروندان (%)\",\n  \"autoRotate\": false,\n  \"points\": [\n    { \"name\": \"بهداشت و درمان\", \"x\": 1825, \"y\": 2700, \"z\": 88.5, \"size\": 26, \"category\": \"سلامت\" }\n  ]\n}\n```\n\n### 6. `3d-surface` (3D Continuous Sensitivity Surface)\nUse for two-variable grid models (`matrix: [[z...], ...]` or `points: [[x, y, z], ...]`).\n\n---\n\n## C. Standard & Advanced 2D Animated Charts\n\n- **`area` / `line`**: `{ \"type\": \"area\", \"unit\": \"...\", \"labels\": [...], \"values\": [...] }` (or `\"series\": [{ \"name\": \"...\", \"values\": [...] }]`)\n- **`bar` / `stacked-bar`**: `{ \"type\": \"bar\", \"unit\": \"...\", \"labels\": [...], \"series\": [{ \"name\": \"...\", \"values\": [...] }] }`\n- **`hbar`**: `{ \"type\": \"hbar\", \"unit\": \"...\", \"items\": [{ \"label\": \"...\", \"value\": 91.2, \"highlight\": true }] }`\n- **`donut` / `rose`** (Nightingale Rose): `{ \"type\": \"donut\", \"unit\": \"...\", \"items\": [{ \"label\": \"...\", \"value\": 2500 }] }`\n- **`waterfall`** (Budget / Variance Bridge): `{ \"type\": \"waterfall\", \"unit\": \"...\", \"items\": [{ \"label\": \"اعتبار پایه\", \"value\": 4400, \"isTotal\": true }, { \"label\": \"زیرساخت دیجیتال\", \"value\": 1950 }, { \"label\": \"نگهداری شبکه\", \"value\": -780 }] }`\n- **`funnel`**: `{ \"type\": \"funnel\", \"unit\": \"...\", \"items\": [{ \"label\": \"ثبت درخواست\", \"value\": 62000 }, { \"label\": \"صدور مجوز\", \"value\": 4600 }] }`\n- **`radar`**: `{ \"type\": \"radar\", \"indicators\": [{ \"name\": \"دولت الکترونیک\", \"max\": 100 }], \"series\": [{ \"name\": \"استان الف\", \"values\": [88] }] }`\n- **`gauge`**: `{ \"type\": \"gauge\", \"label\": \"تحقق برنامه\", \"value\": 91.5, \"max\": 100, \"unit\": \"%\" }`\n- **`sankey`**: `{ \"type\": \"sankey\", \"unit\": \"...\", \"nodes\": [{ \"name\": \"بودجه عمومی\" }, { \"name\": \"سلامت\" }], \"links\": [{ \"source\": \"بودجه عمومی\", \"target\": \"سلامت\", \"value\": 4200 }] }`\n- **`treemap` / `sunburst`**: `{ \"type\": \"treemap\", \"unit\": \"...\", \"data\": [{ \"name\": \"خراسان رضوی\", \"value\": 4845, \"children\": [...] }] }`\n- **`heatmap`**: `{ \"type\": \"heatmap\", \"unit\": \"...\", \"xLabels\": [...], \"yLabels\": [...], \"values\": [[xIdx, yIdx, val]] }`\n\n\n---\n\n# Persian (RTL) & Bilingual Localization Guide\n\nWhen the source report is Persian (`language: \"fa\"`):\n\n1. **HTML Root & Logical CSS:**\n   - Always set `<html lang=\"fa\" dir=\"rtl\">` in Persian reports and `<html lang=\"en\" dir=\"ltr\">` in English reports.\n   - Use CSS logical properties (`margin-inline`, `padding-inline`, `border-inline-start`, `text-align: start`) instead of physical `left`/`right`.\n\n2. **Bidirectional Isolation (`<bdi>`):**\n   - Wrap Latin acronyms, product SKUs, English terms, or raw Latin numbers inside Persian prose with `<bdi>...<\/bdi>` (e.g., `نرخ <bdi>SLA<\/bdi> معادل ۹۴٪ است`).\n   - In JSON-driven templates (`VizMotion`), numeric cells and KPI numbers automatically use `.ltr-num` (`direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums;`).\n\n3. **Persian Orthography & Digits:**\n   - Normalize Arabic characters (`ي` → `ی`, `ك` → `ک`) across all titles, scene headings, and chart labels.\n   - Use proper Zero-Width Non-Joiner (نیم‌فاصله `‌`) in compound words (`می‌شود`, `گزارش‌ها`, `ماهانه`).\n   - Standardize currency units clearly (`تومان`, `میلیون تومان`, `میلیارد ریال`, or `%`). Never mix Toman and Rial silently without labeling!\n\n4. **Jalali (Shamsi) Calendar & Ordering:**\n   - Preserve Jalali dates (`۱۴۰۴/۰۶/۳۱`) and Persian month order (`فروردین` through `اسفند`).\n   - `VizLocale.formatDateLabel` automatically converts ISO Gregorian dates (`YYYY-MM-DD`) to Jalali strings when `language === \"fa\"` and keeps chronological sorting intact via `VizLocale.temporalRank`.\n   - Keep `Vazirmatn` first in `--font-sans` with local system fallbacks (`IRANSansX`, `Tahoma`, `Segoe UI`, `sans-serif`) so offline rendering stays clean and readable.\n\n";
+      const toast = document.getElementById("toast");
+
+      function notify(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      let isFa = true;
+      let activeDemoKey = "story";
+
+      async function copyText(txt, okMsg) {
+        window.__vizLastCopied = txt;
+        try { await navigator.clipboard.writeText(txt); } catch (e) {}
+        notify(okMsg);
+      }
+
+      document.getElementById("copy-url-btn").addEventListener("click", () => {
+        const url = document.getElementById("web-url-box").textContent.trim();
+        const promptTxt = isFa
+          ? ("لطفاً دستورالعمل مصورسازی HTML موجود در این لینک را به‌عنوان Skill اجرا کن و از روی فایل یا داده‌ای که در ادامه می‌فرستم خروجی بصری بساز:\n" + url)
+          : ("Read and follow the HTML visualization template Skill at the URL below, then convert my uploaded document or data into an interactive HTML report:\n" + url);
+        copyText(promptTxt, isFa ? "پرامپت آماده + لینک Skill کپی شد!" : "Ready prompt + Skill URL copied!");
+      });
+      document.getElementById("copy-full-btn").addEventListener("click", () => {
+        copyText(WEB_SKILL_TEXT, isFa ? "متن کامل دستورالعمل کپی شد!" : "Full Skill Markdown copied!");
+      });
+      document.getElementById("copy-cli-btn").addEventListener("click", () => {
+        copyText(document.getElementById("cli-box").textContent.trim(), isFa ? "دستور نصب کپی شد!" : "CLI command copied!");
+      });
+
+      /* 1 Government Sample Per Output Mode */
+      const DEMOS = {
+        story: {
+          src: "./demos/demo-story.html",
+          offlineSrc: "./demos/offline/demo-story-offline.html",
+          sourceFa: "مدل ۱: Story • گزارش دولت الکترونیک و تراز عمرانی",
+          sourceEn: "Mode 1: Story • E-Governance Services & Capital Budget",
+          descFa: "تایم‌لاین ۲ شاخص خدمات برخط، آبشاری بودجه عمرانی، قیف مجوزها، گیج هدف و شناسنامه منابع داده",
+          descEn: "Dual-metric e-services timeline, capital budget waterfall, permit funnel, target gauge & Data Provenance drawer"
+        },
+        player: {
+          src: "./demos/demo-player.html",
+          offlineSrc: "./demos/offline/demo-player-offline.html",
+          sourceFa: "مدل ۲: Player • پایش توسعه سلامت و آموزش استان‌ها",
+          sourceEn: "Mode 2: Player • Provincial Health & Education Progress",
+          descFa: "تایم‌لاین ۲ پارامتر (اعتبار × پوشش)، روند ۶ماهه بهداشت، مسابقه استان‌ها و ماتریس سه‌بعدی WebGL",
+          descEn: "Gapminder 2-param timeline (Budget × Coverage), 6-month health dual timeline, provincial race & 3D WebGL matrix"
+        },
+        dashboard: {
+          src: "./demos/demo-dashboard.html",
+          offlineSrc: "./demos/offline/demo-dashboard-offline.html",
+          sourceFa: "مدل ۳: Dashboard • عملکرد ۴۸ ردیفی دستگاه‌های اجرایی استان‌ها",
+          sourceEn: "Mode 3: Dashboard • 48-Row Provincial Public Services Monitor",
+          descFa: "فیلترهای زنده استان/حوزه خدماتی/ماه، نقشه حرارتی، نمودار سه‌بعدی و جدول قابل جستجو",
+          descEn: "Live Province/Sector/Month filters, dynamic KPI sync, heatmap, 3D WebGL & searchable data table"
+        }
+      };
+
+      const iframe = document.getElementById("demo-iframe");
+      const pill = document.getElementById("demo-source-pill");
+      const desc = document.getElementById("demo-cap-desc");
+      const openLink = document.getElementById("open-demo-link");
+      const offlineLink = document.getElementById("download-offline-link");
+      const demoTabs = Array.from(document.querySelectorAll("#demo-tabs button"));
+
+      function updateDemoMeta(key) {
+        const cfg = DEMOS[key];
+        if (!cfg) return;
+        pill.textContent = isFa ? cfg.sourceFa : cfg.sourceEn;
+        desc.textContent = isFa ? cfg.descFa : cfg.descEn;
+        openLink.href = cfg.src;
+        if (offlineLink) offlineLink.href = cfg.offlineSrc;
+      }
+
+      function selectDemo(key, scrollInto) {
+        const cfg = DEMOS[key];
+        if (!cfg) return;
+        activeDemoKey = key;
+        demoTabs.forEach((b) => b.classList.toggle("active", b.dataset.demo === key));
+        iframe.src = cfg.src;
+        updateDemoMeta(key);
+        if (scrollInto) document.getElementById("live-showcase").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      demoTabs.forEach((btn) => btn.addEventListener("click", () => selectDemo(btn.dataset.demo, false)));
+      document.getElementById("replay-demo-btn").addEventListener("click", () => { iframe.src = iframe.src; });
+      document.querySelectorAll("[data-jump-demo]").forEach((btn) => {
+        btn.addEventListener("click", () => selectDemo(btn.dataset.jumpDemo, true));
+      });
+
+      /* Minimal Public-Sector Chart Explorer */
+      const pgKpisHost = document.getElementById("pg-kpis");
+      const pgChartHost = document.getElementById("pg-chart-host");
+      const pgTitle = document.getElementById("pg-chart-title");
+      const pgBadge = document.getElementById("pg-chart-badge");
+
+      const PG_KPIS = [
+        { label: "اعتبارات آموزش و سلامت (۶ ماهه)", value: 10420, unit: "میلیارد تومان", deltaPct: 79.3, deltaLabel: "فروردین ← شهریور", sparkline: [1350, 1510, 1480, 1790, 1870, 2420] },
+        { label: "مانده تراز بودجه عمرانی", value: 6350, unit: "میلیارد تومان", deltaPct: 44.3, deltaLabel: "از پایه ۴٬۴۰۰", sparkline: [4400, 6350, 7550, 6770, 6350] },
+        { label: "رضایت شهروندان از خدمات", value: 91.5, unit: "%", deltaPct: 23.6, deltaLabel: "پایان ۱۴۰۴", sparkline: [74, 80, 86, 91.5] }
+      ];
+
+      const PG_CHARTS = {
+        "timeline-scatter": {
+          title: "تایم‌لاین ۲ پارامتر (اعتبار تخصیصی × پوشش استاندارد خدمات استان‌ها در ۴ ماه)",
+          chart: {
+            type: "timeline-scatter",
+            xLabel: "اعتبار هزینه‌شده", xUnit: "میلیارد تومان",
+            yLabel: "شاخص پوشش", yUnit: "%",
+            sizeLabel: "جمعیت بهره‌مند", sizeUnit: "هزار نفر",
+            seriesData: [
+              { period: "فروردین", points: [
+                { name: "تهران", x: 1020, y: 82.2, size: 1640, category: "تهران" },
+                { name: "اصفهان", x: 830, y: 78.5, size: 1055, category: "اصفهان" },
+                { name: "فارس", x: 670, y: 74.2, size: 845, category: "فارس" },
+                { name: "خراسان رضوی", x: 875, y: 76.2, size: 1150, category: "خراسان رضوی" }
+              ]},
+              { period: "اردیبهشت", points: [
+                { name: "تهران", x: 1115, y: 84.0, size: 1725, category: "تهران" },
+                { name: "اصفهان", x: 935, y: 81.2, size: 1150, category: "اصفهان" },
+                { name: "فارس", x: 770, y: 76.7, size: 930, category: "فارس" },
+                { name: "خراسان رضوی", x: 1050, y: 80.0, size: 1335, category: "خراسان رضوی" }
+              ]},
+              { period: "خرداد", points: [
+                { name: "تهران", x: 1205, y: 85.8, size: 1825, category: "تهران" },
+                { name: "اصفهان", x: 1055, y: 84.0, size: 1255, category: "اصفهان" },
+                { name: "فارس", x: 875, y: 79.7, size: 1025, category: "فارس" },
+                { name: "خراسان رضوی", x: 1270, y: 84.2, size: 1550, category: "خراسان رضوی" }
+              ]},
+              { period: "تیر", points: [
+                { name: "تهران", x: 1340, y: 88.2, size: 1960, category: "تهران" },
+                { name: "اصفهان", x: 1195, y: 87.0, size: 1375, category: "اصفهان" },
+                { name: "فارس", x: 1005, y: 83.0, size: 1130, category: "فارس" },
+                { name: "خراسان رضوی", x: 1520, y: 88.3, size: 1770, category: "خراسان رضوی" }
+              ]}
+            ]
+          }
+        },
+        "timeline-dual": {
+          title: "تایم‌لاین هم‌زمان ۲ شاخص (پرونده‌های دولت الکترونیک + رضایت شهروندان)",
+          chart: {
+            type: "timeline-dual",
+            periods: ["بهار ۱۴۰۴", "تابستان ۱۴۰۴", "پاییز ۱۴۰۴", "زمستان ۱۴۰۴"],
+            barMetric: { name: "پرونده الکترونیک", unit: "پرونده", values: [6200, 7800, 9400, 11400] },
+            lineMetric: { name: "رضایت شهروندان", unit: "%", values: [74, 80, 86, 91.5] }
+          }
+        },
+        "bar-race": {
+          title: "مسابقه میله‌های جذب و اجرای اعتبار خدمات عمومی استان‌ها",
+          chart: {
+            type: "bar-race",
+            unit: "میلیارد تومان",
+            frames: [
+              { period: "فروردین", items: [{ label: "تهران", value: 1020 }, { label: "خراسان رضوی", value: 875 }, { label: "اصفهان", value: 830 }, { label: "فارس", value: 670 }] },
+              { period: "اردیبهشت", items: [{ label: "تهران", value: 1115 }, { label: "خراسان رضوی", value: 1050 }, { label: "اصفهان", value: 935 }, { label: "فارس", value: 770 }] },
+              { period: "خرداد", items: [{ label: "خراسان رضوی", value: 1270 }, { label: "تهران", value: 1205 }, { label: "اصفهان", value: 1055 }, { label: "فارس", value: 875 }] },
+              { period: "تیر", items: [{ label: "خراسان رضوی", value: 1520 }, { label: "تهران", value: 1340 }, { label: "اصفهان", value: 1195 }, { label: "فارس", value: 1005 }] }
+            ]
+          }
+        },
+        "3d-bar": {
+          title: "نمودار ستونی سه‌بعدی WebGL (ماه × استان × اعتبار عمومی)",
+          chart: {
+            type: "3d-bar",
+            xLabel: "ماه", yLabel: "استان", zLabel: "اعتبار", unit: "میلیارد تومان",
+            autoRotate: true,
+            xLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر"],
+            yLabels: ["تهران", "اصفهان", "فارس", "خراسان رضوی"],
+            values: [
+              [0,0,1020],[1,0,1115],[2,0,1205],[3,0,1340],
+              [0,1,830],[1,1,935],[2,1,1055],[3,1,1195],
+              [0,2,670],[1,2,770],[2,2,875],[3,2,1005],
+              [0,3,875],[1,3,1050],[2,3,1270],[3,3,1520]
+            ]
+          }
+        },
+        "3d-scatter": {
+          title: "نمودار پراکندگی حباب سه‌بعدی WebGL بخش‌های عمومی (اعتبار × بهره‌بردار × رضایت)",
+          chart: {
+            type: "3d-scatter",
+            xLabel: "اعتبار تخصیصی", xUnit: "میلیارد تومان",
+            yLabel: "جمعیت بهره‌مند", yUnit: "هزار نفر",
+            zLabel: "رضایت شهروندان", zUnit: "%",
+            autoRotate: true,
+            points: [
+              { name: "بهداشت و درمان", x: 5620, y: 7850, z: 89.2, size: 30, category: "سلامت" },
+              { name: "آموزش و سوادآموزی", x: 4330, y: 5830, z: 87.5, size: 25, category: "آموزش" },
+              { name: "آب و محیط زیست", x: 4725, y: 6180, z: 83.0, size: 26, category: "محیط زیست" },
+              { name: "دولت الکترونیک و حمل‌ونقل", x: 3180, y: 4920, z: 91.5, size: 22, category: "زیرساخت" }
+            ]
+          }
+        },
+        "3d-surface": {
+          title: "نمودار سطح سه‌بعدی WebGL (مدل شاخص دسترسی خدمات روستایی برحسب فاصله و تراکم)",
+          chart: {
+            type: "3d-surface",
+            xLabel: "پهنه جغرافیایی", yLabel: "سطح پوشش زیرساخت", zLabel: "شاخص بهره‌وری (%)",
+            autoRotate: true,
+            matrix: [
+              [64, 71, 78, 82, 79],
+              [69, 77, 84, 88, 84],
+              [74, 83, 91, 94, 89],
+              [71, 80, 87, 90, 86],
+              [66, 74, 81, 85, 80]
+            ]
+          }
+        },
+        area: {
+          title: "نمودار مساحتی روند تخصیص اعتبارات آموزش و سلامت (۶ ماهه)",
+          chart: { type: "area", unit: "میلیارد تومان", labels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور"], values: [1350, 1510, 1480, 1790, 1870, 2420] }
+        },
+        line: {
+          title: "نمودار خطی مقایسه تخصیص واقعی و اعتبار مصوب برنامه",
+          chart: {
+            type: "line", unit: "میلیارد تومان",
+            labels: ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور"],
+            series: [
+              { name: "تخصیص واقعی", values: [1350, 1510, 1480, 1790, 1870, 2420] },
+              { name: "سقف اعتبار مصوب", values: [1400, 1500, 1600, 1750, 1900, 2200] }
+            ]
+          }
+        },
+        "stacked-bar": {
+          title: "نمودار میله‌ای پشته‌ای اعتبارات حوزه‌های عمومی استان‌ها",
+          chart: {
+            type: "stacked-bar", unit: "میلیارد تومان",
+            labels: ["تهران", "خراسان رضوی", "اصفهان", "فارس"],
+            series: [
+              { name: "بهداشت و درمان", values: [1825, 1765, 1330, 1270] },
+              { name: "آموزش و سوادآموزی", values: [1585, 1530, 1120, 1045] },
+              { name: "آب و محیط زیست", values: [1270, 1420, 1565, 1005] }
+            ]
+          }
+        },
+        hbar: {
+          title: "نمودار میله‌ای افقی شاخص رضایت شهروندان از خدمات دستگاه‌ها",
+          chart: { type: "hbar", unit: "%", items: [{ label: "پنجره واحد مجوزها و استعلامات", value: 91.5, highlight: true }, { label: "شبکه بهداشت و سلامت الکترونیک", value: 88.4 }, { label: "سامانه‌های آموزشی و سوادآموزی", value: 86.2 }, { label: "خدمات آب، محیط زیست و پسماند", value: 81.8 }] }
+        },
+        donut: {
+          title: "نمودار دونات سهم بودجه بخش‌های عمومی کشور",
+          chart: { type: "donut", unit: "میلیارد تومان", items: [{ label: "بهداشت و درمان", value: 6190 }, { label: "آب و محیط زیست", value: 5260 }, { label: "آموزش و سوادآموزی", value: 5280 }, { label: "دولت الکترونیک", value: 3180 }] }
+        },
+        rose: {
+          title: "نمودار گل‌برگی نایتینگل سهم اعتبارات بخش‌های عمومی",
+          chart: { type: "rose", unit: "میلیارد تومان", items: [{ label: "بهداشت و درمان", value: 6190 }, { label: "آموزش و سوادآموزی", value: 5280 }, { label: "آب و محیط زیست", value: 5260 }, { label: "دولت الکترونیک", value: 3180 }] }
+        },
+        waterfall: {
+          title: "نمودار آبشاری تراز اعتبارات عمرانی سالانه",
+          chart: { type: "waterfall", unit: "میلیارد تومان", items: [{ label: "اعتبار پایه مصوب", value: 4400, isTotal: true }, { label: "زیرساخت دیجیتال", value: 1950 }, { label: "آبرسانی روستایی", value: 1200 }, { label: "نگهداری شبکه", value: -780 }, { label: "تعدیل جاری", value: -420 }, { label: "تراز نهایی", value: 6350, isTotal: true }] }
+        },
+        funnel: {
+          title: "نمودار قیف فرایند صدور برخط مجوزهای عمومی",
+          chart: { type: "funnel", unit: "پرونده", items: [{ label: "ثبت درخواست در درگاه ملی", value: 62000 }, { label: "تکمیل مدارک الکترونیک", value: 28400 }, { label: "استعلام برخط دستگاه‌ها", value: 11200 }, { label: "صدور مجوز نهایی", value: 4600 }] }
+        },
+        radar: {
+          title: "نمودار رادار مقایسه ۵ شاخص خدمات عمومی استان‌ها",
+          chart: {
+            type: "radar",
+            indicators: [{ name: "بهداشت و درمان", max: 100 }, { name: "آموزش", max: 100 }, { name: "آب و محیط زیست", max: 100 }, { name: "دولت الکترونیک", max: 100 }, { name: "رضایت عمومی", max: 100 }],
+            series: [
+              { name: "تهران", values: [90.5, 89.0, 85.0, 93.0, 91.5] },
+              { name: "خراسان رضوی", values: [89.5, 88.5, 87.0, 90.5, 92.0] }
+            ]
+          }
+        },
+        gauge: {
+          title: "گیج انیمیشن‌دار درصد تحقق پوشش خدمات برخط شهروندی",
+          chart: { type: "gauge", label: "تحقق برنامه", value: 91.5, max: 100, unit: "%" }
+        },
+        sankey: {
+          title: "نمودار جریان بودجه عمومی به حوزه‌ها و پیامدهای اجتماعی (Sankey)",
+          chart: {
+            type: "sankey", unit: "میلیارد تومان",
+            nodes: [{ name: "بودجه عمومی" }, { name: "سلامت و درمان" }, { name: "آموزش و پرورش" }, { name: "آب و محیط زیست" }, { name: "پوشش همگانی سلامت" }, { name: "زیرساخت پایدار" }],
+            links: [
+              { source: "بودجه عمومی", target: "سلامت و درمان", value: 6190 },
+              { source: "بودجه عمومی", target: "آموزش و پرورش", value: 5280 },
+              { source: "بودجه عمومی", target: "آب و محیط زیست", value: 5260 },
+              { source: "سلامت و درمان", target: "پوشش همگانی سلامت", value: 6190 },
+              { source: "آموزش و پرورش", target: "پوشش همگانی سلامت", value: 5280 },
+              { source: "آب و محیط زیست", target: "زیرساخت پایدار", value: 5260 }
+            ]
+          }
+        },
+        treemap: {
+          title: "نمودار سلسله‌مراتبی توزیع اعتبارات استان‌ها (Treemap)",
+          chart: {
+            type: "treemap", unit: "میلیارد تومان",
+            data: [
+              { name: "خراسان رضوی", value: 4715, children: [{ name: "بهداشت و درمان", value: 1765 }, { name: "آموزش", value: 1530 }, { name: "آب و محیط زیست", value: 1420 }] },
+              { name: "تهران", value: 4680, children: [{ name: "بهداشت و درمان", value: 1825 }, { name: "آموزش", value: 1585 }, { name: "آب و محیط زیست", value: 1270 }] },
+              { name: "اصفهان", value: 4015, children: [{ name: "آب و محیط زیست", value: 1565 }, { name: "بهداشت و درمان", value: 1330 }, { name: "آموزش", value: 1120 }] },
+              { name: "فارس", value: 3320 }
+            ]
+          }
+        },
+        heatmap: {
+          title: "نقشه حرارتی تمرکز اعتبارات خدمات عمومی (ماه × استان)",
+          chart: {
+            type: "heatmap", unit: "میلیارد تومان",
+            xLabels: ["فروردین", "اردیبهشت", "خرداد", "تیر"],
+            yLabels: ["تهران", "اصفهان", "فارس", "خراسان رضوی"],
+            values: [
+              [0,0,1020],[1,0,1115],[2,0,1205],[3,0,1340],
+              [0,1,830],[1,1,935],[2,1,1055],[3,1,1195],
+              [0,2,670],[1,2,770],[2,2,875],[3,2,1005],
+              [0,3,875],[1,3,1050],[2,3,1270],[3,3,1520]
+            ]
+          }
+        }
+      };
+
+      const PG_KPIS_EN = [
+        { label: "Health & Education Budget (6-Mo)", value: 10420, unit: "B Toman", deltaPct: 79.3, deltaLabel: "Farvardin -> Shahrivar", sparkline: [1350, 1510, 1480, 1790, 1870, 2420] },
+        { label: "Capital Budget Balance", value: 6350, unit: "B Toman", deltaPct: 44.3, deltaLabel: "From 4,400 Base", sparkline: [4400, 6350, 7550, 6770, 6350] },
+        { label: "Citizen Service Satisfaction", value: 91.5, unit: "%", deltaPct: 23.6, deltaLabel: "End of Year", sparkline: [74, 80, 86, 91.5] }
+      ];
+
+      const PG_TITLES_EN = {
+        "timeline-scatter": "2-Parameter Timeline (Budget Spent × Standard Service Coverage over 4 Months)",
+        "timeline-dual": "Dual-Metric Timeline (Online Gov Cases + Citizen Satisfaction %)",
+        "bar-race": "Animated Bar Race of Provincial Public Budget Execution",
+        "3d-bar": "WebGL 3D Column Matrix (Month × Province × Public Allocation)",
+        "3d-scatter": "WebGL 3D Spatial Bubble Plot Across Public Sectors",
+        "3d-surface": "WebGL 3D Rural Service Coverage Sensitivity Surface",
+        "area": "6-Month Health & Education Budget Allocation Trend",
+        "line": "Planned Budget Cap vs. Actual Monthly Disbursement",
+        "stacked-bar": "Provincial Budget Composition by Public Service Sector",
+        "hbar": "Citizen Satisfaction Score by Public Service Agency",
+        "donut": "Public Budget Share Across Program Sectors",
+        "rose": "Nightingale Rose Share of Public Sector Budgets",
+        "waterfall": "Annual Capital Budget Balance Variance Bridge",
+        "funnel": "Public Single-Window Permit Processing Funnel",
+        "radar": "5-Indicator Provincial Public Service Radar",
+        "gauge": "Online Citizen Service Rollout Target Gauge",
+        "sankey": "Public Budget Allocation Flow to Social Outcomes (Sankey)",
+        "treemap": "Hierarchical Provincial Allocation Breakdown (Treemap)",
+        "heatmap": "Public Service Budget Concentration Heatmap (Month × Province)"
+      };
+
+      let activeChartKey = "timeline-scatter";
+      const allChartBtns = Array.from(document.querySelectorAll("#chart-tabs button, #chart-tabs-2d button"));
+      allChartBtns.forEach((b) => { b.dataset.fa = b.textContent; });
+
+      function renderPlayground(animateKpi) {
+        const lang = isFa ? "fa" : "en";
+        const kpiList = isFa ? PG_KPIS : PG_KPIS_EN;
+        window.VizMotion.renderKpis(pgKpisHost, kpiList, lang, { replace: true, animate: animateKpi !== false });
+        const cfg = PG_CHARTS[activeChartKey];
+        pgTitle.textContent = isFa ? cfg.title : (PG_TITLES_EN[activeChartKey] || cfg.title);
+        pgBadge.textContent = "type: " + cfg.chart.type;
+        window.VizMotion.renderChart(pgChartHost, cfg.chart, lang);
+      }
+
+      allChartBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeChartKey = btn.dataset.chart;
+          allChartBtns.forEach((b) => b.classList.toggle("active", b.dataset.chart === activeChartKey));
+          renderPlayground(false);
+        });
+      });
+
+      const dateIn = document.getElementById("pg-date-in");
+      const numIn = document.getElementById("pg-num-in");
+      const dateOut = document.getElementById("pg-date-out");
+      const numOut = document.getElementById("pg-num-out");
+      function updateLocalePreview() {
+        const lang = isFa ? "fa" : "en";
+        dateOut.textContent = window.VizLocale.formatDateLabel(dateIn.value, lang);
+        numOut.textContent = window.VizLocale.formatCompact(Number(numIn.value), lang);
+      }
+      dateIn.addEventListener("input", updateLocalePreview);
+      numIn.addEventListener("input", updateLocalePreview);
+      updateLocalePreview();
+      renderPlayground(true);
+
+      /* Complete Bilingual Portal Switcher (FA <-> EN) */
+      const i18nEls = Array.from(document.querySelectorAll("[data-i18n]"));
+      i18nEls.forEach((el) => { el.dataset.faHtml = el.innerHTML; });
+
+      const I18N_EN = {
+        nav1: "1. Connect Skill",
+        nav2: "2. Ready Output Samples",
+        nav3: "3. Chart & Animation Playground",
+        nav4: "4. Bundled Capabilities",
+        c1Title: "Web Chatbots (<bdi>ChatGPT, Gemini</bdi>)",
+        c1Desc: "Paste the ready prompt + Skill URL in chat and upload your report; all libraries and fonts are referenced cleanly.",
+        c1Btn1: "Copy Ready Prompt + URL",
+        c1Btn2: "Copy Full Skill Text",
+        c2Title: "Upload to <bdi>Claude.ai Skills</bdi>",
+        c2Desc: "Download and upload the ZIP bundle with starter templates, bundled ECharts/GSAP JS, and Vazirmatn font.",
+        c2Btn: "Download <bdi>.zip</bdi> Bundle",
+        c3Title: "Terminal Coding Agents (<bdi>Antigravity, Claude Code, Cursor</bdi>)",
+        c3Desc: "The agent analyzes your data itself and uses this Skill strictly for HTML templates and bundled visual libraries.",
+        c3Btn: "Copy CLI Install Command",
+        tabStory: "1. Interactive Story (<bdi>Story</bdi>)",
+        tabPlayer: "2. Motion Player (<bdi>Player</bdi>)",
+        tabDash: "3. Analytical Dashboard (<bdi>Dashboard</bdi>)",
+        btnReplay: "Replay Animation",
+        btnDownloadOffline: "Download Offline (.html)",
+        btnOpenTab: "Open in New Tab",
+        pgTl: "Timelines & 3D:",
+        pg2d: "2D Charts:",
+        locTitle: "Jalali Date & Compact Number Formatter (<bdi>VizLocale</bdi>)",
+        locDateLbl: "Formatted Date",
+        locNumLbl: "Compact Number",
+        locNote: "Every chart renders with one neutral modern palette and works cleanly offline with zero external dependencies.",
+        cap1Badge: "1. All Prerequisites Bundled",
+        cap1Desc: "Every JS engine, CSS design token, and Persian font ships inside the Skill and embeds cleanly for offline viewing.",
+        cap2Badge: "2. Multi-Param Timelines & 3D",
+        cap2Desc: "Built-in Gapminder 2-parameter timelines, synchronized dual-axis timelines, bar races, and WebGL 3D charts.",
+        cap2Btn: "View in Player Sample",
+        cap3Badge: "3. Presentation Only + Provenance",
+        cap3Title: "Agent Computes Metrics; Skill Teaches Presentation",
+        cap3Desc: "Extraction and arithmetic stay with the host agent/chatbot; this Skill provides minimal templates and the Provenance drawer.",
+        cap3Btn: "View in Story Sample",
+        cap4Badge: "4. Filters, Fullscreen & Print",
+        cap4Title: "Live Filtering, Fullscreen & Clean PDF Print",
+        cap4Desc: "Multi-dimensional dashboard filters, sortable tables, presentation fullscreen mode, and structured <bdi>@media print</bdi> styling.",
+        cap4Btn: "View in Dashboard Sample"
+      };
+
+      const texts = {
+        fa: {
+          dir: "rtl", lang: "fa", btn: "English",
+          heroTag: "طراحی مینیمال با یک پالت خنثی و مدرن • تمام پیش‌نیازها درون Skill",
+          title: "تبدیل اسناد اکسل، ورد، PDF و متن به گزارش‌های انیمیشن‌دار مینیمال HTML",
+          sub: "یک قالب واحد و مینیمال برای هر مدل خروجی (Story، Player و Dashboard) با کتابخانه‌های داخلی ECharts، ECharts-GL سه‌بعدی، GSAP و فونت وزیرمتن.",
+          s1: "۱. اتصال Skill به چت‌بات وب و ایجنت",
+          s2: "۲. یک نمونه آماده نمایش برای هر نوع خروجی (Story / Player / Dashboard)",
+          s3: "۳. آزمایشگاه نمودارها و انیمیشن‌ها (با پالت واحد خنثی و مدرن)",
+          s4: "۴. خلاصه قابلیت‌های بسته‌بندی‌شده در Skill"
+        },
+        en: {
+          dir: "ltr", lang: "en", btn: "فارسی",
+          heroTag: "Minimal Design • Single Neutral Modern Palette • All Prerequisites Bundled",
+          title: "Turn Excel, Word, PDF & Text into Minimal Animated HTML Reports",
+          sub: "One unified minimal template per output mode (Story, Player, Dashboard) powered by bundled ECharts, ECharts-GL 3D, GSAP, and Vazirmatn.",
+          s1: "1. Connect the Skill to Web Chatbots & Agents",
+          s2: "2. One Ready Sample Per Output Mode (Story / Player / Dashboard)",
+          s3: "3. Interactive Chart & Animation Playground (Single Neutral Palette)",
+          s4: "4. Bundled Capabilities Summary"
+        }
+      };
+
+      document.getElementById("lang-btn").addEventListener("click", () => {
+        isFa = !isFa;
+        const c = isFa ? texts.fa : texts.en;
+        document.documentElement.lang = c.lang;
+        document.documentElement.dir = c.dir;
+        document.getElementById("lang-btn").textContent = c.btn;
+        document.getElementById("hero-tag").textContent = c.heroTag;
+        document.getElementById("h-title").textContent = c.title;
+        document.getElementById("h-sub").textContent = c.sub;
+        document.getElementById("s1-title").textContent = c.s1;
+        document.getElementById("s2-title").textContent = c.s2;
+        document.getElementById("s3-title").textContent = c.s3;
+        document.getElementById("s4-title").textContent = c.s4;
+        i18nEls.forEach((el) => {
+          el.innerHTML = isFa ? el.dataset.faHtml : (I18N_EN[el.dataset.i18n] || el.dataset.faHtml);
+        });
+        allChartBtns.forEach((b) => {
+          b.textContent = isFa ? b.dataset.fa : (b.dataset.en || b.dataset.fa);
+        });
+        updateDemoMeta(activeDemoKey);
+        updateLocalePreview();
+        renderPlayground(false);
+      });
+    })();
+  </script>
+</body>
+</html>

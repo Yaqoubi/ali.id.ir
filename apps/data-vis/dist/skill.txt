@@ -3,15 +3,15 @@
 > You are using the **report-story-viz** visualization template guide.
 > **Note:** Extract numbers, compute totals/shares, and interpret the user's document yourself before rendering. This Skill strictly provides minimal HTML templates, bundled runtime libraries (`Apache ECharts 6`, `ECharts-GL 2`, `GSAP 3`, `Vazirmatn`), and presentation design rules.
 
-## Hosted Templates & Bundled Libraries (`https://ali.id.ir/apps/data-visualization`)
-- **Complete Skill Package (ZIP for Claude.ai):** `https://ali.id.ir/apps/data-visualization/report-story-viz.zip`
-- **Agent Discovery Manifest:** `https://ali.id.ir/apps/data-visualization/.well-known/agent-skills/index.json`
-- **Starter Mode Templates:** `https://ali.id.ir/apps/data-visualization/.well-known/agent-skills/report-story-viz/templates/story-template.html`, `player-template.html`, `dashboard-template.html`
-- **Vazirmatn Font CSS:** `https://ali.id.ir/apps/data-visualization/assets/fonts/vazirmatn.css?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css`)
-- **VizMotion Minimal CSS + JS Runtime:** `https://ali.id.ir/apps/data-visualization/assets/vizmotion-core.css?v=2.2.0` + `https://ali.id.ir/apps/data-visualization/assets/jalali-utils.js?v=2.2.0` + `https://ali.id.ir/apps/data-visualization/assets/vizmotion-core.js?v=2.2.0`
-- **Apache ECharts 6:** `https://ali.id.ir/apps/data-visualization/assets/vendor/echarts.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js`)
-- **ECharts-GL 2 (3D WebGL):** `https://ali.id.ir/apps/data-visualization/assets/vendor/echarts-gl.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/echarts-gl@2.1.0/dist/echarts-gl.min.js`)
-- **GSAP 3 Motion:** `https://ali.id.ir/apps/data-visualization/assets/vendor/gsap.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js`)
+## Hosted Templates & Bundled Libraries (`https://ali.id.ir/apps/data-vis`)
+- **Complete Skill Package (ZIP for Claude.ai):** `https://ali.id.ir/apps/data-vis/report-story-viz.zip`
+- **Agent Discovery Manifest:** `https://ali.id.ir/apps/data-vis/.well-known/agent-skills/index.json`
+- **Starter Mode Templates:** `https://ali.id.ir/apps/data-vis/.well-known/agent-skills/report-story-viz/templates/story-template.html`, `player-template.html`, `dashboard-template.html`
+- **Vazirmatn Font CSS:** `https://ali.id.ir/apps/data-vis/assets/fonts/vazirmatn.css?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Variable-font-face.css`)
+- **VizMotion Minimal CSS + JS Runtime:** `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.css?v=2.2.0` + `https://ali.id.ir/apps/data-vis/assets/jalali-utils.js?v=2.2.0` + `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0`
+- **Apache ECharts 6:** `https://ali.id.ir/apps/data-vis/assets/vendor/echarts.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js`)
+- **ECharts-GL 2 (3D WebGL):** `https://ali.id.ir/apps/data-vis/assets/vendor/echarts-gl.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/echarts-gl@2.1.0/dist/echarts-gl.min.js`)
+- **GSAP 3 Motion:** `https://ali.id.ir/apps/data-vis/assets/vendor/gsap.min.js?v=2.2.0` (CSP mirror: `https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js`)
 
 ---
 
@@ -40,8 +40,8 @@ Use `cdn.jsdelivr.net` URLs inside interactive sandboxes (custom third-party dom
   <script id="report-audit-data" type="application/json">{ "sources": [], "warnings": [], "notes": [] }</script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" onerror="window.__vizOffline=1"></script>
   <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js" onerror="window.__vizOffline=1"></script>
-  <script src="https://ali.id.ir/apps/data-visualization/assets/jalali-utils.js?v=2.2.0" onerror="window.__vizOffline=1"></script>
-  <script src="https://ali.id.ir/apps/data-visualization/assets/vizmotion-core.js?v=2.2.0" onerror="window.__vizOffline=1"></script>
+  <script src="https://ali.id.ir/apps/data-vis/assets/jalali-utils.js?v=2.2.0" onerror="window.__vizOffline=1"></script>
+  <script src="https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0" onerror="window.__vizOffline=1"></script>
   <script>
     document.addEventListener("DOMContentLoaded",function(){
       if(window.VizMotion)return;
@@ -57,7 +57,7 @@ Use `cdn.jsdelivr.net` URLs inside interactive sandboxes (custom third-party dom
 ```
 
 ## Pattern B — Hosted Server Minimal Shell (Full VizMotion + 3D + Offline Fallback)
-When generating a downloadable `.html` file pointing to your hosted server, link `https://ali.id.ir/apps/data-visualization/assets/fonts/vazirmatn.css?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/vizmotion-core.css?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/vendor/gsap.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/vendor/echarts.min.js?v=2.2.0`, optional `https://ali.id.ir/apps/data-visualization/assets/vendor/echarts-gl.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/jalali-utils.js?v=2.2.0`, and `https://ali.id.ir/apps/data-visualization/assets/vizmotion-core.js?v=2.2.0` inside `templates/*-template.html` or `assets/report-shell.html`, keeping the lightweight fallback block above.
+When generating a downloadable `.html` file pointing to your hosted server, link `https://ali.id.ir/apps/data-vis/assets/fonts/vazirmatn.css?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.css?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/gsap.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/echarts.min.js?v=2.2.0`, optional `https://ali.id.ir/apps/data-vis/assets/vendor/echarts-gl.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/jalali-utils.js?v=2.2.0`, and `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0` inside `templates/*-template.html` or `assets/report-shell.html`, keeping the lightweight fallback block above.
 
 ---
 
@@ -98,12 +98,12 @@ When outputting directly into an interactive Artifact/Canvas preview:
   - GSAP: `https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js`
   - ECharts: `https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js`
   - ECharts-GL (only when using `3d-*` charts): `https://cdn.jsdelivr.net/npm/echarts-gl@2.1.0/dist/echarts-gl.min.js`
-  - VizMotion Runtime (or host inline lightweight fallback): `https://ali.id.ir/apps/data-visualization/assets/vizmotion-core.js?v=2.2.0`
+  - VizMotion Runtime (or host inline lightweight fallback): `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0`
 - **Always include an inline safety fallback `<script>`** that checks `if (!window.VizMotion)` on `DOMContentLoaded` (e.g., if offline or CSP-blocked) and renders the clean KPI strip + simple SVG horizontal bars + provenance drawer inside `#viz-main` using minimal inline CSS (`#FAFAFA`/`#FFFFFF`/`#18181B`) so the page never stays blank and produces zero uncaught errors.
 
 ### Pattern B — Hosted Company Server / Downloadable HTML
-When delivering an `.html` file linked directly to your hosted static server (`https://ali.id.ir/apps/data-visualization`):
-- Reference `https://ali.id.ir/apps/data-visualization/assets/fonts/vazirmatn.css?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/vizmotion-core.css?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/vendor/gsap.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/vendor/echarts.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/vendor/echarts-gl.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-visualization/assets/jalali-utils.js?v=2.2.0`, and `https://ali.id.ir/apps/data-visualization/assets/vizmotion-core.js?v=2.2.0`.
+When delivering an `.html` file linked directly to your hosted static server (`https://ali.id.ir/apps/data-vis`):
+- Reference `https://ali.id.ir/apps/data-vis/assets/fonts/vazirmatn.css?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.css?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/gsap.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/echarts.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/vendor/echarts-gl.min.js?v=2.2.0`, `https://ali.id.ir/apps/data-vis/assets/jalali-utils.js?v=2.2.0`, and `https://ali.id.ir/apps/data-vis/assets/vizmotion-core.js?v=2.2.0`.
 - Keep the inline safety fallback block so even if an employee downloads and opens the `.html` without internet access, a clean readable fallback report renders without console errors.
 
 ## 2. Responsibility Boundary & Transparency Notes

@@ -1,0 +1,30 @@
+# Example Nginx server block for hosting report-story-viz on a static HTTPS server
+server {
+    listen 443 ssl http2;
+    server_name viz.example.com;
+    root /var/www/report-story-viz/dist;
+    index index.html;
+
+    charset utf-8;
+
+    location ^~ /.well-known/ {
+        add_header Access-Control-Allow-Origin "*" always;
+        default_type application/json;
+        try_files $uri =404;
+    }
+
+    location ^~ /assets/ {
+        add_header Access-Control-Allow-Origin "*" always;
+        expires 7d;
+        try_files $uri =404;
+    }
+
+    location ~* \.(md|txt)$ {
+        add_header Content-Type "text/markdown; charset=utf-8" always;
+        add_header Access-Control-Allow-Origin "*" always;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

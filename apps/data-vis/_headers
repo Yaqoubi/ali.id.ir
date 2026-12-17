@@ -1,0 +1,24 @@
+/.well-known/agent-skills/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/.well-known/skills/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/assets/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
+/skill.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/web-skill.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+
+/*.zip
+  Access-Control-Allow-Origin: *

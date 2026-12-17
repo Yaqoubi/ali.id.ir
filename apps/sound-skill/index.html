@@ -3,289 +3,264 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مهارت صداگذاری کاربرگ‌های تعاملی | Sounds for Worksheets</title>
-  <link rel="preconnect" href="https://ali.id.ir" crossorigin />
-  <link rel="stylesheet" href="https://ali.id.ir/apps/font-skill/css/v1/fonts.css" />
+  <title>مهارت صداگذاری کاربرگ‌های تعاملی (sound-skill) | Sounds for Worksheets</title>
+  <link rel="stylesheet" href="../data-vis/assets/fonts/vazirmatn.css?v=2.2.0" />
+  <link rel="stylesheet" href="../data-vis/assets/vizmotion-core.css?v=2.2.0" />
   <style>
-    :root {
-      --bg: #f6f8fc;
-      --card: #ffffff;
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --accent: #06b6d4;
-      --success: #10b981;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 16px;
-      --font-heading: "Lalezar", "B Titr", "Geeza Pro", system-ui, sans-serif;
-      --font-body: "Mikhak", "Segoe UI", "Geeza Pro", system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: var(--font-body);
-      font-size: 17px;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.85;
-    }
-    h1, h2, h3 {
-      font-family: var(--font-heading);
-      font-weight: 400;
-      line-height: 1.35;
-    }
-    .search-box {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-family: var(--font-body);
-      font-size: 0.98rem;
-      color: var(--text);
-      margin-bottom: 12px;
-      outline: none;
-    }
-    .search-box:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    }
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-    }
-    header.hero {
-      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 36px 28px;
-      box-shadow: 0 18px 40px -15px rgba(79, 70, 229, 0.35);
-      margin-bottom: 28px;
-    }
-    header.hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.45rem, 3vw, 2.1rem);
-      font-weight: 800;
-    }
-    header.hero p {
-      margin: 0 0 22px;
-      opacity: 0.94;
-      max-width: 720px;
-      font-size: 1rem;
-    }
-    .actions {
+    .portal-wrap { max-width: 1200px; margin-inline: auto; padding: 20px 20px 72px; }
+    .skill-topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 18px;
-      font-family: inherit;
-      font-size: 0.95rem;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .skill-topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      font-size: 14px;
+      color: var(--text-primary);
       text-decoration: none;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-white {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    .skill-topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
-    .btn-white:hover { background: #f8fafc; }
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .skill-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.28); }
-    .steps {
+    .skill-nav-pill:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .skill-nav-pill.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .portal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-block: 20px 26px;
     }
-    .step-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+    .portal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .step-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: #eef2ff;
-      color: var(--primary);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 13px;
       font-weight: 800;
-      margin-bottom: 10px;
     }
-    .step-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
+    .portal-card h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+    .portal-card p { margin: 0; color: var(--text-secondary); font-size: 13.5px; }
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
     }
-    .step-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
+    .search-box:focus {
+      border-color: var(--brand-primary);
     }
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      margin: 28px 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin: 28px 0 12px;
+      color: var(--text-primary);
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
     }
     .audio-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
     .audio-card.playing {
-      border-color: var(--primary);
-      box-shadow: 0 6px 20px -6px rgba(79, 70, 229, 0.25);
+      border-color: var(--brand-primary);
+      background: var(--bg-subtle);
     }
-    .audio-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .audio-info { min-width: 0; flex: 1; }
     .audio-title {
-      font-weight: 700;
-      font-size: 0.93rem;
+      font-weight: 600;
+      font-size: 13.5px;
       margin-bottom: 2px;
+      color: var(--text-primary);
     }
     .audio-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 12px;
+      color: var(--text-muted);
       direction: ltr;
       text-align: right;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
     }
     .play-btn {
       flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: none;
-      background: #eef2ff;
-      color: var(--primary);
-      font-size: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .play-btn:hover, .audio-card.playing .play-btn {
-      background: var(--primary);
-      color: #fff;
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #ffffff;
     }
     .toast {
       position: fixed;
       bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+      inset-inline-end: 20px;
+      background: var(--brand-primary);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
       font-weight: 600;
       opacity: 0;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      z-index: 999;
+      transition: opacity 0.2s;
       pointer-events: none;
+      z-index: 90;
     }
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-    footer {
+    .toast.show { opacity: 1; }
+    footer.skill-footer {
       margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
     }
-    footer a { color: var(--primary); text-decoration: none; }
+    footer.skill-footer a { color: var(--text-primary); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <h1>🎙️ مهارت صداگذاری کاربرگ‌های تعاملی HTML</h1>
-      <p>
-        لینک این مهارت (Skill) را به هوش مصنوعی (ChatGPT، Claude، Gemini و...) بدهید تا قبل از ساخت کاربرگ، با شما مشورت کند و یک کاربرگ شاد با ۵۰ صدای کودکانه و دوستانه فارسی، موسیقی پس‌زمینه، افکت‌های صوتی و صفحه Loading حرفه‌ای بسازد.
-      </p>
-      <div class="actions">
-        <button class="btn btn-white" id="copyUrlBtn">📋 کپی لینک SKILL.md</button>
-        <button class="btn btn-glass" id="copyPromptBtn">✨ کپی پرامپت آماده برای هوش مصنوعی</button>
-        <a class="btn btn-glass" href="SKILL.md" target="_blank">📄 مشاهده فایل SKILL.md</a>
+  <div class="portal-wrap">
+    <nav class="skill-topbar" aria-label="ناوبری مهارت‌ها">
+      <a class="skill-topbar-brand" href="https://ali.id.ir/#skills">← بازگشت به ali.id.ir</a>
+      <div class="skill-topbar-nav">
+        <a class="skill-nav-pill" href="../data-vis/index.html">data-vis</a>
+        <a class="skill-nav-pill active" href="./index.html" aria-current="page">sound-skill</a>
+        <a class="skill-nav-pill" href="../font-skill/index.html">font-skill</a>
       </div>
-    </header>
+    </nav>
 
-    <section class="steps">
-      <div class="step-card">
-        <div class="step-num">۱</div>
-        <h3>لینک یا پرامپت را کپی کنید</h3>
-        <p>روی دکمه «کپی پرامپت آماده» یا «کپی لینک SKILL.md» کلیک کنید و در چت هوش مصنوعی بفرستید.</p>
+    <section class="viz-hero">
+      <div class="viz-hero-meta" style="justify-content: space-between;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="viz-mode-pill">sounds-for-worksheets • 96 Audio Files</span>
+          <span class="viz-subtitle">۵۰ صدای کودکانه فارسی • ۱۰ موسیقی پس‌زمینه CC0 • ۳۶ افکت صوتی</span>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">۲</div>
-        <h3>به سوالات هوش مصنوعی پاسخ دهید</h3>
-        <p>هوش مصنوعی درباره موضوع درس، موسیقی پس‌زمینه و نوع تشویق‌های صوتی از شما سوال می‌پرسد.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">۳</div>
-        <h3>کاربرگ زنده و سخنگو تحویل بگیرید</h3>
-        <p>فایل HTML خروجی دارای صفحه Loading، کنترل صدا و بازخورد صوتی فارسی بدون باگ خواهد بود.</p>
+      <h1 style="margin:6px 0 8px;font-size:clamp(1.3rem,2.1vw,1.8rem);">
+        مهارت صداگذاری کاربرگ‌های تعاملی HTML
+      </h1>
+      <p style="margin:0 0 16px;color:var(--text-secondary);max-width:740px;">
+        لینک این مهارت (<code dir="ltr">SKILL.md</code>) را به هوش مصنوعی (ChatGPT، Claude، Gemini و...) بدهید تا پیش از ساخت کاربرگ با شما مشورت کند و یک کاربرگ زنده با صدای گوینده فارسی، موسیقی پس‌زمینه، افکت‌های صوتی و صفحه Loading بسازد.
+      </p>
+      <div class="btn-row">
+        <button type="button" class="viz-btn viz-btn-primary" id="copyUrlBtn">کپی لینک SKILL.md</button>
+        <button type="button" class="viz-btn" id="copyPromptBtn">کپی پرامپت آماده برای هوش مصنوعی</button>
+        <a class="viz-btn" href="SKILL.md" target="_blank" rel="noopener">مشاهده فایل SKILL.md</a>
       </div>
     </section>
 
-    <input type="search" id="audioSearch" class="search-box" placeholder="🔍 جستجو بین ۹۶ فایل صوتی (مثلاً: رعد، گربه، قطار، صد آفرین، پیانو...)" />
+    <section class="portal-grid">
+      <article class="portal-card">
+        <span class="step-num">۱</span>
+        <h3>لینک یا پرامپت را کپی کنید</h3>
+        <p>روی دکمه «کپی پرامپت آماده» یا «کپی لینک SKILL.md» کلیک کنید و در چت هوش مصنوعی بفرستید.</p>
+      </article>
+      <article class="portal-card">
+        <span class="step-num">۲</span>
+        <h3>به سوالات هوش مصنوعی پاسخ دهید</h3>
+        <p>هوش مصنوعی درباره موضوع درس، موسیقی پس‌زمینه و نوع تشویق‌های صوتی از شما سوال می‌پرسد.</p>
+      </article>
+      <article class="portal-card">
+        <span class="step-num">۳</span>
+        <h3>کاربرگ زنده و سخنگو تحویل بگیرید</h3>
+        <p>فایل HTML خروجی دارای صفحه Loading، کنترل صدا و بازخورد صوتی فارسی بدون باگ خواهد بود.</p>
+      </article>
+    </section>
 
-    <h2 class="section-title">🎵 پیش‌شنوایی موسیقی‌های پس‌زمینه — CC0 (۱۰ موسیقی)</h2>
+    <input type="search" id="audioSearch" class="search-box" placeholder="جستجو بین ۹۶ فایل صوتی (مثلاً: رعد، گربه، قطار، صد آفرین، پیانو...)" />
+
+    <h2 class="section-title">پیش‌شنوایی موسیقی‌های پس‌زمینه — CC0 (۱۰ موسیقی)</h2>
     <div class="grid" id="bgmGrid"></div>
 
-    <h2 class="section-title" id="voiceSectionTitle">🗣️ پیش‌شنوایی صداهای کودکانه فارسی (۵۰ صدا)</h2>
+    <h2 class="section-title" id="voiceSectionTitle">پیش‌شنوایی صداهای کودکانه فارسی (۵۰ صدا)</h2>
     <div class="grid" id="voiceGrid"></div>
 
-    <h2 class="section-title">🔔 پیش‌شنوایی افکت‌های صوتی — CC0 (۳۶ افکت: کلاس، آب‌وهوا، حیوانات، خودرو، رویدادها)</h2>
+    <h2 class="section-title">پیش‌شنوایی افکت‌های صوتی — CC0 (۳۶ افکت)</h2>
     <div class="grid" id="sfxGrid"></div>
 
-    <footer>
-      طراحی شده توسط <a href="https://www.ali.id.ir" target="_blank" rel="noopener"><strong>www.ali.id.ir</strong></a> |
-      تمامی موسیقی‌های پس‌زمینه و افکت‌های صوتی دارای مجوز <strong>CC0 (Public Domain)</strong> هستند. (<a href="CREDITS.md" target="_blank">مشاهده منابع</a>)
+    <footer class="skill-footer">
+      <span>طراحی‌شده توسط <a href="https://ali.id.ir" target="_blank" rel="noopener">علی یعقوبی (ali.id.ir)</a></span>
+      <span>تمامی موسیقی‌ها و افکت‌ها با مجوز CC0 هستند (<a href="CREDITS.md" target="_blank" rel="noopener">مشاهده منابع</a>)</span>
     </footer>
   </div>
 
-  <div class="toast" id="toast">کپی شد!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">کپی شد!</div>
 
   <script>
     const SKILL_URL = 'https://www.ali.id.ir/apps/sound-skill/SKILL.md';
@@ -358,7 +333,6 @@
     ];
 
     const SFX_LIST = [
-      // رابط کاربری، جشن و کلاس
       { id: 'click', title: 'کلیک دکمه (رابط کاربری)', file: 'audio/sfx/click.mp3' },
       { id: 'correct', title: 'زنگ پاسخ درست (رابط کاربری)', file: 'audio/sfx/correct.mp3' },
       { id: 'wrong', title: 'صدای ملایم خطا (رابط کاربری)', file: 'audio/sfx/wrong.mp3' },
@@ -374,19 +348,16 @@
       { id: 'doorbell', title: 'زنگ در / اعلان (کلاس)', file: 'audio/sfx/doorbell.mp3' },
       { id: 'magic_sparkle', title: 'درخشش جادویی (بازی/کشف)', file: 'audio/sfx/magic_sparkle.mp3' },
       { id: 'bounce', title: 'پرش کارتونی (بازی)', file: 'audio/sfx/bounce.mp3' },
-      // آب‌وهوا و طبیعت
       { id: 'rain', title: 'صدای باران (آب‌وهوا)', file: 'audio/sfx/rain.mp3' },
       { id: 'thunder', title: 'رعد و برق (آب‌وهوا)', file: 'audio/sfx/thunder.mp3' },
       { id: 'water_stream', title: 'جریان آب و رودخانه (طبیعت)', file: 'audio/sfx/water_stream.mp3' },
       { id: 'water_splash', title: 'پاشیدن آب (طبیعت)', file: 'audio/sfx/water_splash.mp3' },
       { id: 'bubbles', title: 'حباب آب / آزمایش (طبیعت)', file: 'audio/sfx/bubbles.mp3' },
-      // حیوانات
       { id: 'birds', title: 'آواز پرندگان (حیوانات)', file: 'audio/sfx/birds.mp3' },
       { id: 'crow', title: 'صدای کلاغ (حیوانات)', file: 'audio/sfx/crow.mp3' },
       { id: 'dog_bark', title: 'پارس سگ (حیوانات)', file: 'audio/sfx/dog_bark.mp3' },
       { id: 'cat_meow', title: 'صدای میو گربه (حیوانات)', file: 'audio/sfx/cat_meow.mp3' },
       { id: 'monster_roar', title: 'غرش حیوان / هیولا (حیوانات)', file: 'audio/sfx/monster_roar.mp3' },
-      // وسایل نقلیه
       { id: 'car_rev', title: 'گاز دادن خودرو (وسایل نقلیه)', file: 'audio/sfx/car_rev.mp3' },
       { id: 'car_skid', title: 'ترمز و کشیده شدن لاستیک (وسایل نقلیه)', file: 'audio/sfx/car_skid.mp3' },
       { id: 'train', title: 'حرکت قطار (وسایل نقلیه)', file: 'audio/sfx/train.mp3' },
@@ -394,7 +365,6 @@
       { id: 'helicopter', title: 'ملخ هلیکوپتر (وسایل نقلیه)', file: 'audio/sfx/helicopter.mp3' },
       { id: 'siren', title: 'آژیر خودروی امدادی (وسایل نقلیه)', file: 'audio/sfx/siren.mp3' },
       { id: 'highway', title: 'صدای جاده و ترافیک (وسایل نقلیه)', file: 'audio/sfx/highway.mp3' },
-      // رویدادها و اتفاقات
       { id: 'explosion', title: 'انفجار واقعی (رویدادها)', file: 'audio/sfx/explosion.mp3' },
       { id: 'explosion_retro', title: 'انفجار کارتونی/رترو (رویدادها)', file: 'audio/sfx/explosion_retro.mp3' },
       { id: 'door_open', title: 'باز شدن در (رویدادها)', file: 'audio/sfx/door_open.mp3' },
@@ -473,15 +443,17 @@
           if (Array.isArray(parsed) && parsed.length > 0) loadedVoices = parsed;
         }
       } catch {}
-      document.getElementById('voiceSectionTitle').textContent = `🗣️ پیش‌شنوایی صداهای کودکانه فارسی (${loadedVoices.length.toLocaleString('fa-IR')} صدا)`;
+      document.getElementById('voiceSectionTitle').textContent = `پیش‌شنوایی صداهای کودکانه فارسی (${loadedVoices.length.toLocaleString('fa-IR')} صدا)`;
       renderAll(document.getElementById('audioSearch').value);
     })();
 
+    let toastTimer;
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
     document.getElementById('copyUrlBtn').addEventListener('click', async () => {

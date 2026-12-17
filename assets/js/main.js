@@ -236,6 +236,16 @@
       }
     }
     function play(d) {
+      if (d.type === 'youtube' && d.youtubeId) {
+        const ifr = document.createElement('iframe');
+        ifr.src = `https://www.youtube.com/embed/${encodeURIComponent(d.youtubeId)}?autoplay=1&rel=0`;
+        ifr.title = d.title || 'ویدیوی یوتیوب';
+        ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        ifr.allowFullscreen = true;
+        ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+        media.appendChild(ifr);
+        return;
+      }
       const v = document.createElement('video');
       v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
       v.setAttribute('aria-label', d.title);

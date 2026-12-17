@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اسکیل فونت فارسی (font-skill) — لاله‌زار و میخک</title>
+  <link rel="stylesheet" href="../data-vis/assets/fonts/vazirmatn.css?v=2.2.0" />
+  <link rel="stylesheet" href="../data-vis/assets/vizmotion-core.css?v=2.2.0" />
+  <link rel="stylesheet" href="./css/v1/fonts.css" />
+  <style>
+    .portal-wrap { max-width: 1200px; margin-inline: auto; padding: 20px 20px 72px; }
+    .skill-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .skill-topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .skill-topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .skill-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .skill-nav-pill:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .skill-nav-pill.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-block: 20px 26px;
+    }
+    .portal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .portal-card h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+    .portal-card p { margin: 0; color: var(--text-secondary); font-size: 13.5px; }
+    .codebox {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text-primary);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: auto; padding-block-start: 4px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 28px 0 12px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .preview-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .preview-heading {
+      font-family: "Lalezar", "B Titr", system-ui, sans-serif;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.35;
+      margin: 0 0 10px;
+      color: var(--text-primary);
+      outline: none;
+      border-bottom: 1px dashed transparent;
+    }
+    .preview-heading:focus, .preview-body:focus {
+      border-bottom-color: var(--border-color);
+    }
+    .preview-body {
+      font-family: "Mikhak", "Segoe UI", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      margin: 0;
+      outline: none;
+      border-bottom: 1px dashed transparent;
+    }
+    .preview-hint {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      background: var(--brand-primary);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+    footer.skill-footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer.skill-footer a { color: var(--text-primary); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="portal-wrap">
+    <nav class="skill-topbar" aria-label="ناوبری مهارت‌ها">
+      <a class="skill-topbar-brand" href="https://ali.id.ir/#skills">← بازگشت به ali.id.ir</a>
+      <div class="skill-topbar-nav">
+        <a class="skill-nav-pill" href="../data-vis/index.html">data-vis</a>
+        <a class="skill-nav-pill" href="../sound-skill/index.html">sound-skill</a>
+        <a class="skill-nav-pill active" href="./index.html" aria-current="page">font-skill</a>
+      </div>
+    </nav>
+
+    <section class="viz-hero">
+      <div class="viz-hero-meta" style="justify-content: space-between;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="viz-mode-pill">persian-fonts-skill • v1</span>
+          <span class="viz-subtitle">ترکیب فونت «لاله‌زار» برای تیترها و «میخک» برای متن بدنه • ساب‌ست‌شده و سبک</span>
+        </div>
+      </div>
+      <h1 style="margin:6px 0 8px;font-size:clamp(1.3rem,2.1vw,1.8rem);">
+        اسکیل فونت فارسی برای کاربرگ‌ها و خروجی‌های آموزشی هوش مصنوعی
+      </h1>
+      <p style="margin:0 0 16px;color:var(--text-secondary);max-width:740px;">
+        لینک <code dir="ltr">llm.txt</code> را ابتدای پرامپت خود به هوش مصنوعی بدهید تا تمام کاربرگ‌ها، اسلایدها و صفحات آموزشی را به‌صورت خودکار با تایپوگرافی استاندارد فارسی (لاله‌زار + میخک) و بدون نیاز به نصب فونت تولید کند.
+      </p>
+      <div class="btn-row">
+        <button type="button" class="viz-btn viz-btn-primary" id="copyUrlBtn">کپی لینک llm.txt</button>
+        <button type="button" class="viz-btn" id="copyPromptBtn">کپی پرامپت آماده</button>
+        <a class="viz-btn" href="./llm.txt" target="_blank" rel="noopener">مشاهده llm.txt</a>
+        <a class="viz-btn" href="./examples/worksheet-example.html" target="_blank" rel="noopener">نمونه کاربرگ تعاملی</a>
+      </div>
+    </section>
+
+    <div class="portal-grid">
+      <article class="portal-card">
+        <h3>۱. ارسال لینک به هوش مصنوعی</h3>
+        <p>ابتدای گفت‌وگو با ChatGPT، Claude یا Gemini این دستور را بنویسید:</p>
+        <div class="codebox">محتوای https://ali.id.ir/apps/font-skill/llm.txt را مطالعه کن</div>
+      </article>
+      <article class="portal-card">
+        <h3>۲. باندل پایدار CSS (v1)</h3>
+        <p>فایل CSS رسمی شامل <code dir="ltr">@font-face</code> و کلاس‌های <code dir="ltr">.fa-heading</code> و <code dir="ltr">.fa-body</code>:</p>
+        <div class="codebox">https://ali.id.ir/apps/font-skill/css/v1/fonts.css</div>
+        <div class="btn-row">
+          <button type="button" class="viz-btn" data-copy="https://ali.id.ir/apps/font-skill/css/v1/fonts.css">کپی آدرس CSS</button>
+        </div>
+      </article>
+      <article class="portal-card">
+        <h3>۳. لینک‌های تفکیکی</h3>
+        <p>در صورت نیاز به بارگذاری جداگانهٔ هر فونت، از مسیرهای زیر استفاده کنید:</p>
+        <div class="codebox">css/lalezar.css
+css/mikhak.css
+css/fonts.css</div>
+        <div class="btn-row">
+          <a class="viz-btn" href="./README.md" target="_blank" rel="noopener">مستندات فنی (README)</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-head">
+      <h2>پیش‌نمایش زنده (قابل ویرایش)</h2>
+      <span style="font-size:13px;color:var(--text-muted);">روی تیتر یا متن کلیک کنید و بنویسید</span>
+    </div>
+    <section class="preview-box">
+      <h3 class="preview-heading" contenteditable="true" spellcheck="false">کاربرگ علوم تجربی — چرخهٔ آب در طبیعت</h3>
+      <p class="preview-body" contenteditable="true" spellcheck="false">
+        وقتی خورشید به سطح آب دریاها و اقیانوس‌ها می‌تابد، آب گرم می‌شود و به‌صورت بخار به آسمان بالا می‌رود. ترکیب فونت «لاله‌زار» برای تیترهای جذاب و «میخک» برای متن خوانا، کاربرگ‌های آموزشی را برای دانش‌آموزان دل‌نشین‌تر و حرفه‌ای‌تر می‌کند.
+      </p>
+      <p class="preview-hint">تیتر: Lalezar (وزن ۴۰۰) • بدنه: Mikhak (وزن ۴۰۰، ۵۰۰ و ۷۰۰)</p>
+    </section>
+
+    <div class="section-head">
+      <h2>قطعه کد آماده برای &lt;head&gt;</h2>
+      <button type="button" class="viz-btn" id="copyHeadBtn">کپی کد HTML</button>
+    </div>
+    <div class="codebox" id="headSnippet">&lt;link rel="preconnect" href="https://ali.id.ir" crossorigin&gt;
+&lt;link rel="stylesheet" href="https://ali.id.ir/apps/font-skill/css/v1/fonts.css"&gt;
+&lt;style&gt;
+  :root {
+    --font-heading: "Lalezar", "B Titr", "Geeza Pro", system-ui, sans-serif;
+    --font-body: "Mikhak", "Segoe UI", "Geeza Pro", system-ui, sans-serif;
+  }
+  body { font-family: var(--font-body); }
+  h1, h2, h3, .fa-heading { font-family: var(--font-heading); font-weight: 400; }
+&lt;/style&gt;</div>
+
+    <footer class="skill-footer">
+      <span>طراحی‌شده توسط <a href="https://ali.id.ir" target="_blank" rel="noopener">علی یعقوبی (ali.id.ir)</a></span>
+      <span>مجوز فونت‌ها: <a href="./LICENSES/SOURCES.md" target="_blank" rel="noopener">SIL OFL 1.1</a></span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">کپی شد!</div>
+
+  <script>
+    const LLM_URL = 'https://ali.id.ir/apps/font-skill/llm.txt';
+    const READY_PROMPT = `محتوای این مهارت فونت فارسی را مطالعه کن و در ساخت کاربرگ یا صفحه HTML دقیقاً طبق قوانین آن عمل کن:\n${LLM_URL}`;
+    const toastEl = document.getElementById('toast');
+    let timer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+    async function copy(text, msg) {
+      await navigator.clipboard.writeText(text);
+      showToast(msg);
+    }
+    document.getElementById('copyUrlBtn').addEventListener('click', () => copy(LLM_URL, 'لینک llm.txt کپی شد!'));
+    document.getElementById('copyPromptBtn').addEventListener('click', () => copy(READY_PROMPT, 'پرامپت آماده کپی شد!'));
+    document.getElementById('copyHeadBtn').addEventListener('click', () => copy(document.getElementById('headSnippet').textContent, 'کد HTML کپی شد!'));
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => copy(btn.dataset.copy, 'آدرس CSS کپی شد!'));
+    });
+  </script>
+</body>
+</html>
